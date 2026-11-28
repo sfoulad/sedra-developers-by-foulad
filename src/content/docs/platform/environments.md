@@ -13,7 +13,7 @@ Everything documented here runs in a **development environment** with demo busin
 | --- | --- | --- | --- |
 | REST APIs (Storefront, Merchant Agent, Sedra App, Device) | `https://api.sedra.one` | Development | Deployed, demo data |
 | Sedra MCP | `https://mcp.sedra.one/mcp` | Development | Deployed, demo data |
-| Demo storefronts | `midad.sedra.one`, `market.sedra.one` | Development | Deployed, demo data |
+| Storefronts | `midad.sedra.one`, `market.sedra.one` (Sedra Marketplace) | Development | Deployed, demo data |
 | Payments | `pp_sedra_sandbox` | Sandbox | No real money; no live provider connected |
 | Developer portal | `https://developers.sedra.one` | Public documentation | Live |
 

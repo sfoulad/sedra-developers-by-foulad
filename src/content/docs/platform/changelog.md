@@ -3,6 +3,20 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (customers, profile, reports, Sedra Marketplace)
+
+- **Sedra Marketplace** is the platform-operated marketplace at [market.sedra.one](https://market.sedra.one) (it was previously named Foulad Market). Independent stores keep their own websites and can apply to sell there. Handles and IDs are unchanged.
+- **Storefront API**:
+  - New: `GET /store/sedra/account`, `GET /store/sedra/account/data-export` and `POST /store/sedra/account/delete-request`, for one Sedra customer account across stores.
+  - New: `POST /store/sedra/auth/handoff` and `/exchange`, which carry a signed-in customer to another Sedra store with a host-bound, single-use PKCE code. See [Sign-in across Sedra stores](/build/storefronts/#sign-in-across-sedra-stores).
+  - `GET /store/sedra/tenant` adds `name_ar`, `demo_data` and `is_sedra_marketplace`.
+- **Sedra App API**:
+  - New: `/me/profile` and `/me/avatar`; `/businesses/{tenant}/customers` (the business's own customers only); and `/businesses/{tenant}/reports/{sales, transactions, marketplace}`. See [Sales reports](/build/reports/).
+  - Sales channels add `kind`, `approval_status` and `actions`, plus `business_roles` and `marketplace_operator`. Taking part in a marketplace is now reported separately from operating one. Channel `id` can also be `marketplace:{handle}`.
+- **Errors** add `user_message` (`en`, `ar`). `code`, `message` and `details` are unchanged.
+- **Vendor payouts** stay disabled. Payable amounts are reported, not paid.
+- All changes are additive.
+
 ## 2026-11-28 (catalog import fields)
 
 - **Agent API and MCP**: `catalog_products_create` accepts optional `images` (https URLs, in display order) and `external_id` (your own id, for example from a previous shop). Existing calls are unchanged.

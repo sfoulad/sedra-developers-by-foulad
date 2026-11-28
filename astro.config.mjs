@@ -55,6 +55,7 @@ export default defineConfig({
           { label: "Apple apps (Swift)", slug: "build/apple" },
           { label: "Code examples", slug: "build/examples" },
           { label: "Payments (sandbox)", slug: "build/payments" },
+          { label: "Sales reports", slug: "build/reports" },
           { label: "Webhooks and events", slug: "build/webhooks" },
           { label: "Vending and POS (preview)", slug: "build/devices" },
         ] },

@@ -62,7 +62,7 @@ Vending machines authenticate with an `sdr_dev_` credential plus a signed timest
 
 ## Single sign-on
 
-Sedra does not offer single sign-on across products today, and none is scheduled. Sign-in is built so that a central identity provider (OpenID Connect) can be added later as one more sign-in method, without changing sessions, roles or any API in these docs.
+Sedra does not offer single sign-on across products today, and none is scheduled. Shoppers already have one Sedra customer account that works at every Sedra store, and a signed-in customer can be carried to another Sedra store with a one-time handoff code (see [Sign-in across Sedra stores](/build/storefronts/#sign-in-across-sedra-stores)). That is a token exchange between Sedra stores, not a separate identity provider. Sign-in is built so that a central identity provider (OpenID Connect) can be added later as one more sign-in method, without changing sessions, roles or any API in these docs.
 
 ## What never to do
 

@@ -1,6 +1,61 @@
 openapi: 3.1.0
 info: { title: Sedra storefront extensions, version: 1.0.0 }
 paths:
+  /store/sedra/account:
+    get:
+      operationId: sedra_store_account
+      tags: [Sedra store]
+      summary: The signed-in customer's Sedra account
+      description: "One Sedra customer account works at every Sedra store. Returns the customer and the businesses they shop at (counts and dates only). Each business sees only its own orders and bookings."
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      responses:
+        "200": { description: Account, content: { application/json: { schema: { type: object, properties: { customer: { type: object, properties: { id: { type: string }, first_name: { type: [string, "null"] }, last_name: { type: [string, "null"] }, email: { type: [string, "null"] }, phone: { type: [string, "null"] }, created_at: { type: string }, account_type: { type: string, enum: [registered, guest] } } }, businesses: { type: array, items: { type: object, properties: { handle: { type: string }, name: { type: string }, orders_count: { type: integer }, reservations_count: { type: integer }, last_activity_at: { type: [string, "null"] } } } } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/sedra/account/data-export:
+    get:
+      operationId: sedra_store_account_export
+      tags: [Sedra store]
+      summary: Export the customer's data
+      description: "The customer's account, orders, reservations and consents across Sedra stores (JSON)."
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      responses:
+        "200": { description: Export, content: { application/json: { schema: { type: object } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/sedra/account/delete-request:
+    post:
+      operationId: sedra_store_account_delete
+      tags: [Sedra store]
+      summary: Delete the customer's account
+      description: 'Send { confirm: "DELETE" }. Erases name, email, phone, addresses and sign-in. Orders and reservations stay as the businesses'' financial records. Irreversible.'
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [confirm], properties: { confirm: { type: string, const: DELETE } } } } } }
+      responses:
+        "200": { description: Deleted, content: { application/json: { schema: { type: object, properties: { deleted: { type: boolean }, customer_id: { type: string }, kept: { type: array, items: { type: string } }, removed: { type: array, items: { type: string } } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/sedra/auth/handoff:
+    post:
+      operationId: sedra_store_auth_handoff
+      tags: [Sedra store]
+      summary: Carry the customer's sign-in to another Sedra store
+      description: "On the store where the customer is signed in. Returns a one-time code for the destination store host, valid for 120 seconds. code_challenge = BASE64URL(SHA-256(code_verifier)); the destination keeps the verifier. Cookies are never shared between domains."
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [host, code_challenge], properties: { host: { type: string, example: market.sedra.one }, code_challenge: { type: string, minLength: 43, maxLength: 43 } } } } } }
+      responses:
+        "200": { description: Code, content: { application/json: { schema: { type: object, properties: { code: { type: string }, expires_in: { type: integer }, host: { type: string } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/sedra/auth/handoff/exchange:
+    post:
+      operationId: sedra_store_auth_handoff_exchange
+      tags: [Sedra store]
+      summary: Exchange a handoff code for a customer token on this store
+      description: "On the destination store, with its own publishable key. Codes are single use, bound to the host and checked with PKCE (details.reason invalid_code or code_mismatch). Links the customer to this business."
+      security: [{ publishable_key: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [code, code_verifier, host], properties: { code: { type: string }, code_verifier: { type: string }, host: { type: string } } } } } }
+      responses:
+        "200": { description: Customer token, content: { application/json: { schema: { type: object, properties: { token: { type: string }, token_type: { type: string, const: Bearer }, customer_id: { type: string } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
   /store/sedra/tenant:
     get:
       operationId: sedra_store_tenant
@@ -21,6 +76,9 @@ paths:
                     properties:
                       handle: { type: string, example: midad-store }
                       name: { type: string, example: Midad Store }
+                      name_ar: { type: [string, "null"] }
+                      demo_data: { type: boolean, description: "true while the store shows sample data; show a demonstration notice" }
+                      is_sedra_marketplace: { type: boolean, description: "true for Sedra Marketplace (market.sedra.one)" }
                       default_locale: { type: string, enum: [en, ar] }
                       supported_locales: { type: array, items: { type: string } }
                       currency_code: { type: string, example: bhd }

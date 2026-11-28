@@ -18,7 +18,11 @@ components:
           type: string
           enum: [unauthenticated, forbidden, tenant_forbidden, tenant_required, invalid_input, not_found, rate_limited, idempotency_key_required, idempotency_conflict, conflict, internal]
         message: { type: string }
-        details: { description: "Extra context, e.g. field errors for invalid_input or retry_after_ms for rate_limited" }
+        details: { description: "Extra context, e.g. field errors for invalid_input, retry_after_ms for rate_limited, or a stable reason string (for example recent_auth_required, identity_in_use, last_sign_in_method)" }
+        user_message:
+          type: object
+          description: "Short user-facing title for the code in English and Arabic. Show it to people; keep code and details.reason for logic."
+          properties: { en: { type: string }, ar: { type: string } }
   responses:
     SedraBadRequest: { description: Invalid input, content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
     SedraUnauthorized: { description: "Missing, invalid, expired or revoked credentials", content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }

@@ -19,9 +19,141 @@ tags:
   - { name: Businesses, description: "Business modules, entitlements and the app experience" }
   - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
   - { name: Account, description: "Who am I, which experience to show, invitations, push." }
+  - { name: Profile, description: "The signed-in person's profile, photo and notification preferences" }
+  - { name: Customers, description: "The business's own customers (one Sedra customer, one relationship per business)" }
+  - { name: Reports, description: "The business's sales, transactions and marketplace channel reports with shared filters" }
   - { name: Waiting list, description: Apply to sell on Sedra (own store or marketplace vendor). }
   - { name: Operations, description: Run governed business operations and decide approvals. }
 paths:
+  /me/profile:
+    get:
+      operationId: app_me_profile
+      tags: [Profile]
+      summary: My profile
+      responses:
+        "200": { description: Profile, content: { application/json: { schema: { type: object, properties: { profile: { $ref: "#/components/schemas/Profile" } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+    patch:
+      operationId: app_me_profile_update
+      tags: [Profile]
+      summary: Update my profile (partial)
+      description: "full_name splits into first and last name. Unknown notification categories are refused. Push delivery honours the preferences; the in-app inbox always records notifications."
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, properties: { full_name: { type: [string, "null"], maxLength: 120 }, first_name: { type: [string, "null"] }, last_name: { type: [string, "null"] }, display_name: { type: [string, "null"], maxLength: 60 }, phone: { type: [string, "null"] }, locale: { type: [string, "null"], enum: [en, ar, null] }, preferences: { type: object, properties: { notifications: { type: object, additionalProperties: { type: boolean } } } } } } } } }
+      responses:
+        "200": { description: Updated, content: { application/json: { schema: { type: object, properties: { profile: { $ref: "#/components/schemas/Profile" } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /me/avatar:
+    post:
+      operationId: app_me_avatar_set
+      tags: [Profile]
+      summary: Upload or replace my profile photo
+      description: "PNG, JPEG or WebP, at most 2 MB, sent as base64. The content is checked, not just the declared type (details.reason too_large, unsupported_type or type_mismatch). The photo is served from media.sedra.one."
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [image_base64], additionalProperties: false, properties: { image_base64: { type: string }, content_type: { type: string, enum: [image/png, image/jpeg, image/webp] } } } } } }
+      responses:
+        "200": { description: Stored, content: { application/json: { schema: { type: object, properties: { avatar_url: { type: string }, bytes: { type: integer }, content_type: { type: string } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+    delete:
+      operationId: app_me_avatar_remove
+      tags: [Profile]
+      summary: Remove my profile photo
+      responses:
+        "200": { description: Removed, content: { application/json: { schema: { type: object, properties: { avatar_url: { type: "null" }, removed: { type: boolean } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /businesses/{tenant}/customers:
+    get:
+      operationId: app_business_customers
+      tags: [Customers]
+      summary: This business's customers
+      description: "Only customers related to this business, with counts and totals for this business only. Contact details are masked below the manager role (contact_masked). total_spent is non-canceled order totals per currency."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: q, in: query, schema: { type: string } }, { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }, { name: cursor, in: query, schema: { type: string } }]
+      responses:
+        "200":
+          description: Customers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tenant_id: { type: string }
+                  count: { type: integer }
+                  next_cursor: { type: [string, "null"] }
+                  customers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        first_name: { type: [string, "null"] }
+                        last_name: { type: [string, "null"] }
+                        email: { type: [string, "null"] }
+                        phone: { type: [string, "null"] }
+                        contact_masked: { type: boolean }
+                        account_type: { type: string, enum: [registered, guest] }
+                        orders_count: { type: integer }
+                        reservations_count: { type: integer }
+                        total_spent: { type: array, items: { $ref: "#/components/schemas/Money" } }
+                        first_activity_at: { type: [string, "null"], format: date-time }
+                        last_activity_at: { type: [string, "null"], format: date-time }
+                        marketing_consent: { type: boolean }
+                        relationship_status: { type: string, enum: [active, blocked, erased] }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/customers/{id}:
+    get:
+      operationId: app_business_customer
+      tags: [Customers]
+      summary: One customer of this business
+      description: "This business's orders, reservations, notes and consent for the customer. A customer of another business returns 404."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: Customer, content: { application/json: { schema: { type: object, properties: { customer: { type: object }, relationship: { type: object, properties: { status: { type: string }, notes: { type: [string, "null"] }, marketing_consent: { type: boolean }, consent_updated_at: { type: [string, "null"] }, consent_source: { type: [string, "null"] }, communication_preferences: { type: object }, first_activity_at: { type: [string, "null"] }, last_activity_at: { type: [string, "null"] } } }, orders: { type: array, items: { type: object } }, reservations: { type: array, items: { type: object } } } } } } }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+    patch:
+      operationId: app_business_customer_update
+      tags: [Customers]
+      summary: Update this business's notes and consent for a customer (managers)
+      description: "Visible to this business only. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, properties: { notes: { type: [string, "null"], maxLength: 4000 }, marketing_consent: { type: boolean }, consent_source: { type: string }, communication_preferences: { type: object, properties: { email: { type: boolean }, sms: { type: boolean }, whatsapp: { type: boolean }, push: { type: boolean } } }, status: { type: string, enum: [active, blocked] } } } } } }
+      responses:
+        "200": { description: Updated }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /businesses/{tenant}/reports/sales:
+    get:
+      operationId: app_report_sales
+      tags: [Reports]
+      summary: Sales report (orders and reservations)
+      description: "Summary per currency, chart series in calendar buckets of the requested timezone (2026-11-28, 2026-11-23 for the Monday week, 2026-11, 2026-Q4, 2026) and breakdowns by category, channel, payment method, payment status and vendor allocation. from is inclusive, to exclusive. Sandbox payments are excluded unless environment=sandbox. Merchant money, never Sedra revenue. Marketplace orders count once, under the marketplace."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time }, description: "Inclusive" }, { name: to, in: query, schema: { type: string, format: date-time }, description: "Exclusive" }, { name: timezone, in: query, schema: { type: string }, description: "IANA name; default the business timezone" }, { name: interval, in: query, schema: { type: string, enum: [day, week, month, quarter, year] } }, { name: environment, in: query, schema: { type: string, enum: [production, sandbox], default: production } }, { name: currency, in: query, schema: { type: string } }, { name: channel, in: query, schema: { type: string, enum: [website, marketplace, vending] } }, { name: category, in: query, schema: { type: string, enum: [product, reservation] } }, { name: payment_provider, in: query, schema: { type: string } }, { name: payment_status, in: query, schema: { type: string, enum: [not_paid, partially_paid, paid, partially_refunded, refunded] } }]
+      responses:
+        "200": { description: Report, content: { application/json: { schema: { type: object, properties: { period: { type: object }, filters: { type: object }, summary: { type: object, properties: { by_currency: { type: array, items: { $ref: "#/components/schemas/SalesTotals" } } } }, series: { type: array, items: { type: object, properties: { bucket: { type: string }, by_currency: { type: array, items: { $ref: "#/components/schemas/SalesTotals" } } } } }, breakdowns: { type: object }, definitions: { type: object } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/reports/transactions:
+    get:
+      operationId: app_report_transactions
+      tags: [Reports]
+      summary: Orders and reservations behind the sales report
+      description: "Same filters and rules as the sales report, so totals always match. sort: created_at, -created_at, total, -total."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time }, description: "Inclusive" }, { name: to, in: query, schema: { type: string, format: date-time }, description: "Exclusive" }, { name: timezone, in: query, schema: { type: string }, description: "IANA name; default the business timezone" }, { name: interval, in: query, schema: { type: string, enum: [day, week, month, quarter, year] } }, { name: environment, in: query, schema: { type: string, enum: [production, sandbox], default: production } }, { name: currency, in: query, schema: { type: string } }, { name: channel, in: query, schema: { type: string, enum: [website, marketplace, vending] } }, { name: category, in: query, schema: { type: string, enum: [product, reservation] } }, { name: payment_provider, in: query, schema: { type: string } }, { name: payment_status, in: query, schema: { type: string, enum: [not_paid, partially_paid, paid, partially_refunded, refunded] } }, { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }, { name: cursor, in: query, schema: { type: string } }, { name: sort, in: query, schema: { type: string } }]
+      responses:
+        "200": { description: Transactions, content: { application/json: { schema: { type: object, properties: { count: { type: integer }, next_cursor: { type: [string, "null"] }, transactions: { type: array, items: { type: object } } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/reports/marketplace:
+    get:
+      operationId: app_report_marketplace
+      tags: [Reports]
+      summary: Marketplace channel report
+      description: "as_participant: this business's shares sold in marketplaces (commission, vendor earnings, payable by settlement status). as_operator: commissions of the marketplace the business runs (null otherwise). Vendor payouts are not enabled yet; payable amounts accrue and nothing is paid out."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time } }, { name: to, in: query, schema: { type: string, format: date-time } }, { name: timezone, in: query, schema: { type: string } }, { name: interval, in: query, schema: { type: string, enum: [day, week, month, quarter, year] } }, { name: environment, in: query, schema: { type: string, enum: [production, sandbox] } }]
+      responses:
+        "200": { description: Report, content: { application/json: { schema: { type: object, properties: { as_participant: { type: array, items: { type: object } }, as_operator: { type: [object, "null"] } } } } } }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
   /auth/apple:
     post:
       operationId: app_auth_apple
@@ -257,10 +389,11 @@ paths:
     get:
       operationId: app_business_sales_channels
       tags: [Businesses]
-      summary: Where the business can sell, given its active modules
+      summary: Where the business sells (several channels can be active at once)
+      description: "Sedra Marketplace participation (approval_status) is reported apart from operating a marketplace (marketplace_operator). actions lists the endpoints that change each channel."
       parameters: [{ $ref: "#/components/parameters/TenantPath" }]
       responses:
-        "200": { description: Channels, content: { application/json: { schema: { type: object, properties: { tenant_id: { type: string }, sales_channels: { type: array, items: { $ref: "#/components/schemas/SalesChannelState" } } } } } } }
+        "200": { description: Channels, content: { application/json: { schema: { type: object, properties: { tenant_id: { type: string }, sales_channels: { type: array, items: { $ref: "#/components/schemas/SalesChannelState" } }, active_channels: { type: array, items: { type: string } }, business_roles: { $ref: "#/components/schemas/BusinessRoles" }, marketplace_operator: { $ref: "#/components/schemas/MarketplaceOperator" } } } } } }
         "403": { $ref: "#/components/responses/SedraForbidden" }
   /businesses/{tenant}/experience:
     get:
@@ -285,6 +418,8 @@ paths:
                   active_modules: { type: array, items: { type: string } }
                   sales_channels: { type: array, items: { $ref: "#/components/schemas/SalesChannelState" } }
                   entitlements: { type: object }
+                  business_roles: { $ref: "#/components/schemas/BusinessRoles" }
+                  marketplace_operator: { $ref: "#/components/schemas/MarketplaceOperator" }
         "403": { $ref: "#/components/responses/SedraForbidden" }
   /businesses/{tenant}/profile:
     post:
@@ -934,10 +1069,75 @@ components:
       type: object
       required: [id, status, active]
       properties:
-        id: { type: string, enum: [website, marketplace, vending, pos, external] }
+        id: { type: string, description: "website | marketplace (Sedra Marketplace, or the business's own marketplace for operators) | marketplace:{handle} (another marketplace) | vending | pos | external" }
         name: { type: string }
+        name_ar: { type: string }
+        kind: { type: string, enum: [own_storefront, marketplace_participation, marketplace_operator, vending, pos, integration] }
         status: { type: string, enum: [available, preview, planned] }
         active: { type: boolean }
+        approval_status: { type: [string, "null"], enum: [none, pending, approved, rejected, suspended, withdrawn, null], description: "Marketplace participation only" }
+        description: { type: string }
+        marketplace: { type: [object, "null"], properties: { tenant_id: { type: string }, handle: { type: string }, name: { type: string }, is_sedra_marketplace: { type: boolean } } }
+        participation_id: { type: [string, "null"] }
+        commission_rate: { type: [number, "null"] }
+        actions: { type: array, items: { type: object, properties: { id: { type: string }, method: { type: string }, path: { type: string }, label: { type: string }, min_role: { type: string } } } }
+    BusinessRoles:
+      type: object
+      description: "A business can hold several roles at once. Joining a marketplace never changes mode."
+      properties:
+        independent_merchant: { type: boolean }
+        marketplace_participant: { type: boolean }
+        marketplace_operator: { type: boolean }
+        is_sedra_marketplace: { type: boolean }
+        mode: { type: string, enum: [single, marketplace] }
+        mode_meaning: { type: string }
+    MarketplaceOperator:
+      type: object
+      properties:
+        enabled: { type: boolean }
+        accepting_vendors: { type: [boolean, "null"] }
+        is_sedra_marketplace: { type: boolean }
+        vendors: { type: integer }
+        participants: { type: object, properties: { pending: { type: integer }, approved: { type: integer } } }
+    Money:
+      type: object
+      properties: { currency_code: { type: string }, amount: { type: string, description: "Exact decimal string (BHD has 3 decimals)" } }
+    SalesTotals:
+      type: object
+      description: "Per currency. Amounts are exact decimal strings. Never Sedra revenue."
+      properties:
+        currency_code: { type: string }
+        orders_count: { type: integer }
+        reservations_count: { type: integer }
+        canceled_count: { type: integer }
+        gross_sales: { type: string, description: "Item price x quantity before discounts, shipping and tax (service price for reservations)" }
+        discounts: { type: string }
+        refunds: { type: string }
+        net_sales: { type: string, description: "gross_sales - discounts - refunds" }
+        shipping: { type: string }
+        taxes: { type: string }
+        total_sales: { type: string, description: "Charged to customers" }
+        paid: { type: string, description: "Payments captured" }
+        outstanding: { type: string }
+        processing_fees: { type: ["null"], description: "Not reported by providers yet" }
+    Profile:
+      type: object
+      properties:
+        user_id: { type: string }
+        email: { type: [string, "null"] }
+        email_source: { type: [string, "null"] }
+        first_name: { type: [string, "null"] }
+        last_name: { type: [string, "null"] }
+        full_name: { type: [string, "null"] }
+        display_name: { type: [string, "null"] }
+        phone: { type: [string, "null"], description: "Contact information only; not a sign-in method" }
+        phone_verified: { type: boolean }
+        avatar_url: { type: [string, "null"] }
+        locale: { type: [string, "null"], enum: [en, ar, null] }
+        preferences: { type: object, properties: { notifications: { type: object, additionalProperties: { type: boolean }, description: "approvals, orders, bookings, payments, applications, devices, platform" } } }
+        notification_categories: { type: array, items: { type: object, properties: { id: { type: string }, name: { type: object, properties: { en: { type: string }, ar: { type: string } } } } } }
+        sign_in_methods: { type: integer }
+        created_at: { type: string, format: date-time }
     Me:
       type: object
       properties:

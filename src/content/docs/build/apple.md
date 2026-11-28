@@ -70,3 +70,15 @@ namingStrategy: idiomatic
 :::note[No official Swift SDK yet]
 Sedra does **not** publish a Swift SDK today. The Sedra app team keeps a private Swift client for the App API; it is not a supported public package. Until an SDK is released and tested, use URLSession directly or generate a client from the [OpenAPI downloads](/reference/downloads/).
 :::
+
+## My Profile
+
+Signed-in people (any role) can manage their profile through the Sedra App API:
+
+- `GET` and `PATCH /sedra/app/me/profile` read and update the name, display name, contact phone, language and notification preferences by category. Push notifications honour these preferences.
+- `POST /sedra/app/me/avatar` uploads a photo as base64: PNG, JPEG or WebP, at most 2 MB, checked by content. `DELETE` removes it.
+
+Linked sign-in methods, sessions and account deletion are handled inside the Sedra app and are not part of the public API.
+
+Errors include `user_message` (`en`, `ar`) for display. Keep using `code` and `details.reason` in your logic.
+

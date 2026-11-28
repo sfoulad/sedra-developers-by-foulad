@@ -16920,6 +16920,71 @@
         ]
       }
     },
+    "/store/sedra/payment-providers": {
+      "get": {
+        "description": "Use this instead of the region-wide provider list: several businesses can share a region, and each business offers only its own enabled gateways. Today this is the sandbox provider (pp_sedra_sandbox). Cached privately for 60 s, varying by publishable key.",
+        "operationId": "sedra_store_payment_providers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "payment_providers": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "mode": {
+                            "enum": [
+                              "sandbox",
+                              "live"
+                            ],
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "provider": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "provider",
+                          "name",
+                          "mode"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "payment_providers"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Providers"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Payment providers this business offers at checkout",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
     "/store/sedra/site": {
       "get": {
         "description": "Returns the published website configuration (theme, branding, navigation, home and page sections, SEO, contact, social) resolved from the publishable API key. With ?preview=<token> from the App API it returns the draft instead and is not cached. Otherwise cached privately for 60 s, varying by publishable key.",

@@ -42,6 +42,16 @@ paths:
         "200": { description: Website, content: { application/json: { schema: { type: object, required: [site], properties: { site: { type: object } } } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/sedra/payment-providers:
+    get:
+      operationId: sedra_store_payment_providers
+      tags: [Sedra store]
+      summary: Payment providers this business offers at checkout
+      description: "Use this instead of the region-wide provider list: several businesses can share a region, and each business offers only its own enabled gateways. Today this is the sandbox provider (pp_sedra_sandbox). Cached privately for 60 s, varying by publishable key."
+      security: [{ publishable_key: [] }]
+      responses:
+        "200": { description: Providers, content: { application/json: { schema: { type: object, required: [payment_providers], properties: { payment_providers: { type: array, items: { type: object, required: [id, provider, name, mode], properties: { id: { type: string }, provider: { type: string }, name: { type: string }, mode: { type: string, enum: [sandbox, live] } } } } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
   /store/sedra/categories:
     get:
       operationId: sedra_store_categories

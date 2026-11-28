@@ -282,6 +282,84 @@
         "x-sedra-vendor-aware": true
       }
     },
+    "/sedra/agent/invoke/billing.get": {
+      "post": {
+        "description": "The business's Sedra plan, price, subscription status and recent Sedra invoices. Separate from customer payments.",
+        "operationId": "billing_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "Sedra subscription",
+        "tags": [
+          "billing"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "billing.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "billing_get",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/bookings.approve": {
       "post": {
         "description": "Approves a booking waiting for merchant confirmation (services that require confirmation).",
@@ -6606,6 +6684,173 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/payments.accounts.list": {
+      "post": {
+        "description": "The business's connected payment gateways with mode (sandbox/live), status and which credential fields are set. Credential values are never returned.",
+        "operationId": "payments_accounts_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "List payment gateway accounts",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "payments.accounts.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "payments_accounts_list",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.summary": {
+      "post": {
+        "description": "Customer payments this business received in a period, by currency and provider (authorized, captured, refunded, net). Merchant money, not Sedra revenue; sandbox payments are test data. Default: last 30 days.",
+        "operationId": "payments_summary",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "Payments received",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "payments.summary",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "payments_summary",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/platform.capabilities": {
       "post": {
         "description": "Lists every Sedra capability with its input schema, required scope and whether it needs approval. Only capabilities you hold the scope for are marked usable.",
@@ -8228,6 +8473,10 @@
     },
     {
       "description": "",
+      "name": "billing"
+    },
+    {
+      "description": "",
       "name": "bookings"
     },
     {
@@ -8265,6 +8514,10 @@
     {
       "description": "Orders, fulfilment and refunds.",
       "name": "orders"
+    },
+    {
+      "description": "",
+      "name": "payments"
     },
     {
       "description": "Discover your identity and the operations you may use.",

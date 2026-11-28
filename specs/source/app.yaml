@@ -13,6 +13,8 @@ servers:
 security: [{ app_session: [] }]
 tags:
   - { name: Marketplace, description: "Marketplace participation for independent businesses, and marketplace operator moderation" }
+  - { name: Payments, description: "The business's own payment gateway accounts (credentials are write-only) and the payments it received" }
+  - { name: Billing, description: "The business's Sedra subscription and invoices (sandbox)" }
   - { name: Website, description: "Merchant website themes, draft, publish and rollback, and domains" }
   - { name: Businesses, description: "Business modules, entitlements and the app experience" }
   - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
@@ -569,6 +571,163 @@ paths:
       tags: [Website]
       summary: "Stop using this domain"
       description: "Owner. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /payment-providers:
+    get:
+      operationId: app_payment_providers
+      tags: [Payments]
+      summary: "Payment gateways a business can connect"
+      description: "Any signed-in user. integration is available or planned; split_payments is always false. Secret fields are write-only. Planned gateways can store credentials but cannot be enabled yet."
+      parameters: []
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts:
+    get:
+      operationId: app_payment_accounts
+      tags: [Payments]
+      summary: "This business's payment gateway accounts"
+      description: "Managers. Shows status and which secret fields are set (with a short fingerprint); credential values are never returned."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+    post:
+      operationId: app_payment_account_create
+      tags: [Payments]
+      summary: "Connect a payment gateway account"
+      description: "Owner. Only sandbox mode is accepted (403 live_payments_not_authorized). Sandbox accounts refuse live credentials (400 live_credential_in_sandbox). Secrets are encrypted and write-only. One account per provider and mode (409). Audited without values."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [provider], additionalProperties: false, properties: { provider: { type: string }, mode: { type: string, enum: [sandbox, live], default: sandbox }, display_name: { type: string, maxLength: 80 }, config: { type: object, additionalProperties: { type: [string, "null"], maxLength: 512 }, description: "Field values keyed by the provider field key from /payment-providers. Secret fields are write-only. null removes a field." } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts/{id}:
+    post:
+      operationId: app_payment_account_update
+      tags: [Payments]
+      summary: "Update a payment gateway account"
+      description: "Owner. Sent secret fields replace the stored ones; omitted ones are kept. Changing credentials requires verification again and stops an enabled account."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, properties: { display_name: { type: [string, "null"], maxLength: 80 }, config: { type: object, additionalProperties: { type: [string, "null"], maxLength: 512 }, description: "Field values keyed by the provider field key from /payment-providers. Secret fields are write-only. null removes a field." } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts/{id}/verify:
+    post:
+      operationId: app_payment_account_verify
+      tags: [Payments]
+      summary: "Check stored credentials with the provider"
+      description: "Owner. Returns verified false with reason integration_not_available for planned gateways."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts/{id}/enable:
+    post:
+      operationId: app_payment_account_enable
+      tags: [Payments]
+      summary: "Offer this gateway at checkout"
+      description: "Owner. Only verified sandbox accounts of available integrations (409 integration_not_available or not_verified)."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts/{id}/disable:
+    post:
+      operationId: app_payment_account_disable
+      tags: [Payments]
+      summary: "Stop offering this gateway"
+      description: "Owner."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts/{id}/remove:
+    post:
+      operationId: app_payment_account_remove
+      tags: [Payments]
+      summary: "Erase the stored credentials"
+      description: "Owner. The encrypted credentials are deleted and the account is no longer listed."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/accounts/{id}/events:
+    get:
+      operationId: app_payment_account_events
+      tags: [Payments]
+      summary: "Account change history"
+      description: "Owner. Never contains credential values."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/transactions:
+    get:
+      operationId: app_payment_transactions
+      tags: [Payments]
+      summary: "Customer payments received"
+      description: "Managers. Payments for this business's orders and bookings, newest first, with exact decimal amounts and source (order or booking). Merchant money, not Sedra revenue. Default period 90 days, at most 366."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time } }, { name: to, in: query, schema: { type: string, format: date-time } }, { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }, { name: cursor, in: query, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/summary:
+    get:
+      operationId: app_payment_summary
+      tags: [Payments]
+      summary: "Payments received by currency and provider"
+      description: "Managers. authorized, captured, refunded and net as exact decimal strings. Sandbox payments are test data. Default period 30 days."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time } }, { name: to, in: query, schema: { type: string, format: date-time } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/billing:
+    get:
+      operationId: app_billing
+      tags: [Billing]
+      summary: "Your Sedra subscription"
+      description: "Managers. Plan, price, cycle, status and issued Sedra invoices. Separate from customer payments. Platform billing runs in sandbox: nothing is charged."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/billing/invoices/{id}:
+    get:
+      operationId: app_billing_invoice
+      tags: [Billing]
+      summary: "One Sedra invoice"
+      description: "Managers. Draft invoices are not visible."
       parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: object } } } }

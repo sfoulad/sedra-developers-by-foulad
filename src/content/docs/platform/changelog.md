@@ -3,6 +3,14 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (payments and billing)
+
+- **Merchant payment accounts**: a business connects its own gateway with a form described by `GET /sedra/app/payment-providers`. Credentials are encrypted and write-only. Sandbox only; Tap Payments, BENEFIT and CrediMax are listed as planned. See [Payments](/build/payments/).
+- **Sedra App API**: `/payment-providers`, `/businesses/{tenant}/payments/*` (accounts, verify, enable, disable, remove, events, transactions, summary), `/businesses/{tenant}/billing`.
+- **Storefront API**: `GET /store/sedra/payment-providers` lists the providers this business offers.
+- **Agent API and MCP**: read-only `payments_accounts_list`, `payments_summary`, `billing_get`. Credentials are never available to AI assistants.
+- **Sedra subscription**: plan and invoices are visible to the business (sandbox; nothing is charged).
+
 ## 2026-11-28 (websites and domains)
 
 - **Websites**: themes (`retail`, `services`, `salon`, `hybrid`), validated sections, draft, preview, publish with version history and rollback. See [Themes, websites and domains](/build/themes/).

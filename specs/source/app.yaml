@@ -131,6 +131,57 @@ paths:
         "200": { description: Joined, content: { application/json: { schema: { type: object, properties: { joined: { type: object, properties: { tenant_id: { type: string }, vendor_id: { type: [string, "null"] }, role: { type: string } } }, me: { $ref: "#/components/schemas/Me" } } } } } }
         "404": { $ref: "#/components/responses/SedraNotFound" }
         "409": { $ref: "#/components/responses/SedraConflict" }
+  /notifications:
+    get:
+      operationId: app_notifications_list
+      tags: [Account]
+      summary: My notification inbox
+      description: Every notification the platform sends you (approvals, orders, applications), newest first, whether or not a push was delivered.
+      parameters:
+        - { name: unread, in: query, schema: { type: string, enum: ["1"] }, description: Only unread }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 30 } }
+        - { name: cursor, in: query, schema: { type: string }, description: next_cursor from the previous page }
+      responses:
+        "200":
+          description: Inbox page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notifications, unread_count, next_cursor]
+                properties:
+                  notifications:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, type, title, body, created_at]
+                      properties:
+                        id: { type: string }
+                        type: { type: string, examples: [approval, order, application] }
+                        title: { type: string }
+                        body: { type: string }
+                        data: { type: [object, "null"], additionalProperties: { type: string } }
+                        tenant_id: { type: [string, "null"] }
+                        created_at: { type: string, format: date-time }
+                        read_at: { type: [string, "null"], format: date-time }
+                  unread_count: { type: integer }
+                  next_cursor: { type: [string, "null"] }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+  /notifications/read:
+    post:
+      operationId: app_notifications_read
+      tags: [Account]
+      summary: Mark notifications as read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, properties: { ids: { type: array, maxItems: 200, items: { type: string } }, all: { type: boolean } } }
+      responses:
+        "200": { description: Marked, content: { application/json: { schema: { type: object, required: [marked_read], properties: { marked_read: { type: integer } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
   /push/register:
     post:
       operationId: app_push_register

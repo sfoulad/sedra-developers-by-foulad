@@ -3,6 +3,10 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (notification inbox)
+
+- **Sedra App API**: `GET /sedra/app/notifications` (inbox with unread count and cursor) and `POST /sedra/app/notifications/read`. Every notification is recorded, even when no push was delivered.
+
 ## 2026-11-28 (contract accuracy)
 
 - **Storefront contract corrected** with Sedra overlays: 135 properties that the API returns as `null` are now nullable, and field-selectable entities no longer declare `required` fields. Every documented live response validates against the schema, and generated Swift clients decode them.

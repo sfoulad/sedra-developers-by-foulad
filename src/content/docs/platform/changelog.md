@@ -3,6 +3,13 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (marketplace participation)
+
+- **Independent businesses can sell in a marketplace** without duplicating anything: published products join the marketplace's sales channel with shared inventory, and published services book against the business's own staff and resources (no double booking across channels). Operators moderate every listing. Payouts are reported, not transferred.
+- **Sedra App API**: `/businesses/{tenant}/marketplace/*` (participations, listings, operator queue).
+- **Storefront API**: a marketplace's key also lists and books services published by participating businesses (`business_id` on each service).
+- **Agent API and MCP**: `reports_sales_by_channel`.
+
 ## 2026-11-28 (bookings)
 
 - **Sedra Bookings** is available (module `reservations`): services, staff, resources, schedules, a server-side availability engine, holds with double-booking protection, deposits and prepayments (sandbox), cancellation and rescheduling policies, calendar and reports. See [Bookings and reservations](/build/bookings/).

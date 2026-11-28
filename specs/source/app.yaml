@@ -12,6 +12,7 @@ servers:
   - { url: https://api.sedra.one/sedra/app, description: "Development (demo data, sandbox payments)" }
 security: [{ app_session: [] }]
 tags:
+  - { name: Marketplace, description: "Marketplace participation for independent businesses, and marketplace operator moderation" }
   - { name: Businesses, description: "Business modules, entitlements and the app experience" }
   - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
   - { name: Account, description: "Who am I, which experience to show, invitations, push." }
@@ -292,6 +293,140 @@ paths:
       responses:
         "200": { description: Saved, content: { application/json: { schema: { type: object, properties: { tenant_id: { type: string }, industry: { type: [string, "null"] } } } } } }
         "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/marketplace/participations:
+    get:
+      operationId: app_mkt_participations
+      tags: [Marketplace]
+      summary: "This business's marketplace participations"
+      description: "Members."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+    post:
+      operationId: app_mkt_apply
+      tags: [Marketplace]
+      summary: "Apply to sell in a marketplace"
+      description: "Owner. Requires the marketplace_participation entitlement. 409 with details.participation_id if already pending, approved or suspended."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [marketplace], properties: { marketplace: { type: string }, note: { type: string } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/participations/{id}/withdraw:
+    post:
+      operationId: app_mkt_withdraw
+      tags: [Marketplace]
+      summary: "Leave a marketplace"
+      description: "Owner. All listings are unpublished; order history stays."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/listings:
+    get:
+      operationId: app_mkt_listings
+      tags: [Marketplace]
+      summary: "This business's marketplace listings"
+      description: "Members. Optional ?status=pending_review|published|rejected|unpublished."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+    post:
+      operationId: app_mkt_listing_submit
+      tags: [Marketplace]
+      summary: "Ask to sell a product or service in a marketplace"
+      description: "Manager. Products join the marketplace sales channel without duplication; services book against the business's own staff and resources."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [participation_id, kind, item_id], properties: { participation_id: { type: string }, kind: { type: string, enum: [product, service] }, item_id: { type: string } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/listings/{id}/unpublish:
+    post:
+      operationId: app_mkt_listing_unpublish
+      tags: [Marketplace]
+      summary: "Stop selling an item in the marketplace"
+      description: "Manager of the business or the marketplace operator."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/operator/participants:
+    get:
+      operationId: app_mkt_op_participants
+      tags: [Marketplace]
+      summary: "Businesses in THIS marketplace (operator)"
+      description: "{tenant} is the marketplace. Managers and owners of the marketplace; vendor seats are refused. ?status=pending|approved|rejected|suspended|withdrawn."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/operator/participants/{id}/decide:
+    post:
+      operationId: app_mkt_op_decide
+      tags: [Marketplace]
+      summary: "Approve or reject a business (operator)"
+      description: "Approval creates a vendor record (commission) and lets the marketplace channel sell from the business's stock locations. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [approve], properties: { approve: { type: boolean }, commission_rate: { type: number, minimum: 0, maximum: 50 }, note: { type: string } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/operator/participants/{id}/suspend:
+    post:
+      operationId: app_mkt_op_suspend
+      tags: [Marketplace]
+      summary: "Suspend a business (operator)"
+      description: "Unpublishes its listings. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/operator/listings:
+    get:
+      operationId: app_mkt_op_listings
+      tags: [Marketplace]
+      summary: "Listings submitted to THIS marketplace (operator)"
+      description: "?status=pending_review for the moderation queue."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/marketplace/operator/listings/{id}/moderate:
+    post:
+      operationId: app_mkt_op_moderate
+      tags: [Marketplace]
+      summary: "Publish or reject a listing (operator)"
+      description: "Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [approve], properties: { approve: { type: boolean }, note: { type: string } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
   /push/register:
     post:
       operationId: app_push_register

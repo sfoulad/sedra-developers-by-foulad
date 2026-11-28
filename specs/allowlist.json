@@ -65,6 +65,7 @@
     "reports_compare_businesses",
     "reports_daily_briefing",
     "reports_inventory",
+    "reports_sales_by_channel",
     "reports_sales_summary",
     "storefront_content_get",
     "storefront_content_update",

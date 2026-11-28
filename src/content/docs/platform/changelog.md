@@ -3,6 +3,11 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (reports and deprecation headers)
+
+- `reports.sales_summary` (MCP tool `reports_sales_summary`) now also returns `refunded` and `net_revenue`. Refunds are attributed to the order's date.
+- Responses on earlier, non-Sedra paths now include `Deprecation: true` and a `Link` header pointing to the Sedra path. Those paths keep working.
+
 ## 2026-11-28 (update)
 
 - **Sedra paths.** Every public endpoint now uses Sedra paths: `/sedra/agent`, `/sedra/app`, `/sedra/devices` and `/store/sedra/*`. Earlier paths keep working as aliases, but new code should use the Sedra paths.

@@ -47,9 +47,15 @@ jobs:
 
   swift-generated-clients:
     # Apple's swift-openapi-generator builds clients from the published contracts and decodes live responses.
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Select the newest installed Xcode (needs Swift 6.2+)
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          echo "Using $X"; swift --version
+          swift --version | grep -Eq 'Swift version (6\.([2-9]|[1-9][0-9])|[7-9])' || { echo "::error::Swift 6.2+ required by swift-openapi-runtime 1.13"; exit 1; }
       - name: Generate, build and decode live responses
         run: bash scripts/test-swift.sh
 

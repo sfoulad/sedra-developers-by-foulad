@@ -1,5 +1,16 @@
 {
   "components": {
+    "parameters": {
+      "TenantPath": {
+        "description": "Business handle or ten_ id",
+        "in": "path",
+        "name": "tenant",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
     "responses": {
       "SedraBadRequest": {
         "content": {
@@ -176,6 +187,58 @@
               "string",
               "null"
             ]
+          }
+        },
+        "type": "object"
+      },
+      "Entitlements": {
+        "properties": {
+          "features": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
+          },
+          "limits": {
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "type": "object"
+          },
+          "modules": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
+          },
+          "overrides": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "plan": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "tenant_id": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -363,6 +426,143 @@
             "type": "object"
           }
         },
+        "type": "object"
+      },
+      "ModuleDef": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "properties": {
+              "ar": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "requires": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sales_channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "screens": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "preview",
+              "planned"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ModuleState": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ModuleDef"
+          },
+          {
+            "properties": {
+              "active": {
+                "description": "enabled AND entitled AND not planned",
+                "type": "boolean"
+              },
+              "can_enable": {
+                "type": "boolean"
+              },
+              "config": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "disabled_at": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "enabled_at": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "entitled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled",
+              "entitled",
+              "active"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "SalesChannelState": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "id": {
+            "enum": [
+              "website",
+              "marketplace",
+              "vending",
+              "pos",
+              "external"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "preview",
+              "planned"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "active"
+        ],
         "type": "object"
       },
       "SedraError": {
@@ -988,6 +1188,369 @@
         ]
       }
     },
+    "/businesses/{tenant}/entitlements": {
+      "get": {
+        "operationId": "app_business_entitlements",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entitlements"
+                }
+              }
+            },
+            "description": "Entitlements"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Plan, modules, features and limits the business is entitled to",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
+    "/businesses/{tenant}/experience": {
+      "get": {
+        "description": "Authoritative list computed from active modules, entitlements and the caller's role. Vendor seats get vendor screens only. Render only screens listed here; ignore unknown screen ids.",
+        "operationId": "app_business_experience",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "active_modules": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "entitlements": {
+                      "type": "object"
+                    },
+                    "role": {
+                      "enum": [
+                        "viewer",
+                        "operator",
+                        "manager",
+                        "owner",
+                        "platform_admin"
+                      ],
+                      "type": "string"
+                    },
+                    "sales_channels": {
+                      "items": {
+                        "$ref": "#/components/schemas/SalesChannelState"
+                      },
+                      "type": "array"
+                    },
+                    "screens": {
+                      "examples": [
+                        [
+                          "home",
+                          "notifications",
+                          "products",
+                          "orders",
+                          "modules"
+                        ]
+                      ],
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "tenant_id": {
+                      "type": "string"
+                    },
+                    "vendor_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tenant_id",
+                    "role",
+                    "screens",
+                    "active_modules",
+                    "sales_channels"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Experience"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Screens the app should show for me in this business",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
+    "/businesses/{tenant}/modules": {
+      "get": {
+        "operationId": "app_business_modules",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "industry": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "modules": {
+                      "items": {
+                        "$ref": "#/components/schemas/ModuleState"
+                      },
+                      "type": "array"
+                    },
+                    "tenant_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tenant_id",
+                    "modules"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Modules"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "A business's modules (enabled, entitled, active)",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
+    "/businesses/{tenant}/modules/{module}": {
+      "post": {
+        "description": "Enabling checks availability, entitlement and required modules (409 with details.requires). Disabling is refused while dependent modules are on (409 with details.dependants) and never deletes records. Marketplace vendor accounts cannot change modules. Audited.",
+        "operationId": "app_business_module_set",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "module",
+            "required": true,
+            "schema": {
+              "examples": [
+                "commerce.physical"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "config": {
+                    "type": "object"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "module_id": {
+                      "type": "string"
+                    },
+                    "previous_status": {
+                      "type": "string"
+                    },
+                    "records_kept": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "enum": [
+                        "enabled",
+                        "disabled"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "module_id",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Changed"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Enable or disable a module (business owner)",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
+    "/businesses/{tenant}/profile": {
+      "post": {
+        "operationId": "app_business_profile",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "industry": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "industry"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "industry": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tenant_id": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Set the business industry (owner; descriptive only)",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
+    "/businesses/{tenant}/sales-channels": {
+      "get": {
+        "operationId": "app_business_sales_channels",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "sales_channels": {
+                      "items": {
+                        "$ref": "#/components/schemas/SalesChannelState"
+                      },
+                      "type": "array"
+                    },
+                    "tenant_id": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Channels"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Where the business can sell, given its active modules",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
     "/capabilities": {
       "get": {
         "description": "Same catalog as the Agent API, including app-only (human-only) team operations.",
@@ -1268,6 +1831,61 @@
         "summary": "Who am I",
         "tags": [
           "Account"
+        ]
+      }
+    },
+    "/modules": {
+      "get": {
+        "description": "Modules with honest status (available, preview, planned), industries and onboarding suggestions. Industry is descriptive only.",
+        "operationId": "app_modules_catalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "industries": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "modules": {
+                      "items": {
+                        "$ref": "#/components/schemas/ModuleDef"
+                      },
+                      "type": "array"
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "suggestions": {
+                      "additionalProperties": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "modules",
+                    "industries"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Catalog"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "Business module catalog",
+        "tags": [
+          "Businesses"
         ]
       }
     },
@@ -1591,6 +2209,10 @@
     }
   ],
   "tags": [
+    {
+      "description": "Business modules, entitlements and the app experience",
+      "name": "Businesses"
+    },
     {
       "description": "Exchange an Apple or Google identity token for a Sedra session.",
       "name": "Authentication"

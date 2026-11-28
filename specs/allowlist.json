@@ -2,6 +2,7 @@
   "_comment": "PUBLIC API ALLOWLIST. Reviewed list of operations that may appear on developers.sedra.one. New backend operations are held back until added here in a reviewed pull request. Excluded on purpose (storefront): Medusa /store/product-categories, /store/collections and /store/orders (list) are platform-wide in Sedra's multi-business setup; use the Sedra store extensions instead.",
   "agent": [
     "approvals_list",
+    "business_modules_list",
     "catalog_categories_create",
     "catalog_categories_list",
     "catalog_prices_bulk_update",

@@ -282,6 +282,84 @@
         "x-sedra-vendor-aware": true
       }
     },
+    "/sedra/agent/invoke/business.modules.list": {
+      "post": {
+        "description": "Which business modules (physical products, marketplace, vending, reservations...) are enabled, entitled and active for the selected business, plus its plan features and limits. Read-only; enabling modules is reserved for the business owner in the Sedra app.",
+        "operationId": "business_modules_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "List business modules",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.modules.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_modules_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/catalog.categories.create": {
       "post": {
         "description": "Creates a product category in the selected business (optionally under a parent category of the same business).",
@@ -4275,6 +4353,10 @@
     {
       "description": "Sensitive operations awaiting human approval.",
       "name": "approvals"
+    },
+    {
+      "description": "",
+      "name": "business"
     },
     {
       "description": "Products, prices and categories.",

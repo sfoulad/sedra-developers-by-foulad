@@ -12,6 +12,7 @@ servers:
   - { url: https://api.sedra.one/sedra/app, description: "Development (demo data, sandbox payments)" }
 security: [{ app_session: [] }]
 tags:
+  - { name: Businesses, description: "Business modules, entitlements and the app experience" }
   - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
   - { name: Account, description: "Who am I, which experience to show, invitations, push." }
   - { name: Waiting list, description: Apply to sell on Sedra (own store or marketplace vendor). }
@@ -182,6 +183,115 @@ paths:
         "200": { description: Marked, content: { application/json: { schema: { type: object, required: [marked_read], properties: { marked_read: { type: integer } } } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /modules:
+    get:
+      operationId: app_modules_catalog
+      tags: [Businesses]
+      summary: Business module catalog
+      description: Modules with honest status (available, preview, planned), industries and onboarding suggestions. Industry is descriptive only.
+      responses:
+        "200":
+          description: Catalog
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [modules, industries]
+                properties:
+                  modules: { type: array, items: { $ref: "#/components/schemas/ModuleDef" } }
+                  industries: { type: array, items: { type: string } }
+                  suggestions: { type: object, additionalProperties: { type: array, items: { type: string } } }
+                  note: { type: string }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /businesses/{tenant}/modules:
+    get:
+      operationId: app_business_modules
+      tags: [Businesses]
+      summary: A business's modules (enabled, entitled, active)
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200":
+          description: Modules
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tenant_id, modules]
+                properties:
+                  tenant_id: { type: string }
+                  industry: { type: [string, "null"] }
+                  modules: { type: array, items: { $ref: "#/components/schemas/ModuleState" } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/modules/{module}:
+    post:
+      operationId: app_business_module_set
+      tags: [Businesses]
+      summary: Enable or disable a module (business owner)
+      description: Enabling checks availability, entitlement and required modules (409 with details.requires). Disabling is refused while dependent modules are on (409 with details.dependants) and never deletes records. Marketplace vendor accounts cannot change modules. Audited.
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: module, in: path, required: true, schema: { type: string, examples: [commerce.physical] } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [enabled], additionalProperties: false, properties: { enabled: { type: boolean }, config: { type: object } } }
+      responses:
+        "200": { description: Changed, content: { application/json: { schema: { type: object, required: [module_id, status], properties: { module_id: { type: string }, status: { type: string, enum: [enabled, disabled] }, previous_status: { type: string }, records_kept: { type: boolean } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/entitlements:
+    get:
+      operationId: app_business_entitlements
+      tags: [Businesses]
+      summary: Plan, modules, features and limits the business is entitled to
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: Entitlements, content: { application/json: { schema: { $ref: "#/components/schemas/Entitlements" } } } }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/sales-channels:
+    get:
+      operationId: app_business_sales_channels
+      tags: [Businesses]
+      summary: Where the business can sell, given its active modules
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: Channels, content: { application/json: { schema: { type: object, properties: { tenant_id: { type: string }, sales_channels: { type: array, items: { $ref: "#/components/schemas/SalesChannelState" } } } } } } }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/experience:
+    get:
+      operationId: app_business_experience
+      tags: [Businesses]
+      summary: Screens the app should show for me in this business
+      description: Authoritative list computed from active modules, entitlements and the caller's role. Vendor seats get vendor screens only. Render only screens listed here; ignore unknown screen ids.
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200":
+          description: Experience
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tenant_id, role, screens, active_modules, sales_channels]
+                properties:
+                  tenant_id: { type: string }
+                  role: { type: string, enum: [viewer, operator, manager, owner, platform_admin] }
+                  vendor_id: { type: [string, "null"] }
+                  screens: { type: array, items: { type: string }, examples: [[home, notifications, products, orders, modules]] }
+                  active_modules: { type: array, items: { type: string } }
+                  sales_channels: { type: array, items: { $ref: "#/components/schemas/SalesChannelState" } }
+                  entitlements: { type: object }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+  /businesses/{tenant}/profile:
+    post:
+      operationId: app_business_profile
+      tags: [Businesses]
+      summary: Set the business industry (owner; descriptive only)
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [industry], additionalProperties: false, properties: { industry: { type: [string, "null"] } } } } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { type: object, properties: { tenant_id: { type: string }, industry: { type: [string, "null"] } } } } } }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
   /push/register:
     post:
       operationId: app_push_register
@@ -327,6 +437,8 @@ paths:
         "404": { $ref: "#/components/responses/SedraNotFound" }
         "409": { $ref: "#/components/responses/SedraConflict" }
 components:
+  parameters:
+    TenantPath: { name: tenant, in: path, required: true, schema: { type: string }, description: "Business handle or ten_ id" }
   securitySchemes:
     app_session: { type: http, scheme: bearer, bearerFormat: JWT, description: "Access token from /auth/apple or /auth/google (30 minutes). Refresh with /auth/refresh." }
   responses:
@@ -343,6 +455,47 @@ components:
               expires_in: { type: integer, example: 1800 }
               refresh_token: { type: string, description: "Opaque, rotates on every refresh" }
   schemas:
+    ModuleDef:
+      type: object
+      required: [id, name, status]
+      properties:
+        id: { type: string }
+        name: { type: object, properties: { en: { type: string }, ar: { type: string } } }
+        description: { type: string }
+        status: { type: string, enum: [available, preview, planned] }
+        requires: { type: array, items: { type: string } }
+        screens: { type: array, items: { type: string } }
+        sales_channels: { type: array, items: { type: string } }
+    ModuleState:
+      allOf:
+        - $ref: "#/components/schemas/ModuleDef"
+        - type: object
+          required: [enabled, entitled, active]
+          properties:
+            enabled: { type: boolean }
+            entitled: { type: boolean }
+            active: { type: boolean, description: "enabled AND entitled AND not planned" }
+            can_enable: { type: boolean }
+            config: { type: [object, "null"] }
+            enabled_at: { type: [string, "null"], format: date-time }
+            disabled_at: { type: [string, "null"], format: date-time }
+    Entitlements:
+      type: object
+      properties:
+        tenant_id: { type: string }
+        plan: { type: [object, "null"], properties: { code: { type: string }, version: { type: integer }, name: { type: string } } }
+        modules: { type: object, additionalProperties: { type: boolean } }
+        features: { type: object, additionalProperties: { type: boolean } }
+        limits: { type: object, additionalProperties: { type: [integer, "null"] } }
+        overrides: { type: array, items: { type: object } }
+    SalesChannelState:
+      type: object
+      required: [id, status, active]
+      properties:
+        id: { type: string, enum: [website, marketplace, vending, pos, external] }
+        name: { type: string }
+        status: { type: string, enum: [available, preview, planned] }
+        active: { type: boolean }
     Me:
       type: object
       properties:

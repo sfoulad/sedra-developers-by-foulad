@@ -163,6 +163,89 @@
         "x-sedra-vendor-aware": true
       }
     },
+    "/sedra/agent/invoke/business.modules.list": {
+      "post": {
+        "description": "Which business modules (physical products, marketplace, vending, reservations...) are enabled, entitled and active for the selected business, plus its plan features and limits. Read-only; enabling modules is reserved for the business owner in the Sedra app.\n\nScope: `platform:read`. Min role: `viewer`.",
+        "operationId": "business_modules_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List business modules",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.modules.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_modules_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/catalog.categories.create": {
       "post": {
         "description": "Creates a product category in the selected business (optionally under a parent category of the same business).\n\nScope: `catalog:write`. Min role: `operator`.",

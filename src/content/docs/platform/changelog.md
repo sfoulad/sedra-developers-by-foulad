@@ -3,6 +3,12 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (business modules)
+
+- **Business modules**: a business enables what it offers (physical products, marketplace, vending preview; more are listed as *planned* and cannot be enabled yet). Operations from an inactive module are refused with `forbidden` and `details.module`.
+- **Sedra App API**: `/modules`, `/businesses/{tenant}/modules`, `/businesses/{tenant}/modules/{module}`, `/businesses/{tenant}/entitlements`, `/businesses/{tenant}/sales-channels`, `/businesses/{tenant}/experience`, `/businesses/{tenant}/profile`.
+- **MCP / Agent API**: new read-only tool `business_modules_list`.
+
 ## 2026-11-28 (notification inbox)
 
 - **Sedra App API**: `GET /sedra/app/notifications` (inbox with unread count and cursor) and `POST /sedra/app/notifications/read`. Every notification is recorded, even when no push was delivered.

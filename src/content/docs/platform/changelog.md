@@ -3,6 +3,15 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (contract accuracy)
+
+- **Storefront contract corrected** with Sedra overlays: 135 properties that the API returns as `null` are now nullable, and field-selectable entities no longer declare `required` fields. Every documented live response validates against the schema, and generated Swift clients decode them.
+- **MCP catalog corrected**: tool inputs are now shown as MCP sends them (flattened, plus `tenant`, `idempotency_key`, `dry_run`, `reason`), `current_business` is listed, and the catalog explains that each credential sees only the tools it can use. CI compares it with the live `tools/list`.
+- **Theme updates accept partial colors**: `storefront_content_update` with `theme_tokens` now accepts any subset of the six colors (previously all six were required).
+- **`jobs.status` is now platform-only** and no longer available to merchant or AI credentials.
+- **Try it** is turned off for the Sedra App and Device APIs, which do not accept browser requests by design.
+- New [Environments](/platform/environments/) page.
+
 ## 2026-11-28 (reports and deprecation headers)
 
 - `reports.sales_summary` (MCP tool `reports_sales_summary`) now also returns `refunded` and `net_revenue`. Refunds are attributed to the order's date.

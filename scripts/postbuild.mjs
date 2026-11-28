@@ -54,11 +54,18 @@ ${common}
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
 
+/version.json
+  Cache-Control: no-store
+
 /llms*.txt
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
 `
 fs.writeFileSync(path.join(DIST, "_headers"), headers)
+// Release identity, used by CI to verify that production serves this exact build.
+import { execSync } from "node:child_process"
+const commit = process.env.GITHUB_SHA || (() => { try { return execSync("git rev-parse HEAD").toString().trim() } catch { return "local" } })()
+fs.writeFileSync(path.join(DIST, "version.json"), JSON.stringify({ commit, built_at: new Date().toISOString() }) + "\n")
 // Preview deployments must never be indexed.
 fs.writeFileSync(path.join(DIST, "robots-preview.txt"), "User-agent: *\nDisallow: /\n")
 console.log(`postbuild: ${html.length} pages, ${hashes.size} inline script hashes, _headers written`)

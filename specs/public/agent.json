@@ -273,6 +273,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "approvals_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "operations:read",
         "x-sedra-supports-dry-run": false,
@@ -393,6 +394,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_categories_create",
         "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:write",
         "x-sedra-supports-dry-run": true,
@@ -470,6 +472,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_categories_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:read",
         "x-sedra-supports-dry-run": false,
@@ -599,6 +602,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_prices_bulk_update",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": true,
         "x-sedra-scope": "catalog:write",
         "x-sedra-supports-dry-run": true,
@@ -781,6 +785,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_products_create",
         "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:write",
         "x-sedra-supports-dry-run": true,
@@ -895,6 +900,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_products_delete",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": true,
         "x-sedra-scope": "catalog:write",
         "x-sedra-supports-dry-run": true,
@@ -981,6 +987,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_products_get",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:read",
         "x-sedra-supports-dry-run": false,
@@ -1084,6 +1091,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_products_search",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:read",
         "x-sedra-supports-dry-run": false,
@@ -1225,6 +1233,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_products_update",
         "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:write",
         "x-sedra-supports-dry-run": true,
@@ -1319,6 +1328,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "customers_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "customers:read",
         "x-sedra-supports-dry-run": false,
@@ -1442,6 +1452,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "devices_config_update",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "inventory:write",
         "x-sedra-supports-dry-run": true,
@@ -1519,6 +1530,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "devices_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "operations:read",
         "x-sedra-supports-dry-run": false,
@@ -1615,6 +1627,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "devices_vends_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "orders:read",
         "x-sedra-supports-dry-run": false,
@@ -1701,6 +1714,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "inventory_levels_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "inventory:read",
         "x-sedra-supports-dry-run": false,
@@ -1825,6 +1839,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "inventory_levels_set",
         "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "inventory:write",
         "x-sedra-supports-dry-run": true,
@@ -1902,83 +1917,13 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "inventory_stock_locations_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "inventory:read",
         "x-sedra-supports-dry-run": false,
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": false,
         "x-sedra-vendor-aware": true
-      }
-    },
-    "/sedra/agent/invoke/jobs.status": {
-      "post": {
-        "description": "Shows the heartbeat of Sedra background jobs (last run, status, run count). Platform-wide, read-only.",
-        "operationId": "jobs_status",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "input": {
-                    "additionalProperties": false,
-                    "properties": {},
-                    "type": "object"
-                  }
-                },
-                "required": [],
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/InvokeResult"
-                }
-              }
-            },
-            "description": "Success or dry-run"
-          },
-          "400": {
-            "$ref": "#/components/responses/SedraBadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/SedraUnauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/SedraForbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/SedraNotFound"
-          },
-          "429": {
-            "$ref": "#/components/responses/SedraRateLimited"
-          }
-        },
-        "security": [
-          {
-            "sedra_api_key": []
-          }
-        ],
-        "summary": "Monitor background jobs",
-        "tags": [
-          "jobs"
-        ],
-        "x-sedra-action": "read",
-        "x-sedra-capability": "jobs.status",
-        "x-sedra-human-only": false,
-        "x-sedra-mcp-tool": "jobs_status",
-        "x-sedra-min-role": "viewer",
-        "x-sedra-requires-approval": false,
-        "x-sedra-scope": "operations:read",
-        "x-sedra-supports-dry-run": false,
-        "x-sedra-tenant-scoped": false,
-        "x-sedra-untrusted-content": false,
-        "x-sedra-vendor-aware": false
       }
     },
     "/sedra/agent/invoke/marketplace.payouts.summary": {
@@ -2061,6 +2006,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "marketplace_payouts_summary",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "reports:read",
         "x-sedra-supports-dry-run": false,
@@ -2156,6 +2102,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "marketplace_vendor_orders_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "orders:read",
         "x-sedra-supports-dry-run": false,
@@ -2241,6 +2188,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "marketplace_vendors_list",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:read",
         "x-sedra-supports-dry-run": false,
@@ -2356,6 +2304,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "marketplace_vendors_set_commission",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": true,
         "x-sedra-scope": "payments:sensitive",
         "x-sedra-supports-dry-run": true,
@@ -2474,6 +2423,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "marketplace_vendors_set_status",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "catalog:write",
         "x-sedra-supports-dry-run": true,
@@ -2561,6 +2511,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "operations_audit_log",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "operations:read",
         "x-sedra-supports-dry-run": false,
@@ -2645,6 +2596,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "operations_failed",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "operations:read",
         "x-sedra-supports-dry-run": false,
@@ -2774,6 +2726,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "orders_fulfillment_create",
         "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "orders:write",
         "x-sedra-supports-dry-run": true,
@@ -2858,6 +2811,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "orders_get",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "orders:read",
         "x-sedra-supports-dry-run": false,
@@ -2964,6 +2918,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "orders_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "orders:read",
         "x-sedra-supports-dry-run": false,
@@ -3081,6 +3036,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "orders_refund",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": true,
         "x-sedra-scope": "payments:sensitive",
         "x-sedra-supports-dry-run": true,
@@ -3152,6 +3108,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "platform_capabilities",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "platform:read",
         "x-sedra-supports-dry-run": false,
@@ -3223,6 +3180,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "platform_whoami",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "platform:read",
         "x-sedra-supports-dry-run": false,
@@ -3349,6 +3307,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "promotions_create",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "promotions:write",
         "x-sedra-supports-dry-run": true,
@@ -3426,6 +3385,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "promotions_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "promotions:read",
         "x-sedra-supports-dry-run": false,
@@ -3541,6 +3501,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "promotions_set_status",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "promotions:write",
         "x-sedra-supports-dry-run": true,
@@ -3625,6 +3586,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "reports_compare_businesses",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "reports:read",
         "x-sedra-supports-dry-run": false,
@@ -3709,6 +3671,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "reports_daily_briefing",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "reports:read",
         "x-sedra-supports-dry-run": false,
@@ -3793,6 +3756,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "reports_inventory",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "reports:read",
         "x-sedra-supports-dry-run": false,
@@ -3803,7 +3767,7 @@
     },
     "/sedra/agent/invoke/reports.sales_summary": {
       "post": {
-        "description": "Revenue, order count, average order value, daily breakdown and top products for the selected business over a period (default last 30 days). Amounts are in the business currency (BHD has 3 decimals).",
+        "description": "Revenue, refunds, net revenue, order count, average order value, daily breakdown and top products for the selected business over a period (default last 30 days). Refunds are attributed to the order's date. Amounts are in the business currency (BHD has 3 decimals).",
         "operationId": "reports_sales_summary",
         "requestBody": {
           "content": {
@@ -3883,6 +3847,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "reports_sales_summary",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "reports:read",
         "x-sedra-supports-dry-run": false,
@@ -3960,6 +3925,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "storefront_content_get",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "storefront:read",
         "x-sedra-supports-dry-run": false,
@@ -4060,14 +4026,6 @@
                           ],
                           "type": "string"
                         },
-                        "required": [
-                          "primary",
-                          "accent",
-                          "background",
-                          "surface",
-                          "text",
-                          "muted"
-                        ],
                         "type": "object"
                       }
                     },
@@ -4142,6 +4100,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "storefront_content_update",
         "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "storefront:write",
         "x-sedra-supports-dry-run": true,
@@ -4219,6 +4178,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "tenant_config_get",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "platform:read",
         "x-sedra-supports-dry-run": false,
@@ -4290,6 +4250,7 @@
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "tenants_list",
         "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "platform:read",
         "x-sedra-supports-dry-run": false,
@@ -4330,10 +4291,6 @@
     {
       "description": "Stock levels and locations.",
       "name": "inventory"
-    },
-    {
-      "description": "Background job health.",
-      "name": "jobs"
     },
     {
       "description": "Marketplace vendors, vendor orders and payouts.",

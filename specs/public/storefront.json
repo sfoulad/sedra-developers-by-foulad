@@ -248,7 +248,10 @@
             "description": "The date the category was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "description": {
             "description": "The category's description.",
@@ -277,7 +280,10 @@
           },
           "metadata": {
             "description": "The category's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The category's name.",
@@ -432,14 +438,6 @@
             "type": "object"
           }
         },
-        "required": [
-          "id",
-          "calculated_amount",
-          "original_amount",
-          "original_amount_with_tax",
-          "original_amount_without_tax",
-          "currency_code"
-        ],
         "type": "object",
         "x-schemaName": "BaseCalculatedPriceSet"
       },
@@ -490,7 +488,10 @@
             "description": "The date the cart was completed.",
             "format": "date-time",
             "title": "completed_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The cart's created at.",
@@ -563,7 +564,10 @@
           },
           "metadata": {
             "description": "The cart's metadata.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "original_item_subtotal": {
             "description": "The sum of all line items' original subtotals before discounts, excluding taxes.",
@@ -740,7 +744,10 @@
             "description": "The item's deleted at.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "discount_tax_total": {
             "description": "The total amount of discounts applied to the line item's tax. Represents the tax portion of discounts.",
@@ -784,7 +791,10 @@
           },
           "metadata": {
             "description": "The item's metadata.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "original_subtotal": {
             "description": "The line item's original subtotal before discounts, excluding taxes.",
@@ -996,7 +1006,10 @@
           },
           "metadata": {
             "description": "The shipping method's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The shipping method's name.",
@@ -1077,7 +1090,10 @@
             "description": "The collection's deletion date.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "external_id": {
             "description": "The collection's external ID used to link it with external systems.",
@@ -1096,7 +1112,10 @@
           },
           "metadata": {
             "description": "The collection's metadata, used to store custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "products": {
             "description": "The collection's products.",
@@ -1285,17 +1304,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "item",
-          "item_id",
-          "total",
-          "subtotal",
-          "id",
-          "code",
-          "rate",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseLineItemTaxLine"
       },
@@ -1334,7 +1342,10 @@
           "metadata": {
             "description": "The item's metadata, can hold custom key-value pairs.",
             "title": "metadata",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "quantity": {
             "description": "The item's quantity.",
@@ -1373,22 +1384,6 @@
             "type": "number"
           }
         },
-        "required": [
-          "id",
-          "item_id",
-          "item",
-          "quantity",
-          "fulfilled_quantity",
-          "delivered_quantity",
-          "shipped_quantity",
-          "return_requested_quantity",
-          "return_received_quantity",
-          "return_dismissed_quantity",
-          "written_off_quantity",
-          "metadata",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderItemDetail"
       },
@@ -1451,15 +1446,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "item",
-          "item_id",
-          "id",
-          "amount",
-          "order_id",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderLineItemAdjustment"
       },
@@ -1527,17 +1513,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "item",
-          "item_id",
-          "total",
-          "subtotal",
-          "id",
-          "code",
-          "rate",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderLineItemTaxLine"
       },
@@ -1585,13 +1560,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "shipping_method_id",
-          "shipping_method",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderShippingDetail"
       },
@@ -1654,15 +1622,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "shipping_method",
-          "shipping_method_id",
-          "id",
-          "amount",
-          "order_id",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderShippingMethodAdjustment"
       },
@@ -1730,17 +1689,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "shipping_method",
-          "shipping_method_id",
-          "total",
-          "subtotal",
-          "id",
-          "code",
-          "rate",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderShippingMethodTaxLine"
       },
@@ -1783,15 +1731,6 @@
             "type": "number"
           }
         },
-        "required": [
-          "pending_difference",
-          "current_order_total",
-          "original_order_total",
-          "transaction_total",
-          "paid_total",
-          "refunded_total",
-          "accounting_total"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderSummary"
       },
@@ -1822,7 +1761,10 @@
           },
           "metadata": {
             "description": "The transaction's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "order_id": {
             "description": "The ID of the order this transaction belongs to.",
@@ -1850,17 +1792,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "order_id",
-          "amount",
-          "currency_code",
-          "reference",
-          "reference_id",
-          "metadata",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseOrderTransaction"
       },
@@ -1881,7 +1812,10 @@
             "description": "The date the payment was canceled.",
             "format": "date-time",
             "title": "canceled_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "captured_amount": {
             "description": "The captured amount of the payment.",
@@ -1892,7 +1826,10 @@
             "description": "The date the payment was captured.",
             "format": "date-time",
             "title": "captured_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "captures": {
             "description": "The details of payment captures.",
@@ -1982,7 +1919,10 @@
             "description": "The date the payment collection was completed.",
             "format": "date-time",
             "title": "completed_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The date the payment collection was created.",
@@ -2002,7 +1942,10 @@
           },
           "metadata": {
             "description": "The payment collection's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "payment_providers": {
             "description": "The payment provider used to process the collection's payments and sessions.",
@@ -2087,7 +2030,10 @@
             "description": "The date the payment session was authorized.",
             "format": "date-time",
             "title": "authorized_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "context": {
             "description": "The context around the payment, such as the customer's details.",
@@ -2176,7 +2122,10 @@
             "description": "The date the product was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "description": {
             "description": "The product's description.",
@@ -2237,7 +2186,10 @@
           },
           "metadata": {
             "description": "The product's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "mid_code": {
             "description": "The product's MID code.",
@@ -2371,7 +2323,10 @@
             "description": "The date the category was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "description": {
             "description": "The category's description.",
@@ -2400,7 +2355,10 @@
           },
           "metadata": {
             "description": "The category's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The category's name.",
@@ -2465,7 +2423,10 @@
             "description": "The date the image was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The image's ID.",
@@ -2474,7 +2435,10 @@
           },
           "metadata": {
             "description": "The image's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "rank": {
             "description": "The image's rank among its sibling images.",
@@ -2514,7 +2478,10 @@
             "description": "The date the product option was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The product option's ID.",
@@ -2528,7 +2495,10 @@
           },
           "metadata": {
             "description": "The product option's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "products": {
             "description": "The products that use the option.",
@@ -2577,7 +2547,10 @@
             "description": "The date the value was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The value's ID.",
@@ -2586,7 +2559,10 @@
           },
           "metadata": {
             "description": "The value's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "option": {
             "type": "object"
@@ -2633,7 +2609,10 @@
             "description": "The date the tag was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "external_id": {
             "description": "The tag's external ID used to link it with external systems.",
@@ -2647,7 +2626,10 @@
           },
           "metadata": {
             "description": "The tag's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the tag was updated.",
@@ -2683,7 +2665,10 @@
             "description": "The date the type was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "external_id": {
             "description": "The type's external ID used to link it with external systems.",
@@ -2697,7 +2682,10 @@
           },
           "metadata": {
             "description": "The type's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the type was updated.",
@@ -2746,7 +2734,10 @@
             "description": "The date the variant was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ean": {
             "description": "The variant's EAN code.",
@@ -2797,7 +2788,10 @@
           },
           "metadata": {
             "description": "The variant's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "mid_code": {
             "description": "The variant's MID code.",
@@ -2978,7 +2972,10 @@
           },
           "metadata": {
             "description": "The refund reason's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the refund reason was updated.",
@@ -3030,7 +3027,10 @@
           },
           "metadata": {
             "description": "The region's metadata.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The region's name.",
@@ -3091,14 +3091,11 @@
           },
           "num_code": {
             "description": "The country's num code.",
-            "example": 840,
+            "example": "048",
             "title": "num_code",
             "type": "string"
           }
         },
-        "required": [
-          "id"
-        ],
         "type": "object",
         "x-schemaName": "BaseRegionCountry"
       },
@@ -3237,17 +3234,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "shipping_method",
-          "shipping_method_id",
-          "total",
-          "subtotal",
-          "id",
-          "code",
-          "rate",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "BaseShippingMethodTaxLine"
       },
@@ -3469,22 +3455,34 @@
               "max_quantity": {
                 "description": "The maximum quantity required in the cart for the price to apply.",
                 "title": "max_quantity",
-                "type": "number"
+                "type": [
+                  "number",
+                  "null"
+                ]
               },
               "min_quantity": {
                 "description": "The minimum quantity required in the cart for the price to apply.",
                 "title": "min_quantity",
-                "type": "number"
+                "type": [
+                  "number",
+                  "null"
+                ]
               },
               "price_list_id": {
                 "description": "The ID of the associated price list.",
                 "title": "price_list_id",
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "price_list_type": {
                 "description": "The price list's type. For example, `sale` or `override`.",
                 "title": "price_list_type",
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -3552,22 +3550,34 @@
               "max_quantity": {
                 "description": "The maximum quantity required in the cart for the price to apply.",
                 "title": "max_quantity",
-                "type": "number"
+                "type": [
+                  "number",
+                  "null"
+                ]
               },
               "min_quantity": {
                 "description": "The minimum quantity required in the cart for the price to apply.",
                 "title": "min_quantity",
-                "type": "number"
+                "type": [
+                  "number",
+                  "null"
+                ]
               },
               "price_list_id": {
                 "description": "The ID of the associated price list.",
                 "title": "price_list_id",
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "price_list_type": {
                 "description": "The price list's type. For example, `sale` or `override`.",
                 "title": "price_list_type",
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -3580,14 +3590,6 @@
             "type": "object"
           }
         },
-        "required": [
-          "id",
-          "calculated_amount",
-          "original_amount",
-          "original_amount_with_tax",
-          "original_amount_without_tax",
-          "currency_code"
-        ],
         "type": "object",
         "x-schemaName": "StoreCalculatedPrice"
       },
@@ -3595,13 +3597,23 @@
         "description": "The cart's details.",
         "properties": {
           "billing_address": {
-            "$ref": "#/components/schemas/StoreCartAddress"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoreCartAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "completed_at": {
             "description": "The date the cart was completed.",
             "format": "date-time",
             "title": "completed_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The date the cart was created.",
@@ -3618,7 +3630,10 @@
           "customer_id": {
             "description": "The ID of the customer the cart belongs to.",
             "title": "customer_id",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "discount_tax_total": {
             "description": "The total amount of discounts applied to the cart's tax. Represents the tax portion of discounts.",
@@ -3634,7 +3649,10 @@
             "description": "The email of the customer the cart belongs to.",
             "format": "email",
             "title": "email",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "gift_card_tax_total": {
             "description": "The total taxes applied on the gift card amount.",
@@ -3675,7 +3693,10 @@
           },
           "metadata": {
             "description": "The cart's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "original_item_subtotal": {
             "description": "The sum of all line items' original subtotals before discounts, excluding taxes.",
@@ -3792,33 +3813,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "promotions",
-          "id",
-          "currency_code",
-          "original_item_total",
-          "original_item_subtotal",
-          "original_item_tax_total",
-          "item_total",
-          "item_subtotal",
-          "item_tax_total",
-          "original_total",
-          "original_subtotal",
-          "original_tax_total",
-          "total",
-          "subtotal",
-          "tax_total",
-          "discount_total",
-          "discount_tax_total",
-          "gift_card_total",
-          "gift_card_tax_total",
-          "shipping_total",
-          "shipping_subtotal",
-          "shipping_tax_total",
-          "original_shipping_total",
-          "original_shipping_subtotal",
-          "original_shipping_tax_total"
-        ],
         "type": "object",
         "x-schemaName": "StoreCart"
       },
@@ -3847,22 +3841,34 @@
           "address_1": {
             "description": "The address's first line.",
             "title": "address_1",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "address_2": {
             "description": "The address's second line.",
             "title": "address_2",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "city": {
             "description": "The address's city.",
             "title": "city",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "company": {
             "description": "The address's company.",
             "title": "company",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "country_code": {
             "description": "The address's country code.",
@@ -3884,7 +3890,10 @@
           "first_name": {
             "description": "The address's first name.",
             "title": "first_name",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The address's ID.",
@@ -3894,27 +3903,42 @@
           "last_name": {
             "description": "The address's last name.",
             "title": "last_name",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "phone": {
             "description": "The address's phone.",
             "title": "phone",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "postal_code": {
             "description": "The address's postal code.",
             "title": "postal_code",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "province": {
             "description": "The address's lower-case ISO 3166-2 province code.",
             "example": "us-ca",
             "title": "province",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the address was updated.",
@@ -3923,11 +3947,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreCartAddress"
       },
@@ -3971,7 +3990,10 @@
           "compare_at_unit_price": {
             "description": "The original price of the item before a promotion or sale.",
             "title": "compare_at_unit_price",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The date the item was created.",
@@ -3983,7 +4005,10 @@
             "description": "The date the item was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "discount_tax_total": {
             "description": "The total amount of discounts applied to the line item's tax. Represents the tax portion of discounts. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
@@ -4027,7 +4052,10 @@
           },
           "metadata": {
             "description": "The item's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "original_subtotal": {
             "description": "The line item's original subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
@@ -4050,7 +4078,10 @@
           "product_collection": {
             "description": "The ID of the associated product's collection.",
             "title": "product_collection",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "product_description": {
             "description": "The item's product description.",
@@ -4070,7 +4101,10 @@
           "product_subtitle": {
             "description": "The item's product subtitle.",
             "title": "product_subtitle",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "product_title": {
             "description": "The item's product title.",
@@ -4080,7 +4114,10 @@
           "product_type": {
             "description": "The ID of the associated product's type.",
             "title": "product_type",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "quantity": {
             "description": "The item's quantity.",
@@ -4118,9 +4155,6 @@
                       "type": "object"
                     }
                   },
-                  "required": [
-                    "item"
-                  ],
                   "type": "object"
                 }
               ],
@@ -4165,7 +4199,10 @@
           "variant_barcode": {
             "description": "The item's variant barcode.",
             "title": "variant_barcode",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "variant_id": {
             "description": "The ID of the associated product variant.",
@@ -4190,17 +4227,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "cart",
-          "title",
-          "id",
-          "requires_shipping",
-          "is_discountable",
-          "is_tax_inclusive",
-          "unit_price",
-          "quantity",
-          "cart_id"
-        ],
         "type": "object",
         "x-schemaName": "StoreCartLineItem"
       },
@@ -4252,9 +4278,6 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "id"
-        ],
         "type": "object",
         "x-schemaName": "StoreCartPromotion"
       },
@@ -4366,7 +4389,10 @@
           },
           "metadata": {
             "description": "The shipping method's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The shipping method's name.",
@@ -4414,9 +4440,6 @@
                       "type": "object"
                     }
                   },
-                  "required": [
-                    "shipping_method"
-                  ],
                   "type": "object"
                 }
               ],
@@ -4441,15 +4464,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "cart_id",
-          "name",
-          "amount",
-          "is_tax_inclusive",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreCartShippingMethod"
       },
@@ -4466,7 +4480,10 @@
           },
           "data": {
             "description": "The shipping option's data, useful for the provider handling fulfillment.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "id": {
             "description": "The shipping option's ID.",
@@ -4566,21 +4583,6 @@
             "type": "object"
           }
         },
-        "required": [
-          "id",
-          "name",
-          "price_type",
-          "service_zone_id",
-          "shipping_profile_id",
-          "provider_id",
-          "data",
-          "type",
-          "provider",
-          "amount",
-          "prices",
-          "calculated_price",
-          "insufficient_inventory"
-        ],
         "type": "object",
         "x-schemaName": "StoreCartShippingOption"
       },
@@ -4597,7 +4599,10 @@
             "description": "The date the collection was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "external_id": {
             "description": "The collection's external ID used to link it with external systems.",
@@ -4616,7 +4621,10 @@
           },
           "metadata": {
             "description": "The collection's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "products": {
             "description": "The collection's products.",
@@ -4859,7 +4867,10 @@
             "description": "The date the customer was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "email": {
             "description": "The customer's email.",
@@ -4884,7 +4895,10 @@
           },
           "metadata": {
             "description": "The customer's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "phone": {
             "description": "The customer's phone.",
@@ -4898,16 +4912,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "addresses",
-          "id",
-          "email",
-          "company_name",
-          "first_name",
-          "last_name",
-          "default_billing_address_id",
-          "default_shipping_address_id"
-        ],
         "type": "object",
         "x-schemaName": "StoreCustomer"
       },
@@ -4983,7 +4987,10 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "phone": {
             "description": "The address's phone.",
@@ -5008,26 +5015,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "address_name",
-          "is_default_shipping",
-          "is_default_billing",
-          "customer_id",
-          "company",
-          "first_name",
-          "last_name",
-          "address_1",
-          "address_2",
-          "city",
-          "country_code",
-          "province",
-          "postal_code",
-          "phone",
-          "metadata",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreCustomerAddress"
       },
@@ -5096,7 +5083,10 @@
           "address_2": {
             "description": "The second line of the address.",
             "title": "address_2",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "city": {
             "description": "The address's city.",
@@ -5106,7 +5096,10 @@
           "company": {
             "description": "The address's company.",
             "title": "company",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "country_code": {
             "description": "The address's country code.",
@@ -5124,7 +5117,10 @@
             "description": "The date the address was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The address's ID.",
@@ -5133,22 +5129,34 @@
           },
           "metadata": {
             "description": "The address's metadata. Can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "phone": {
             "description": "The address's phone.",
             "title": "phone",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "postal_code": {
             "description": "The address's postal code.",
             "title": "postal_code",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "province": {
             "description": "The address's province.",
             "title": "province",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the address was updated.",
@@ -5157,21 +5165,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "company",
-          "address_1",
-          "address_2",
-          "city",
-          "country_code",
-          "province",
-          "postal_code",
-          "phone",
-          "metadata",
-          "created_at",
-          "updated_at",
-          "deleted_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreFulfillmentAddress"
       },
@@ -5317,7 +5310,10 @@
           },
           "metadata": {
             "description": "The order's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "original_item_subtotal": {
             "description": "The sum of all line items' original subtotals before discounts, excluding taxes.",
@@ -5464,47 +5460,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "items",
-          "shipping_methods",
-          "id",
-          "region_id",
-          "customer_id",
-          "sales_channel_id",
-          "email",
-          "currency_code",
-          "status",
-          "payment_status",
-          "fulfillment_status",
-          "summary",
-          "created_at",
-          "updated_at",
-          "original_item_total",
-          "original_item_subtotal",
-          "original_item_tax_total",
-          "item_total",
-          "item_subtotal",
-          "item_tax_total",
-          "item_discount_total",
-          "original_total",
-          "original_subtotal",
-          "original_tax_total",
-          "total",
-          "subtotal",
-          "tax_total",
-          "discount_total",
-          "discount_tax_total",
-          "gift_card_total",
-          "gift_card_tax_total",
-          "shipping_total",
-          "shipping_subtotal",
-          "shipping_tax_total",
-          "shipping_discount_total",
-          "original_shipping_total",
-          "original_shipping_subtotal",
-          "original_shipping_tax_total",
-          "credit_line_total"
-        ],
         "type": "object",
         "x-schemaName": "StoreOrder"
       },
@@ -5568,7 +5523,10 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "phone": {
             "description": "The address's phone.",
@@ -5593,12 +5551,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "metadata",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreOrderAddress"
       },
@@ -5609,7 +5561,10 @@
             "description": "The date the items were canceled.",
             "format": "date-time",
             "title": "canceled_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The date the fulfillment was created.",
@@ -5630,7 +5585,10 @@
             "description": "The date the items were delivered.",
             "format": "date-time",
             "title": "delivered_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The fulfillment's ID.",
@@ -5649,13 +5607,19 @@
           },
           "metadata": {
             "description": "The fulfillment's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "packed_at": {
             "description": "The date the items were packed.",
             "format": "date-time",
             "title": "packed_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "provider_id": {
             "description": "The ID of the fulfillment provider used to handle the fulfillment.",
@@ -5671,7 +5635,10 @@
             "description": "The date the items were shipped.",
             "format": "date-time",
             "title": "shipped_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "shipping_option_id": {
             "description": "The ID of the associated shipping option.",
@@ -5685,23 +5652,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "location_id",
-          "packed_at",
-          "shipped_at",
-          "delivered_at",
-          "canceled_at",
-          "requires_shipping",
-          "data",
-          "provider_id",
-          "shipping_option_id",
-          "metadata",
-          "created_at",
-          "created_by",
-          "marked_shipped_by",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreOrderFulfillment"
       },
@@ -5803,7 +5753,10 @@
           },
           "metadata": {
             "description": "Custom key-value pairs of the item.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "original_subtotal": {
             "description": "The item's total excluding taxes, including promotions.",
@@ -5975,47 +5928,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "detail",
-          "title",
-          "id",
-          "metadata",
-          "created_at",
-          "updated_at",
-          "item_total",
-          "item_subtotal",
-          "item_tax_total",
-          "original_total",
-          "original_subtotal",
-          "original_tax_total",
-          "total",
-          "subtotal",
-          "tax_total",
-          "discount_total",
-          "discount_tax_total",
-          "subtitle",
-          "thumbnail",
-          "variant_id",
-          "product_id",
-          "product_title",
-          "product_description",
-          "product_subtitle",
-          "product_type_id",
-          "product_type",
-          "product_collection",
-          "product_handle",
-          "variant_sku",
-          "variant_barcode",
-          "variant_title",
-          "variant_option_values",
-          "requires_shipping",
-          "is_discountable",
-          "is_tax_inclusive",
-          "unit_price",
-          "quantity",
-          "refundable_total",
-          "refundable_total_per_unit"
-        ],
         "type": "object",
         "x-schemaName": "StoreOrderLineItem"
       },
@@ -6119,7 +6031,10 @@
           },
           "metadata": {
             "description": "The shipping method's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The shipping method's name.",
@@ -6196,26 +6111,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "order_id",
-          "name",
-          "amount",
-          "is_tax_inclusive",
-          "shipping_option_id",
-          "data",
-          "metadata",
-          "original_total",
-          "original_subtotal",
-          "original_tax_total",
-          "total",
-          "subtotal",
-          "tax_total",
-          "discount_total",
-          "discount_tax_total",
-          "created_at",
-          "updated_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreOrderShippingMethod"
       },
@@ -6241,7 +6136,10 @@
             "description": "The date the payment collection was completed.",
             "format": "date-time",
             "title": "completed_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The date the payment collection was created.",
@@ -6261,7 +6159,10 @@
           },
           "metadata": {
             "description": "The payment collection's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "payment_providers": {
             "description": "The payment provider used to process the collection's payments and sessions.",
@@ -6307,13 +6208,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "payment_providers",
-          "id",
-          "currency_code",
-          "amount",
-          "status"
-        ],
         "type": "object",
         "x-schemaName": "StorePaymentCollection"
       },
@@ -6339,9 +6233,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id"
-        ],
         "type": "object",
         "x-schemaName": "StorePaymentProvider"
       },
@@ -6357,7 +6248,10 @@
             "description": "The date the payment session was authorized.",
             "format": "date-time",
             "title": "authorized_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "context": {
             "description": "The context around the payment, such as the customer's details.",
@@ -6384,7 +6278,14 @@
             "type": "string"
           },
           "payment": {
-            "$ref": "#/components/schemas/BasePayment"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BasePayment"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "payment_collection": {
             "type": "object"
@@ -6407,14 +6308,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "amount",
-          "currency_code",
-          "provider_id",
-          "data",
-          "status"
-        ],
         "type": "object",
         "x-schemaName": "StorePaymentSession"
       },
@@ -6440,12 +6333,18 @@
           "max_quantity": {
             "description": "The maximum quantity required in the cart for the price to apply.",
             "title": "max_quantity",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "min_quantity": {
             "description": "The minimum quantity required in the cart for the price to apply.",
             "title": "min_quantity",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "price_rules": {
             "description": "The price's rules.",
@@ -6455,13 +6354,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "currency_code",
-          "amount",
-          "min_quantity",
-          "max_quantity"
-        ],
         "type": "object",
         "x-schemaName": "StorePrice"
       },
@@ -6495,12 +6387,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "attribute",
-          "operator",
-          "value"
-        ],
         "type": "object",
         "x-schemaName": "StorePriceRule"
       },
@@ -6515,12 +6401,22 @@
             "type": "array"
           },
           "collection": {
-            "$ref": "#/components/schemas/StoreCollection"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoreCollection"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "collection_id": {
             "description": "The ID of the collection that the product belongs to.",
             "title": "collection_id",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "created_at": {
             "description": "The date the product was created.",
@@ -6532,7 +6428,10 @@
             "description": "The date the product was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "description": {
             "description": "The product's description.",
@@ -6557,12 +6456,18 @@
           "height": {
             "description": "The product's height.",
             "title": "height",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "hs_code": {
             "description": "The product's HS code.",
             "title": "hs_code",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The product's ID.",
@@ -6584,21 +6489,33 @@
           "length": {
             "description": "The product's length.",
             "title": "length",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "material": {
             "description": "The product's material.",
             "title": "material",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "metadata": {
             "description": "The product's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "mid_code": {
             "description": "The product's MID code.",
             "title": "mid_code",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "options": {
             "description": "The product's options.",
@@ -6610,7 +6527,10 @@
           "origin_country": {
             "description": "The product's origin country.",
             "title": "origin_country",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "status": {
             "description": "The product's status.",
@@ -6625,7 +6545,10 @@
           "subtitle": {
             "description": "The product's subtitle.",
             "title": "subtitle",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "tags": {
             "description": "The product's tags.",
@@ -6637,7 +6560,10 @@
           "thumbnail": {
             "description": "The product's thumbnail URL.",
             "title": "thumbnail",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "title": {
             "description": "The product's title.",
@@ -6645,12 +6571,22 @@
             "type": "string"
           },
           "type": {
-            "$ref": "#/components/schemas/StoreProductType"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoreProductType"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "type_id": {
             "description": "The ID of the product's type.",
             "title": "type_id",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the product was updated.",
@@ -6668,42 +6604,20 @@
           "weight": {
             "description": "The product's weight.",
             "title": "weight",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "width": {
             "description": "The product's width.",
             "title": "width",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
-        "required": [
-          "variants",
-          "options",
-          "images",
-          "length",
-          "title",
-          "status",
-          "description",
-          "id",
-          "created_at",
-          "updated_at",
-          "subtitle",
-          "thumbnail",
-          "handle",
-          "is_giftcard",
-          "width",
-          "weight",
-          "height",
-          "origin_country",
-          "hs_code",
-          "mid_code",
-          "material",
-          "collection_id",
-          "type_id",
-          "discountable",
-          "external_id",
-          "deleted_at"
-        ],
         "type": "object",
         "x-schemaName": "StoreProduct"
       },
@@ -6720,7 +6634,10 @@
             "description": "The date the image was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The image's ID.",
@@ -6729,7 +6646,10 @@
           },
           "metadata": {
             "description": "The image's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "rank": {
             "description": "The image's rank among its sibling images",
@@ -6823,7 +6743,10 @@
             "description": "The date the product option was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The option's ID.",
@@ -6837,7 +6760,10 @@
           },
           "metadata": {
             "description": "The option's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "product": {
             "type": "object"
@@ -6889,7 +6815,10 @@
             "description": "The date the value was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The value's ID.",
@@ -6898,7 +6827,10 @@
           },
           "metadata": {
             "description": "The value's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "option": {
             "type": "object"
@@ -6911,7 +6843,10 @@
           "rank": {
             "description": "The rank of the value among other option values.",
             "title": "rank",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the value was updated.",
@@ -6958,7 +6893,10 @@
             "description": "The date the tag was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "external_id": {
             "description": "The tag's external ID used to link it with external systems.",
@@ -6972,7 +6910,10 @@
           },
           "metadata": {
             "description": "The tag's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the tag was updated.",
@@ -7008,7 +6949,10 @@
             "description": "The date the product type was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "external_id": {
             "description": "The type's external ID used to link it with external systems.",
@@ -7022,7 +6966,10 @@
           },
           "metadata": {
             "description": "The product type's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the product type was updated.",
@@ -7056,7 +7003,10 @@
           "barcode": {
             "description": "The variant's barcode.",
             "title": "barcode",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "calculated_price": {
             "$ref": "#/components/schemas/BaseCalculatedPriceSet"
@@ -7071,22 +7021,34 @@
             "description": "The date the variant was deleted.",
             "format": "date-time",
             "title": "deleted_at",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ean": {
             "description": "The variant's EAN.",
             "title": "ean",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "height": {
             "description": "The variant's height.",
             "title": "height",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "hs_code": {
             "description": "The variant's HS code.",
             "title": "hs_code",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "description": "The variant's ID.",
@@ -7108,7 +7070,10 @@
           "length": {
             "description": "The variant's length.",
             "title": "length",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "manage_inventory": {
             "description": "Whether Sedra manages the variant's inventory. If disabled, the variant is always considered in stock.",
@@ -7118,16 +7083,25 @@
           "material": {
             "description": "The variant's material.",
             "title": "material",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "metadata": {
             "description": "The variant's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "mid_code": {
             "description": "The variant's MID code.",
             "title": "mid_code",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "options": {
             "description": "The variant's options.",
@@ -7139,7 +7113,10 @@
           "origin_country": {
             "description": "The variant's origin country.",
             "title": "origin_country",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "product": {
             "type": "object"
@@ -7157,7 +7134,10 @@
           "thumbnail": {
             "description": "The variant's thumbnail.",
             "title": "thumbnail",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "title": {
             "description": "The variant's title.",
@@ -7167,7 +7147,10 @@
           "upc": {
             "description": "The variant's UPC.",
             "title": "upc",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "updated_at": {
             "description": "The date the variant was updated.",
@@ -7183,12 +7166,18 @@
           "weight": {
             "description": "The variant's weight.",
             "title": "weight",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "width": {
             "description": "The variant's width.",
             "title": "width",
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
@@ -7251,7 +7240,10 @@
           },
           "metadata": {
             "description": "The region's metadata, can hold custom key-value pairs.",
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "name": {
             "description": "The region's name.",
@@ -7272,11 +7264,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "name",
-          "currency_code"
-        ],
         "type": "object",
         "x-schemaName": "StoreRegion"
       },
@@ -7312,14 +7299,11 @@
           },
           "num_code": {
             "description": "The country's num code.",
-            "example": 840,
+            "example": "048",
             "title": "num_code",
             "type": "string"
           }
         },
-        "required": [
-          "id"
-        ],
         "type": "object",
         "x-schemaName": "StoreRegionCountry"
       },
@@ -7669,7 +7653,7 @@
         "description": "The details to update in a cart.",
         "properties": {
           "billing_address": {
-            "oneOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/CreateAddress"
               },
@@ -7715,7 +7699,7 @@
             "type": "string"
           },
           "shipping_address": {
-            "oneOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/CreateAddress"
               },

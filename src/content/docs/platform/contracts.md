@@ -13,13 +13,28 @@ The contracts on this site are the **source of truth** for what Sedra supports p
 | Storefront API | The commerce engine's Store API description (release 2.23.1), reduced to a reviewed list of operations, plus Sedra store extensions |
 | Sedra App API, Device API | Written by hand from the backend routes, then contract-tested against the live API |
 
+## Corrections to the inherited Storefront schema
+
+The Storefront contract starts from the commerce engine's own Store API description, which does not match
+real responses everywhere. Sedra corrects it with **overlays** (OpenAPI Overlay 1.0), never by editing the
+upstream file:
+
+- `specs/overlays/storefront.overlay.json` is built from evidence: real responses from several demo businesses
+  (catalog reads plus a cart flow that never completes an order). Properties observed as `null` become
+  nullable, and entity schemas stop declaring `required` fields because responses only contain the fields a
+  request selects with `?fields=`.
+- `specs/overlays/storefront.manual.overlay.json` holds reviewed fixes such as corrected examples and
+  `oneOf` → `anyOf` where two request shapes overlap.
+- On every change and daily, CI validates live responses against the published schema and builds Swift clients
+  that decode them. If the engine is upgraded, `npm run overlay:build` regenerates the evidence overlay.
+
 ## Pipeline
 
 1. **Sync** (`npm run sync:specs`): fetch the live agent contract, remove human-only capabilities, keep only operations in [`specs/allowlist.json`](https://github.com/sfoulad/sedra-developers-by-foulad/blob/main/specs/allowlist.json), collect the schemas the allowed operations use, and merge the shared Sedra error model.
 2. **Hold back**: any new backend operation that is not in the allowlist is excluded and listed in `specs/sync-report.json`. A person adds it to the allowlist in a reviewed pull request.
 3. **Lint**: Redocly validates every contract (OpenAPI 3.1 structure, resolvable references, security defined on every operation).
 4. **Safety tests**: no admin, developer-login, backup or internal paths; no human-only capabilities; no credential-like strings; every operation declares security; every write requires an idempotency key.
-5. **Contract tests** against the live development API: published operations still exist, documented errors and status codes match, tenant-scoped endpoints behave as documented.
+5. **Contract tests** against the live development API: published operations still exist, documented errors and status codes match, tenant-scoped endpoints behave as documented, real responses validate against the schemas, generated Swift clients decode them, and the MCP catalog matches the live `tools/list`.
 6. **Breaking-change check**: [oasdiff](https://github.com/oasdiff/oasdiff) compares each contract with the last published version. Breaking changes fail CI unless the pull request is labelled as an intentional breaking change and the changelog explains it.
 7. **Publish**: the site build ships the contracts as JSON and YAML downloads and in the interactive reference.
 
@@ -31,4 +46,4 @@ The contracts on this site are the **source of truth** for what Sedra supports p
 
 ## What is never published
 
-Platform administration (`/admin`), developer sign-in, backups, internal jobs, payment provider webhooks, human-only capabilities and anything not in the allowlist.
+Platform administration, developer sign-in, backups, internal jobs, payment provider webhooks, human-only and platform-only capabilities, and anything not in the allowlist. Privileged first-party contracts live in a private repository and are checked out of every public output (site, downloads, AI-readable files) by a release gate.

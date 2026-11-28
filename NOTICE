@@ -5,3 +5,6 @@ Third-party notices
   (https://github.com/medusajs/medusa/blob/develop/LICENSE).
 - public/vendor/scalar: @scalar/api-reference, Copyright (c) Scalar, MIT License
   (https://github.com/scalar/scalar/blob/main/LICENSE).
+- licenses/: verbatim upstream licence texts (Scalar MIT, Medusa MIT incl. Enterprise exception notice). The built site
+  ships them as /THIRD-PARTY-NOTICES.txt and /vendor/scalar/LICENSE.txt.
+- Sedra is a product of Foulad (parent company).

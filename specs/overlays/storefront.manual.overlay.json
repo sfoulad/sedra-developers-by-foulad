@@ -1,0 +1,12 @@
+{
+  "overlay": "1.0.0",
+  "info": { "title": "Sedra hand-reviewed corrections to the inherited Store API schema", "version": "2026-11-28" },
+  "actions": [
+    { "target": "$['components']['schemas']['BaseRegionCountry']['properties']['num_code']", "update": { "example": "048" }, "description": "num_code is a string (ISO 3166 numeric, zero-padded); Bahrain is 048." },
+    { "target": "$['components']['schemas']['StoreRegionCountry']['properties']['num_code']", "update": { "example": "048" }, "description": "Same as above." },
+    { "target": "$['components']['schemas']['UpdateCartData']['properties']['billing_address']", "update": { "anyOf": [{ "$ref": "#/components/schemas/CreateAddress" }, { "$ref": "#/components/schemas/UpdateAddress" }] }, "description": "Either shape is accepted; they overlap, so anyOf (not oneOf)." },
+    { "target": "$['components']['schemas']['UpdateCartData']['properties']['billing_address']['oneOf']", "remove": true },
+    { "target": "$['components']['schemas']['UpdateCartData']['properties']['shipping_address']", "update": { "anyOf": [{ "$ref": "#/components/schemas/CreateAddress" }, { "$ref": "#/components/schemas/UpdateAddress" }] } },
+    { "target": "$['components']['schemas']['UpdateCartData']['properties']['shipping_address']['oneOf']", "remove": true }
+  ]
+}

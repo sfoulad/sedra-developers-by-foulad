@@ -7,3 +7,6 @@ public/openapi/
 public/mcp/
 public/vendor/
 src/content/docs/ai/mcp-tools.mdx
+.private/
+specs/private/
+public/THIRD-PARTY-NOTICES.txt

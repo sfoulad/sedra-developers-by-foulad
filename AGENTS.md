@@ -25,6 +25,11 @@ npm run build && npm run check:links
 Then update the guide that describes the behaviour and add an entry to `src/content/docs/platform/changelog.md`.
 Hand-written contracts (`specs/source/app.yaml`, `device.yaml`, `storefront-sedra.yaml`) must match the backend routes; the live contract tests in `tests/contracts` check the important behaviour.
 
-Note: PRs opened by `sync-specs` use the default token, so CI does not start on them automatically; push a commit or close/reopen to run it.
+## CI/CD
 
-CI: `ci.yml` (lint, tests, live contracts, examples, build, links; oasdiff breaking-change check on PRs, bypass only with the `breaking-change-approved` label plus a changelog entry), `sync-specs.yml` (daily PR with contract changes). Merging to `main` deploys when `CLOUDFLARE_API_TOKEN` is configured.
+- `ci.yml`: lint, safety tests, live response validation, live contract + MCP + example tests (skips are listed in the job summary and as warnings), Swift generated-client job (macOS), build, release gate (`tests/dist.test.mjs`), link check; oasdiff breaking-change check on PRs and on dispatched sync branches; daily scheduled drift run.
+- Deploy (push to `main`): records the current version, deploys, verifies the release (`scripts/verify-release.mjs`: commit in `/version.json`, key URLs, CSP, HSTS) and rolls back automatically if verification fails. The job summary says DEPLOYED, SKIPPED (no Cloudflare credentials) or FAILED.
+- `sync-specs.yml`: daily contract sync PR; it starts `ci.yml` on the PR branch explicitly (PRs opened with `GITHUB_TOKEN` cannot trigger workflows themselves).
+- `rollback.yml`: manual rollback to the previous or a given version, followed by verification.
+- Storefront corrections: `npm run overlay:build` (evidence overlay) and `specs/overlays/storefront.manual.overlay.json` (reviewed fixes). Never edit `specs/source/medusa-store-*.yaml`.
+- Private contracts: `npm run private:preview -- <file>` renders locally into `.private/`; they must never be added to this repository.

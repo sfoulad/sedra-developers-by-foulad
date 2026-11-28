@@ -12,6 +12,7 @@
  */
 import fs from "node:fs"
 import { load as yamlLoad } from "js-yaml"
+import { applyOverlay } from "./lib-overlay.mjs"
 
 const OFFLINE = process.argv.includes("--offline")
 const AGENT_URL = process.env.SEDRA_OPENAPI_URL || "https://api.sedra.one/sedra/openapi"
@@ -97,7 +98,7 @@ async function agent() {
     const op = item.post
     if (!op) continue
     seen.add(op.operationId)
-    if (op["x-sedra-human-only"]) continue // app-only, never public
+    if (op["x-sedra-human-only"] || op["x-sedra-platform-only"]) continue // people-only or platform-admin-only: never public
     if (!approved.has(op.operationId)) { (report.held_back.agent ??= []).push(op.operationId); continue }
     op.description = String(op.description ?? "").replace(/\n\nScope: .*$/s, "")
     op.security = [{ sedra_api_key: [] }]
@@ -143,6 +144,13 @@ async function agent() {
 /* ---------------- Storefront API ---------------- */
 function storefront() {
   const medusa = read("specs/source/medusa-store-2.23.1.yaml")
+  // Sedra corrections (nullability, field-selectable responses) applied as an overlay; the upstream file stays untouched.
+  report.overlay = {}
+  for (const f of ["storefront.overlay.json", "storefront.manual.overlay.json"]) {
+    const ov = applyOverlay(medusa, read(`specs/overlays/${f}`))
+    if (ov.missed.length) throw new Error(`${f}: targets not found (upstream changed?): ${ov.missed.slice(0, 5).join(", ")}`)
+    report.overlay[f] = ov.applied
+  }
   const ext = read("specs/source/storefront-sedra.yaml")
   const paths = {}
   for (const { method, path } of allow.storefront) {

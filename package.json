@@ -11,7 +11,7 @@
   },
   "scripts": {
     "sync:specs": "node scripts/sync-specs.mjs",
-    "generate": "node scripts/generate.mjs",
+    "generate": "node scripts/generate.mjs && node scripts/notices.mjs",
     "dev": "npm run generate && astro dev",
     "build": "npm run generate && astro build && node scripts/postbuild.mjs",
     "preview": "wrangler dev",
@@ -19,7 +19,12 @@
     "test": "node --test tests/*.test.mjs",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "private:preview": "node scripts/private-preview.mjs",
+    "validate:responses": "node scripts/validate-responses.mjs",
+    "overlay:build": "node scripts/build-storefront-overlay.mjs",
+    "test:swift": "bash scripts/test-swift.sh",
+    "test:dist": "node --test tests/dist.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
@@ -28,7 +33,10 @@
     "starlight-llms-txt": "0.12.0"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@redocly/cli": "2.84.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "js-yaml": "5.5.0",
     "typescript": "5.9.3",
     "wrangler": "4.169.0"

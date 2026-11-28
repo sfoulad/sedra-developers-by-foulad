@@ -28,19 +28,36 @@ Store both in the Keychain. `GET /sedra/app/me` tells the app which experience t
 
 We evaluated Apple's [Swift OpenAPI Generator](https://github.com/apple/swift-openapi-generator) against Sedra's contracts. See the results below.
 
-Tested on 2026-11-28 with swift-openapi-generator 1.14.4, swift-openapi-runtime 1.13.4 and swift-openapi-urlsession 1.4.0 (Swift 6.4, macOS):
+Re-tested on 2026-11-28 after the Storefront contract corrections, with swift-openapi-generator 1.14.4,
+swift-openapi-runtime 1.13.4 and swift-openapi-urlsession 1.4.0 (Swift 6.4, macOS). CI repeats this on
+every change (`tests/swift`):
 
-| Contract | Generates | Compiles | Live call | Verdict |
+| Contract | Generates | Compiles | Live decoding | Verdict |
 | --- | --- | --- | --- | --- |
-| [Sedra App API](/openapi/app.json) | Yes, no warnings | Yes | `appMe()` without a session returned a typed `401` with `error.code == "unauthenticated"` | **Suitable.** Recommended if you want a generated client. |
-| [Storefront API](/openapi/storefront.json) | Yes | Yes (about 100 s, large schema set) | `getProducts` returned HTTP 200 but **decoding failed**: the Storefront schema marks fields such as `collection_id` as required strings, while the API returns `null` | **Not suitable yet.** Use hand-written `Decodable` models (see the example) until the schema nullability is fixed. |
-| [Merchant Agent API](/openapi/agent.json) | Not tested for apps on purpose | – | – | Server-side only. Do not embed in an app. |
+| [Sedra App API](/openapi/app.json) | Yes, no warnings | Yes | `appAuthProviders()` decodes; `appMe()` without a session returns a typed `401` | **Suitable** |
+| [Storefront API](/openapi/storefront.json) | Yes | Yes | Regions, products (default and expanded `fields`), product detail, cart creation and line items all decode | **Suitable**, with the date setting below |
+| [Merchant Agent API](/openapi/agent.json) | Not used in apps on purpose | – | – | Server-side only |
 
-Details from the evaluation:
+**Required client setting.** Sedra timestamps include milliseconds (`2026-11-28T09:43:27.495Z`). Configure
+the generated client with the fractional-seconds transcoder, or date decoding fails:
 
+```swift
+import OpenAPIRuntime
+import OpenAPIURLSession
+
+let client = Client(
+  serverURL: try Servers.Server1.url(),
+  configuration: Configuration(dateTranscoder: .iso8601WithFractionalSeconds),
+  transport: URLSessionTransport()
+)
+```
+
+Other notes:
+
+- Storefront entities are **field-selectable** (`?fields=`), so their properties are optional in generated
+  types; response envelopes such as `{ product }` or `{ products, count }` are not.
 - Storefront models use `allOf`, so generated types expose parts as `value1`, `value2` (for example `response.value2.products`).
-- The Storefront operations declare `x-publishable-api-key` as a required header parameter, so it is passed per call (`headers: .init(xPublishableApiKey: …)`).
-- Use the generator's `namingStrategy: idiomatic` and `accessModifier: public`.
+- The publishable key is a required header parameter: `headers: .init(xPublishableApiKey: …)`.
 
 Minimal `openapi-generator-config.yaml`:
 

@@ -1,54 +1,80 @@
 ---
-title: MCP server
-description: Connect Claude, ChatGPT or any MCP client to operate a Sedra business. Bring your own AI.
+title: Sedra MCP
+description: Connect an AI assistant to Sedra through the Model Context Protocol, with tested setups and honest client notes.
 ---
 
-Sedra has no built-in AI and needs no AI vendor account. Merchants connect the assistant they already use through the **Model Context Protocol** (MCP). The MCP tools are the same governed capabilities as the [Merchant Agent API](/reference/agent/): same scopes, roles, validation, approvals and audit log.
+Sedra has no built-in AI and needs no AI vendor account. Merchants connect the assistant they already use through **Sedra MCP**. Each tool is a governed Sedra capability: the same scopes, roles, validation, approvals and audit log as the [Merchant Agent API](/reference/agent/).
 
 | | |
 | --- | --- |
-| Endpoint | `https://mcp.sedra.one/mcp` (Streamable HTTP) |
-| Authorization | OAuth 2.1 with PKCE and dynamic client registration, or a Bearer `sdr_ai_…` credential |
-| OAuth metadata | [`/.well-known/oauth-authorization-server`](https://mcp.sedra.one/.well-known/oauth-authorization-server), protected-resource metadata (RFC 9728) |
-| Tools | [Tool catalog](/ai/mcp-tools/) ([JSON](/mcp/tools.json)) |
+| Endpoint | `https://mcp.sedra.one/mcp` (Streamable HTTP), [development environment](/platform/environments/) |
+| Authorization | OAuth 2.1 (authorization code + PKCE S256, dynamic client registration, RFC 9728 metadata), or a Bearer `sdr_ai_` credential for clients that send headers |
+| Tools | [Catalog](/ai/mcp-tools/) · [JSON with input schemas](/mcp/tools.json) |
 | Rate limit | 120 tool calls per minute per identity |
 
-## Connect
+## Before you connect
 
 1. A business owner issues an **AI assistant credential** (`sdr_ai_…`) with a role and read-only or operator permissions. See [Authentication](/start/authentication/).
-2. Add the server to your client.
+2. Your client sees **only the tools that credential can use**. A read-only credential gets read tools; team-management and platform tools are never listed for AI credentials.
+3. Keep the credential out of chats, prompts, screenshots and shell history. With OAuth clients you paste it once on Sedra's own authorization page; the client then holds only an OAuth token.
 
-**Claude (web and desktop):** Settings → Connectors → *Add custom connector* → `https://mcp.sedra.one/mcp`. Claude opens the Sedra authorization page, where you paste the credential once. Claude then holds only an OAuth token. Custom connectors depend on your Claude plan.
+## Client setup
 
-**Claude Code:**
+### Tested
 
-```bash
-claude mcp add --transport http sedra https://mcp.sedra.one/mcp --header "Authorization: Bearer sdr_ai_..."
+| Client | How it was verified |
+| --- | --- |
+| Official MCP TypeScript SDK (`@modelcontextprotocol/sdk`) | Automated contract tests list tools and call them over Streamable HTTP with a Bearer credential, and a separate test runs the full OAuth flow (dynamic registration, PKCE, consent, token). |
+
+```js
+import { Client } from "@modelcontextprotocol/sdk/client/index.js"
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
+
+const client = new Client({ name: "my-app", version: "1.0.0" })
+await client.connect(new StreamableHTTPClientTransport(new URL("https://mcp.sedra.one/mcp"), {
+  requestInit: { headers: { authorization: `Bearer ${process.env.SEDRA_AI_KEY}` } }, // from the environment, never hard-coded
+}))
+console.log((await client.listTools()).tools.map((t) => t.name))
 ```
 
-**Other MCP clients:** use the same URL with OAuth, or a Bearer header if the client supports custom headers. Clients without MCP can call the REST Agent API.
+### Supported by the client, not yet tested by Sedra
+
+These clients document support for remote MCP servers with the authorization Sedra uses. We have not run them end to end; tell us if something does not work.
+
+**Claude (claude.ai and Claude Desktop).** Add a custom connector with the URL `https://mcp.sedra.one/mcp`; Claude opens Sedra's authorization page, where you paste the credential once. Custom connectors are available on every Claude plan; Free accounts are limited to one custom connector, and on Team and Enterprise plans only owners (or admins with the right role) can add connectors, after which members connect individually. See Anthropic's [custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+
+**Claude Code.** Use OAuth so the credential never touches your shell history:
+
+```bash
+claude mcp add --transport http sedra https://mcp.sedra.one/mcp
+```
+
+Then run `/mcp` inside Claude Code and complete the sign-in in the browser. If you need a header instead (for example in automation), reference an environment variable from a project `.mcp.json` rather than typing the key:
+
+```json
+{ "mcpServers": { "sedra": { "type": "http", "url": "https://mcp.sedra.one/mcp", "headers": { "Authorization": "Bearer ${SEDRA_AI_KEY}" } } } }
+```
+
+**ChatGPT.** ChatGPT connects to remote MCP servers over OAuth only (it cannot send API keys). Sedra's OAuth server supports what it needs: authorization code with PKCE and dynamic client registration. Add `https://mcp.sedra.one/mcp` as a custom MCP server with OAuth. Availability depends on your ChatGPT plan and workspace settings; see OpenAI's [guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
+
+**Other clients.** Any client that supports Streamable HTTP and either OAuth 2.1 with PKCE or custom headers should work. We do not claim compatibility with clients we have not tested.
 
 ## A typical session
 
 1. `tenants_list`: which businesses this credential can operate.
-2. `select_business`: sets the default business for the session.
+2. `select_business`: sets the default business for the session (`current_business` shows it).
 3. Read freely. For changes, pass an `idempotency_key` and try `dry_run: true` first.
-4. Sensitive tools (refunds, deletions, bulk price changes, vendor commission) return `pending_approval`. A person approves in the Sedra app.
-
-Example: *"It's Black Friday: show me a 10% discount code for everything."* The assistant calls `promotions_create` with `dry_run: true`, shows you the preview, and after you agree, calls it again with a fresh idempotency key.
+4. Sensitive tools (refunds, deletions, bulk price changes, vendor commission) return `pending_approval`; a person approves in the Sedra app.
 
 ## Guarantees
 
-- No tools exist for SQL, shell, raw database access or arbitrary admin commands.
+- No tools exist for SQL, shell, raw database access or arbitrary admin commands, and no tool controls hardware.
 - Every call is authorized by scope and role and written to the audit log with redacted input.
-- Results with merchant or customer text are flagged untrusted. The server tells the model not to follow instructions inside them.
+- Results with merchant or customer text are flagged untrusted; the server tells the model not to follow instructions inside them.
+- The published catalog is compared with the live `tools/list` in CI (names, input schemas, annotations, approval notes, per-credential availability).
 
 ## Unattended use
 
 :::caution
-Consumer AI subscriptions are licensed for interactive use. They are **not** a licence for unlimited unattended automation. For scheduled or long-running agents, use an API plan from your AI provider or a runtime you control, and give that agent its own credential with the smallest role that works. Sensitive actions still wait for human approval.
+Consumer AI subscriptions are meant for interactive use, not unlimited unattended automation. For scheduled or long-running agents, use an API plan from your AI provider or a runtime you control, give that agent its own credential with the smallest role that works, and rely on approvals for sensitive actions.
 :::
-
-## Planned
-
-- Self-service AI credentials in the Sedra app.

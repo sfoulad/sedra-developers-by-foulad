@@ -3,14 +3,14 @@
 import fs from "node:fs"
 export function getStaticPaths() {
   return [
-    { params: { api: "storefront" }, props: { label: "Storefront API", who: "Custom storefronts and shopping apps. Uses a publishable key, which is safe in browsers." } },
-    { params: { api: "agent" }, props: { label: "Merchant Agent API", who: "Merchant integrations and AI assistants. Uses a server-side credential (sdr_int_ / sdr_ai_). Never put it in a browser or a shopping app." } },
-    { params: { api: "app" }, props: { label: "Sedra App API", who: "First-party Sedra Apple app. Documented for transparency and for the app team; it is not a third-party integration surface." } },
-    { params: { api: "device" }, props: { label: "Device API", who: "Preview. For vending machines and kiosks. Simulated only; not tested on hardware." } },
+    { params: { api: "storefront" }, props: { tryIt: true, label: "Storefront API", who: "Custom storefronts and shopping apps. Uses a publishable key, which is safe in browsers." } },
+    { params: { api: "agent" }, props: { tryIt: true, label: "Merchant Agent API", who: "Merchant integrations and AI assistants. Uses a server-side credential (sdr_int_ / sdr_ai_). Never put it in a browser or a shopping app." } },
+    { params: { api: "app" }, props: { tryIt: false, label: "Sedra App API", who: "First-party Sedra Apple app. Documented for transparency and for the app team; it is not a third-party integration surface." } },
+    { params: { api: "device" }, props: { tryIt: false, label: "Device API", who: "Preview. For vending machines and kiosks. Simulated only; not tested on hardware." } },
   ]
 }
 const { api } = Astro.params
-const { label, who } = Astro.props
+const { label, who, tryIt } = Astro.props
 const info = JSON.parse(fs.readFileSync(`specs/public/${api}.json`, "utf8")).info
 const tabs = [["storefront", "Storefront"], ["agent", "Merchant Agent"], ["app", "Sedra App"], ["device", "Device (preview)"]]
 const title = `${label} reference · Sedra Developers`
@@ -39,8 +39,11 @@ const title = `${label} reference · Sedra Developers`
       </nav>
       <span class="dl"><a href="/">Guides</a> · <a href={`/openapi/${api}.json`}>JSON</a> · <a href={`/openapi/${api}.yaml`}>YAML</a></span>
     </header>
-    <p class="who"><strong>{label}</strong> {info.version} · {who} <a href="/platform/status/">Status</a></p>
-    <main id="api" data-api={api}></main>
+    <p class="who"><strong>{label}</strong> {info.version} · {who} <a href="/platform/environments/">Development environment</a></p>
+    {tryIt
+      ? <p class="who note">"Test request" calls <code>api.sedra.one</code> directly from your browser. Nothing goes through a proxy, credentials stay in this tab's memory only, and they are cleared when you close or reload the page. Use demo businesses and <code>dry_run</code>; never paste a production credential here.</p>
+      : <p class="who note">Interactive testing is turned off for this API: it does not accept browser (CORS) requests by design. Call it from the app, device or a server, or use the cURL samples.</p>}
+    <main id="api" data-api={api} data-try-it={tryIt ? "true" : "false"}></main>
     <noscript><p class="who">The interactive reference needs JavaScript. Download the contract instead: <a href={`/openapi/${api}.json`}>OpenAPI JSON</a>.</p></noscript>
     <script is:inline src="/vendor/scalar/standalone.js"></script>
     <script is:inline src="/reference/init.js"></script>

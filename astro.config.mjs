@@ -16,6 +16,7 @@ export default defineConfig({
       logo: { src: "./src/assets/sedra-icon.png", alt: "Sedra" },
       favicon: "/favicon.png",
       customCss: ["./src/styles/sedra.css"],
+      components: { Footer: "./src/components/Footer.astro" },
       // English today. The layout is RTL-ready: add `ar: { label: "العربية", lang: "ar", dir: "rtl" }` when Arabic docs exist.
       defaultLocale: "root",
       locales: { root: { label: "English", lang: "en" } },
@@ -38,6 +39,7 @@ export default defineConfig({
           { label: "Authentication", slug: "start/authentication" },
           { label: "Businesses and multi-tenancy", slug: "start/multi-tenancy" },
           { label: "Errors, limits and idempotency", slug: "start/conventions" },
+          { label: "Environments", slug: "platform/environments" },
         ] },
         { label: "API reference", items: [
           { label: "Storefront API", link: "/reference/storefront/" },
@@ -56,7 +58,7 @@ export default defineConfig({
           { label: "Vending and POS (preview)", slug: "build/devices" },
         ] },
         { label: "AI", items: [
-          { label: "MCP server", slug: "ai/mcp" },
+          { label: "Sedra MCP", slug: "ai/mcp" },
           { label: "MCP tool catalog", slug: "ai/mcp-tools" },
           { label: "Agentic commerce", slug: "ai/agentic-commerce" },
           { label: "Docs for AI (llms.txt)", slug: "ai/llms" },

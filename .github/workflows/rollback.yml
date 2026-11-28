@@ -1,0 +1,27 @@
+name: rollback
+# Manual production rollback. Without version_id, rolls back to the previous deployment.
+on:
+  workflow_dispatch:
+    inputs:
+      version_id: { description: "Worker version ID to restore (leave empty for the previous one)", required: false }
+      reason: { description: "Why", required: true }
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Roll back developers.sedra.one
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          npx wrangler rollback ${{ inputs.version_id }} -y --message "manual: $REASON"
+      - name: Verify the site still serves
+        run: node scripts/verify-release.mjs https://developers.sedra.one

@@ -141,6 +141,8 @@ paths:
         content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string, pattern: "^[0-9a-fA-F]{32,200}$" }, environment: { type: string, enum: [sandbox, production], default: production }, app_version: { type: string, maxLength: 40 } } } } }
       responses:
         "200": { description: Registered, content: { application/json: { schema: { type: object, properties: { registered: { type: boolean }, id: { type: string } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
   /push/unregister:
     post:
       operationId: app_push_unregister
@@ -151,6 +153,8 @@ paths:
         content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } }
       responses:
         "200": { description: Done, content: { application/json: { schema: { type: object, properties: { unregistered: { type: boolean } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
   /marketplaces:
     get:
       operationId: app_marketplaces
@@ -158,6 +162,8 @@ paths:
       summary: Marketplaces accepting vendors
       responses:
         "200": { description: Marketplaces, content: { application/json: { schema: { type: object, properties: { marketplaces: { type: array, items: { type: object, properties: { tenant_id: { type: string }, handle: { type: string }, name: { type: string }, description: { type: [object, "null"] }, primary_color: { type: [string, "null"] } } } } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
   /applications:
     get:
       operationId: app_my_applications
@@ -165,6 +171,8 @@ paths:
       summary: My applications
       responses:
         "200": { description: Applications and queue size, content: { application/json: { schema: { type: object, properties: { applications: { type: array, items: { $ref: "#/components/schemas/Application" } }, pending_in_queue: { type: integer } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
     post:
       operationId: app_apply
       tags: [Waiting list]
@@ -211,6 +219,8 @@ paths:
       description: Same catalog as the Agent API, including app-only (human-only) team operations.
       responses:
         "200": { description: Capabilities, content: { application/json: { schema: { type: object, properties: { capabilities: { type: array, items: { type: object } } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
   /invoke/{capability}:
     post:
       operationId: app_invoke
@@ -248,6 +258,8 @@ paths:
       parameters: [{ name: status, in: query, schema: { type: string, enum: [pending, approved, rejected, executed, failed, expired], default: pending } }]
       responses:
         "200": { description: Approvals, content: { application/json: { schema: { type: object, properties: { approvals: { type: array, items: { $ref: "#/components/schemas/Approval" } } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
   /approvals/{id}/decide:
     post:
       operationId: app_decide_approval

@@ -19,8 +19,11 @@ test("no internal or privileged endpoints are published", () => {
   for (const [k, d] of Object.entries(specs)) for (const p of Object.keys(d.paths)) for (const re of forbidden) assert.ok(!re.test(p), `${k}: ${p} matches ${re}`)
 })
 
-test("human-only capabilities never appear in the agent spec", () => {
-  for (const { o } of ops(specs.agent)) assert.notEqual(o["x-sedra-human-only"], true, o.operationId)
+test("human-only and platform-only capabilities never appear in the agent spec", () => {
+  for (const { o } of ops(specs.agent)) {
+    assert.notEqual(o["x-sedra-human-only"], true, o.operationId)
+    assert.notEqual(o["x-sedra-platform-only"], true, o.operationId)
+  }
 })
 
 test("agent spec contains exactly the allowlisted operations", () => {

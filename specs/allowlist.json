@@ -17,7 +17,6 @@
     "inventory_levels_list",
     "inventory_levels_set",
     "inventory_stock_locations_list",
-    "jobs_status",
     "marketplace_payouts_summary",
     "marketplace_vendor_orders_list",
     "marketplace_vendors_list",

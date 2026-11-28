@@ -1,0 +1,1591 @@
+{
+  "overlay": "1.0.0",
+  "info": {
+    "title": "Sedra corrections to the inherited Store API schema",
+    "version": "2026-11-28"
+  },
+  "x-evidence": {
+    "api": "https://api.sedra.one",
+    "businesses_sampled": 3,
+    "nullable_properties": 135,
+    "required_lists_removed": 37,
+    "also_used_in_requests": [
+      "#/components/schemas/BaseCalculatedPriceSet/required",
+      "#/components/schemas/BaseLineItemTaxLine/required",
+      "#/components/schemas/BaseRegionCountry/required",
+      "#/components/schemas/BaseShippingMethodTaxLine/required",
+      "#/components/schemas/StoreCartAddress/required",
+      "#/components/schemas/StoreCartLineItem/required",
+      "#/components/schemas/StoreProduct/required"
+    ]
+  },
+  "actions": [
+    {
+      "target": "$['components']['schemas']['BaseCalculatedPriceSet']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseLineItemTaxLine']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderItemDetail']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderLineItemAdjustment']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderLineItemTaxLine']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderShippingDetail']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderShippingMethodAdjustment']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderShippingMethodTaxLine']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderSummary']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderTransaction']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseRegionCountry']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['BaseShippingMethodTaxLine']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['tax_lines']['items']['allOf']['1']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartPromotion']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartShippingMethod']['properties']['tax_lines']['items']['allOf']['1']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartShippingMethod']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartShippingOption']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCustomer']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCustomerAddress']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrder']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderAddress']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderFulfillment']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderLineItem']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderShippingMethod']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentCollection']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentProvider']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentSession']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StorePrice']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StorePriceRule']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreRegion']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['StoreRegionCountry']['required']",
+      "remove": true,
+      "description": "Fields are selectable with ?fields=; not every listed field is in every response."
+    },
+    {
+      "target": "$['components']['schemas']['AdminProductCategory']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['AdminProductCategory']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCart']['properties']['completed_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCart']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCartLineItem']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCartLineItem']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCartShippingMethod']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCollection']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseCollection']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderItemDetail']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseOrderTransaction']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BasePayment']['properties']['canceled_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BasePayment']['properties']['captured_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BasePaymentCollection']['properties']['completed_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BasePaymentCollection']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BasePaymentSession']['properties']['authorized_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProduct']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProduct']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductCategory']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductCategory']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductImage']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductImage']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductOption']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductOption']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductOptionValue']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductOptionValue']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductTag']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductTag']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductType']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductType']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductVariant']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseProductVariant']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseRefundReason']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['BaseRegion']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['calculated_price']['properties']['max_quantity']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['calculated_price']['properties']['min_quantity']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['calculated_price']['properties']['price_list_id']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['calculated_price']['properties']['price_list_type']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['original_price']['properties']['max_quantity']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['original_price']['properties']['min_quantity']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['original_price']['properties']['price_list_id']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCalculatedPrice']['properties']['original_price']['properties']['price_list_type']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['properties']['billing_address']['$ref']",
+      "remove": true
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['properties']['billing_address']",
+      "update": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StoreCartAddress"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['properties']['completed_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['properties']['customer_id']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['properties']['email']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCart']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['address_1']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['address_2']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['city']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['company']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['first_name']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['last_name']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['phone']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['postal_code']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartAddress']['properties']['province']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['compare_at_unit_price']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['product_collection']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['product_subtitle']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['product_type']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartLineItem']['properties']['variant_barcode']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartShippingMethod']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCartShippingOption']['properties']['data']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCollection']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCollection']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCustomer']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCustomer']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreCustomerAddress']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['address_2']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['company']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['phone']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['postal_code']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreFulfillmentAddress']['properties']['province']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrder']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderAddress']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderFulfillment']['properties']['canceled_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderFulfillment']['properties']['delivered_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderFulfillment']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderFulfillment']['properties']['packed_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderFulfillment']['properties']['shipped_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderLineItem']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreOrderShippingMethod']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentCollection']['properties']['completed_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentCollection']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentSession']['properties']['authorized_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentSession']['properties']['payment']['$ref']",
+      "remove": true
+    },
+    {
+      "target": "$['components']['schemas']['StorePaymentSession']['properties']['payment']",
+      "update": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/BasePayment"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StorePrice']['properties']['max_quantity']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StorePrice']['properties']['min_quantity']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['collection']['$ref']",
+      "remove": true
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['collection']",
+      "update": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StoreCollection"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['collection_id']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['height']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['hs_code']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['length']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['material']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['mid_code']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['origin_country']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['subtitle']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['thumbnail']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['type']['$ref']",
+      "remove": true
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['type']",
+      "update": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StoreProductType"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['type_id']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['weight']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProduct']['properties']['width']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductImage']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductImage']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductOption']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductOption']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductOptionValue']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductOptionValue']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductOptionValue']['properties']['rank']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductTag']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductTag']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductType']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductType']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['barcode']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['deleted_at']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['ean']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['height']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['hs_code']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['length']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['material']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['mid_code']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['origin_country']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['thumbnail']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['upc']",
+      "update": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['weight']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreProductVariant']['properties']['width']",
+      "update": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    },
+    {
+      "target": "$['components']['schemas']['StoreRegion']['properties']['metadata']",
+      "update": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Returned as null when not set."
+    }
+  ]
+}

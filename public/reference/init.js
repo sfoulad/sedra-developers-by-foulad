@@ -3,6 +3,8 @@
 ;(function () {
   var el = document.getElementById("api")
   var api = el.getAttribute("data-api")
+  // App and Device APIs intentionally do not allow browser (CORS) calls: no "Try it" there.
+  var tryIt = el.getAttribute("data-try-it") === "true"
   var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
   window.Scalar.createApiReference(el, {
     url: "/openapi/" + api + ".json",
@@ -13,7 +15,8 @@
     hideDarkModeToggle: false,
     darkMode: dark,
     persistAuth: false,
-    hideClientButton: false,
+    hideClientButton: !tryIt,
+    hideTestRequestButton: !tryIt,
     showDeveloperTools: "never",
     documentDownloadType: "both",
     defaultHttpClient: { targetKey: "shell", clientKey: "curl" },

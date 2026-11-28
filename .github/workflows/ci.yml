@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * *" # daily drift check against the live API and MCP server
 permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -19,22 +21,41 @@ jobs:
       - run: npm ci
       - name: Lint OpenAPI contracts
         run: npm run lint:specs
-      - name: Safety tests (no internal endpoints, no secrets, allowlist)
+      - name: Safety tests (allowlist, naming, no internal endpoints or secrets)
         run: npm test
-      - name: Live contract tests and examples (development API)
+      - name: Live responses match the published Storefront contract
+        run: npm run validate:responses
+      - name: Live contract, MCP and example tests
         env:
           SEDRA_API_KEY: ${{ secrets.SEDRA_DOCS_READONLY_KEY }}
           SEDRA_TENANT: midad-store
-        run: npm run test:contracts
+          SEDRA_MCP_TEST_KEYS: ${{ secrets.SEDRA_MCP_TEST_KEYS }}
+        run: |
+          node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=tap.txt tests/contracts/*.test.mjs
+          SKIPS=$(grep -E "^ok .* # SKIP" tap.txt | sed -E 's/^ok [0-9]+ - //' || true)
+          {
+            echo "### Authenticated live tests"
+            if [ -n "$SKIPS" ]; then echo "**SKIPPED (missing secrets):**"; echo '```'; echo "$SKIPS"; echo '```'; else echo "All authenticated tests ran."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$SKIPS" ]; then echo "::warning title=Authenticated tests skipped::$(echo "$SKIPS" | tr '\n' ' ')"; fi
       - name: Build site
         run: npm run build
-      - name: Check internal links
-        run: npm run check:links
+      - name: Built-site release gate (no internal material, notices present) and links
+        run: npm run test:dist && npm run check:links
       - uses: actions/upload-artifact@v7
         with: { name: site, path: dist, retention-days: 7 }
 
+  swift-generated-clients:
+    # Apple's swift-openapi-generator builds clients from the published contracts and decodes live responses.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate, build and decode live responses
+        run: bash scripts/test-swift.sh
+
   breaking-changes:
-    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'breaking-change-approved')
+    # PRs, and CI dispatched on sync branches (sync PRs are opened with GITHUB_TOKEN and cannot trigger pull_request runs).
+    if: (github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'breaking-change-approved')) || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -46,7 +67,7 @@ jobs:
       - name: Base contract from main
         run: |
           mkdir -p .base
-          git show origin/${{ github.base_ref }}:specs/public/${{ matrix.api }}.json > .base/${{ matrix.api }}.json || cp specs/public/${{ matrix.api }}.json .base/${{ matrix.api }}.json
+          git show origin/${{ github.base_ref || 'main' }}:specs/public/${{ matrix.api }}.json > .base/${{ matrix.api }}.json || cp specs/public/${{ matrix.api }}.json .base/${{ matrix.api }}.json
       - uses: oasdiff/oasdiff-action/breaking@533dbf3adf9462a3f4fe58bd61231c977d837342 # v0.2.3
         with:
           base: .base/${{ matrix.api }}.json
@@ -55,21 +76,64 @@ jobs:
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: verify
+    needs: [verify, swift-generated-clients]
     runs-on: ubuntu-latest
     environment: production
+    concurrency: { group: deploy-production, cancel-in-progress: false }
+    outputs:
+      status: ${{ steps.result.outputs.status }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: Deploy to Cloudflare Workers (developers.sedra.one)
+      - name: Check deploy credentials
+        id: creds
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::notice::CLOUDFLARE_API_TOKEN not set; skipping deploy (deploy manually with npm run deploy)"; exit 0; fi
-          npm run build && npx wrangler deploy
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Record current production version (rollback target)
+        if: steps.creds.outputs.ready == 'true'
+        id: prev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: echo "version=$(npx wrangler deployments list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s);const last=d[d.length-1];console.log(last?.versions?.[0]?.version_id??"")})')" >> "$GITHUB_OUTPUT"
+      - name: Build and deploy
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run build && npx wrangler deploy --message "ci ${GITHUB_SHA::7}"
+      - name: Release verification
+        if: steps.creds.outputs.ready == 'true'
+        id: verify
+        env: { EXPECT_COMMIT: "${{ github.sha }}" }
+        run: node scripts/verify-release.mjs https://developers.sedra.one
+      - name: Automatic rollback on failed verification
+        if: failure() && steps.verify.conclusion == 'failure' && steps.prev.outputs.version != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler rollback ${{ steps.prev.outputs.version }} -y --message "auto-rollback: verification failed for ${GITHUB_SHA::7}"
+      - name: Deployment result
+        id: result
+        if: always()
+        run: |
+          if [ "${{ steps.creds.outputs.ready }}" != "true" ]; then
+            echo "status=skipped" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Deployment SKIPPED::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not configured. Production was NOT updated."
+            echo "## Deployment: SKIPPED (no Cloudflare credentials). Production was not updated." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.verify.conclusion }}" = "success" ]; then
+            echo "status=deployed" >> "$GITHUB_OUTPUT"
+            echo "## Deployment: DEPLOYED and verified (${GITHUB_SHA::7}) at https://developers.sedra.one" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+            echo "## Deployment: FAILED (rolled back to ${{ steps.prev.outputs.version }} if available)" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   preview:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
@@ -85,7 +149,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::notice::CLOUDFLARE_API_TOKEN not set; skipping preview"; exit 0; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning title=Preview SKIPPED::Cloudflare credentials are not configured"; echo "## Preview: SKIPPED (no Cloudflare credentials)" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           npm run build
           cp dist/robots-preview.txt dist/robots.txt
           npx wrangler versions upload --preview-alias pr-${{ github.event.number }} --message "PR #${{ github.event.number }}"

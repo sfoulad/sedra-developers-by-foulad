@@ -467,6 +467,12 @@
               }
             },
             "description": "Applications and queue size"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "My applications",
@@ -654,6 +660,12 @@
               }
             },
             "description": "Approvals"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "Approvals I can see",
@@ -998,6 +1010,12 @@
               }
             },
             "description": "Capabilities"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "List operations available through invoke",
@@ -1214,6 +1232,12 @@
               }
             },
             "description": "Marketplaces"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "Marketplaces accepting vendors",
@@ -1299,6 +1323,12 @@
               }
             },
             "description": "Registered"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "Register an APNs device token",
@@ -1343,6 +1373,12 @@
               }
             },
             "description": "Done"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "Stop push to a device token",

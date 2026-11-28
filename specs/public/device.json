@@ -326,6 +326,12 @@
               }
             },
             "description": "Config"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "Remote business configuration",
@@ -418,6 +424,12 @@
               }
             },
             "description": "Reconciled"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
           }
         },
         "summary": "Reconcile physical stock",

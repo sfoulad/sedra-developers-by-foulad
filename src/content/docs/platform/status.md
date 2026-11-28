@@ -20,11 +20,12 @@ description: What is available, what is a preview, and what is planned. Updated 
 
 ## Environment
 
-There is a single **development** environment at `api.sedra.one` with demo businesses. It is not a production service and has no uptime commitment. Data may be reset.
+There is a single **development** environment with demo businesses. It is not a production service and has no uptime commitment. Data may be reset. See [Environments](/platform/environments/).
 
 ## Known limitations
 
 - Customer accounts are shared across brands (one email, one account). Order history is per brand.
 - Marketplace commission is calculated on line value before order-level discounts. Payouts are reported, not transferred.
 - Backend rate limits are per server instance.
-- The Storefront API schema is not strict about nullable fields, so generated clients may fail to decode some responses (see [Apple apps](/build/apple/)).
+- Generated Swift clients need the fractional-seconds date setting (see [Apple apps](/build/apple/)).
+- Everything runs in the [development environment](/platform/environments/); Sedra is not commercially available yet.

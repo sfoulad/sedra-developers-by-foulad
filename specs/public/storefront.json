@@ -46,6 +46,25 @@
         }
       }
     },
+    "parameters": {
+      "BookingId": {
+        "in": "path",
+        "name": "id",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "BookingToken": {
+        "description": "Guest access token returned when the hold was created",
+        "in": "header",
+        "name": "x-booking-token",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
     "responses": {
       "400_error": {
         "content": {
@@ -3346,6 +3365,163 @@
         "title": "Response Error",
         "type": "object"
       },
+      "SedraCancellationTerms": {
+        "properties": {
+          "currency_code": {
+            "type": "string"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/SedraMoney"
+          },
+          "hours_before_start": {
+            "type": "number"
+          },
+          "in_free_window": {
+            "type": "boolean"
+          },
+          "policy": {
+            "type": "object"
+          },
+          "refund": {
+            "$ref": "#/components/schemas/SedraMoney"
+          },
+          "retained": {
+            "$ref": "#/components/schemas/SedraMoney"
+          }
+        },
+        "type": "object"
+      },
+      "SedraCustomerBooking": {
+        "properties": {
+          "cancellation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "deposit_amount": {
+            "$ref": "#/components/schemas/SedraMoney"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "hold_expires_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "location_id": {
+            "type": "string"
+          },
+          "paid_amount": {
+            "$ref": "#/components/schemas/SedraMoney"
+          },
+          "payment_mode": {
+            "enum": [
+              "free",
+              "pay_at_location",
+              "deposit",
+              "full"
+            ],
+            "type": "string"
+          },
+          "payment_status": {
+            "enum": [
+              "not_required",
+              "unpaid",
+              "awaiting_payment",
+              "deposit_paid",
+              "paid",
+              "partially_refunded",
+              "refunded"
+            ],
+            "type": "string"
+          },
+          "policy": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "price": {
+            "$ref": "#/components/schemas/SedraMoney"
+          },
+          "reference": {
+            "examples": [
+              "BK-7K2M9QH"
+            ],
+            "type": "string"
+          },
+          "rescheduled_to_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_id": {
+            "type": "string"
+          },
+          "staff": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "starts_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "hold",
+              "pending_confirmation",
+              "confirmed",
+              "checked_in",
+              "in_progress",
+              "completed",
+              "cancelled",
+              "rescheduled",
+              "no_show",
+              "expired"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "status",
+          "service_id",
+          "location_id",
+          "starts_at",
+          "ends_at",
+          "price",
+          "currency_code",
+          "payment_mode",
+          "payment_status"
+        ],
+        "type": "object"
+      },
       "SedraError": {
         "description": "Every Sedra error has this shape.",
         "example": {
@@ -3406,6 +3582,14 @@
           "message"
         ],
         "type": "object"
+      },
+      "SedraMoney": {
+        "description": "Exact decimal in the currency's precision (BHD: 3 decimals)",
+        "examples": [
+          "12.500"
+        ],
+        "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+        "type": "string"
       },
       "StoreAddCartShippingMethodsBase": {
         "description": "The shipping method's details.",
@@ -15551,6 +15735,1000 @@
         "x-authenticated": false
       }
     },
+    "/store/sedra/booking/availability": {
+      "get": {
+        "description": "Computed on the server from opening hours, staff schedules, time off, existing bookings and resource capacity. Grouped by local date in the location's time zone; instants are UTC ISO strings.",
+        "operationId": "StoreSedraBookingAvailability",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "service_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "location_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "staff_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Local date YYYY-MM-DD; default today",
+            "in": "query",
+            "name": "from_date",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "schema": {
+              "default": 7,
+              "maximum": 14,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "dates": {
+                      "items": {
+                        "properties": {
+                          "date": {
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "slots": {
+                            "items": {
+                              "properties": {
+                                "ends_at": {
+                                  "format": "date-time",
+                                  "type": "string"
+                                },
+                                "staff": {
+                                  "items": {
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "starts_at": {
+                                  "format": "date-time",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "starts_at",
+                                "ends_at",
+                                "staff"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "slots"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "location_id": {
+                      "type": "string"
+                    },
+                    "service_id": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "timezone",
+                    "service_id",
+                    "location_id",
+                    "dates"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Availability"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Real available start times",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/bookings": {
+      "get": {
+        "operationId": "StoreSedraBookingMine",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "bookings": {
+                      "items": {
+                        "$ref": "#/components/schemas/SedraCustomerBooking"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "bookings"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bookings"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "The signed-in customer's bookings at this business",
+        "tags": [
+          "Sedra bookings"
+        ]
+      },
+      "post": {
+        "description": "Signed-in customers book as themselves (customer bearer token); guests give a name and receive a one-time\n`access_token`. Send it as `x-booking-token` on later calls. Abuse limits: per-IP rate limit and at most 3\nunfinished holds per visitor. Then pay (if a deposit applies) and confirm.\n",
+        "operationId": "StoreSedraBookingHold",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "guest": {
+                    "properties": {
+                      "email": {
+                        "format": "email",
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "phone": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "location_id": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  "service_id": {
+                    "type": "string"
+                  },
+                  "staff_id": {
+                    "type": "string"
+                  },
+                  "starts_at": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service_id",
+                  "location_id",
+                  "starts_at"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "access_token": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "booking": {
+                      "$ref": "#/components/schemas/SedraCustomerBooking"
+                    },
+                    "replayed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "booking",
+                    "replayed"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Hold"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          },
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Hold a time slot (10 minutes)",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/bookings/{id}": {
+      "get": {
+        "operationId": "StoreSedraBookingGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookingId"
+          },
+          {
+            "$ref": "#/components/parameters/BookingToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "booking": {
+                      "$ref": "#/components/schemas/SedraCustomerBooking"
+                    }
+                  },
+                  "required": [
+                    "booking"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Booking"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          },
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "One of my bookings (customer token or x-booking-token)",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/bookings/{id}/cancel": {
+      "post": {
+        "description": "Without confirm=true returns the terms (refund and any retained fee under the accepted policy). Only money already paid can be retained; nothing new is charged.",
+        "operationId": "StoreSedraBookingCancel",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookingId"
+          },
+          {
+            "$ref": "#/components/parameters/BookingToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "confirm": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "booking": {
+                      "$ref": "#/components/schemas/SedraCustomerBooking"
+                    },
+                    "confirmed": {
+                      "type": "boolean"
+                    },
+                    "terms": {
+                      "$ref": "#/components/schemas/SedraCancellationTerms"
+                    }
+                  },
+                  "required": [
+                    "confirmed"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Terms or cancelled booking"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          },
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "See cancellation terms, or cancel with confirm=true",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/bookings/{id}/confirm": {
+      "post": {
+        "description": "accept_policy: true records acceptance of a cancellation policy with fees (required when one applies). Errors: 409 payment_required, payment_not_authorized, hold_expired; 400 policy_not_accepted (details.reason).",
+        "operationId": "StoreSedraBookingConfirm",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookingId"
+          },
+          {
+            "$ref": "#/components/parameters/BookingToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "accept_policy": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "booking": {
+                      "$ref": "#/components/schemas/SedraCustomerBooking"
+                    }
+                  },
+                  "required": [
+                    "booking"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Confirmed (or pending_confirmation)"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          },
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Confirm the hold",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/bookings/{id}/payment": {
+      "post": {
+        "description": "Creates a payment session with one of the business's enabled providers (sandbox today). Success is verified on the server at /confirm, never from a browser redirect.",
+        "operationId": "StoreSedraBookingPayment",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookingId"
+          },
+          {
+            "$ref": "#/components/parameters/BookingToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "type": "object"
+                  },
+                  "provider_id": {
+                    "examples": [
+                      "pp_sedra_sandbox"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "payment_collection_id": {
+                      "type": "string"
+                    },
+                    "payment_session": {
+                      "properties": {
+                        "amount": {
+                          "$ref": "#/components/schemas/SedraMoney"
+                        },
+                        "data": {
+                          "type": "object"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "provider_id": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "provider_id",
+                        "status",
+                        "amount"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "payment_collection_id",
+                    "payment_session"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Payment session"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          },
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Start paying the deposit or prepayment",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/bookings/{id}/reschedule": {
+      "post": {
+        "operationId": "StoreSedraBookingReschedule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookingId"
+          },
+          {
+            "$ref": "#/components/parameters/BookingToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "staff_id": {
+                    "type": "string"
+                  },
+                  "starts_at": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "starts_at"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "booking": {
+                      "$ref": "#/components/schemas/SedraCustomerBooking"
+                    },
+                    "previous_booking_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "booking",
+                    "previous_booking_id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "New booking (the old one becomes rescheduled)"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          },
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Move to another available time (within the rescheduling window)",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/locations": {
+      "get": {
+        "operationId": "StoreSedraBookingLocations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "locations": {
+                      "items": {
+                        "properties": {
+                          "address": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "name_ar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "phone": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "timezone": {
+                            "examples": [
+                              "Asia/Bahrain"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "timezone"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "locations"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Locations"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Business locations",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/services": {
+      "get": {
+        "description": "Only for businesses with the reservations module active (404 otherwise). Prices are exact decimal strings in the currency's precision.",
+        "operationId": "StoreSedraBookingServices",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "location_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "services": {
+                      "items": {
+                        "properties": {
+                          "cancellation_policy": {
+                            "properties": {
+                              "fee_type": {
+                                "enum": [
+                                  "none",
+                                  "fixed",
+                                  "percent",
+                                  "deposit"
+                                ],
+                                "type": "string"
+                              },
+                              "fee_value": {
+                                "type": "number"
+                              },
+                              "free_until_hours": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "category": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "currency_code": {
+                            "type": "string"
+                          },
+                          "deposit": {
+                            "properties": {
+                              "type": {
+                                "enum": [
+                                  "none",
+                                  "fixed",
+                                  "percent",
+                                  "full"
+                                ],
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "description_ar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "duration_min": {
+                            "type": "integer"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "images": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "location_ids": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "name_ar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "price": {
+                            "$ref": "#/components/schemas/SedraMoney"
+                          },
+                          "requires_confirmation": {
+                            "type": "boolean"
+                          },
+                          "reschedule_policy": {
+                            "properties": {
+                              "allowed_until_hours": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "price",
+                          "currency_code",
+                          "duration_min",
+                          "location_ids"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "services"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Services"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Services customers can book online",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
+    "/store/sedra/booking/staff": {
+      "get": {
+        "operationId": "StoreSedraBookingStaff",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "service_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "location_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "staff": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "specialties": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "title": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "staff"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Staff"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Who can provide a service at a location (names only, never schedules)",
+        "tags": [
+          "Sedra bookings"
+        ]
+      }
+    },
     "/store/sedra/categories": {
       "get": {
         "description": "Returns only the business's own categories. Use this instead of the generic /store/product-categories, which is platform-wide.",
@@ -16151,6 +17329,10 @@
     {
       "description": "Sedra extensions: tenant-scoped configuration, categories and order history.",
       "name": "Sedra store"
+    },
+    {
+      "description": "Services, availability and appointment booking (businesses with the reservations module).",
+      "name": "Sedra bookings"
     }
   ]
 }

@@ -9,6 +9,7 @@ description: What is available, what is a preview, and what is planned. Updated 
 | Merchant Agent API (41 capabilities) | <span class="status">Available</span> (development) |
 | MCP server | <span class="status">Available</span> (development) |
 | Sedra App API | <span class="status">Available</span>, first-party app only |
+| Bookings and reservations | <span class="status">Available</span> (development; online payments sandbox only) |
 | Device API | <span class="status">Preview</span>, simulated, not tested on hardware |
 | Payments | <span class="status">Sandbox only</span>. No live provider. |
 | Outbound webhooks | <span class="status">Planned</span> |

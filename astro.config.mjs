@@ -50,6 +50,7 @@ export default defineConfig({
         ] },
         { label: "Build", items: [
           { label: "Storefronts", slug: "build/storefronts" },
+          { label: "Bookings and reservations", slug: "build/bookings" },
           { label: "Themes and branding", slug: "build/themes" },
           { label: "Apple apps (Swift)", slug: "build/apple" },
           { label: "Code examples", slug: "build/examples" },

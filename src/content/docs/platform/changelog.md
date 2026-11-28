@@ -3,6 +3,12 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (bookings)
+
+- **Sedra Bookings** is available (module `reservations`): services, staff, resources, schedules, a server-side availability engine, holds with double-booking protection, deposits and prepayments (sandbox), cancellation and rescheduling policies, calendar and reports. See [Bookings and reservations](/build/bookings/).
+- **Storefront API**: `/store/sedra/booking/*` (services, locations, staff, availability, hold, payment, confirm, cancel, reschedule).
+- **Agent API and MCP**: 28 booking tools; scopes `bookings:read` and `bookings:write`.
+
 ## 2026-11-28 (business modules)
 
 - **Business modules**: a business enables what it offers (physical products, marketplace, vending preview; more are listed as *planned* and cannot be enabled yet). Operations from an inactive module are refused with `forbidden` and `details.module`.

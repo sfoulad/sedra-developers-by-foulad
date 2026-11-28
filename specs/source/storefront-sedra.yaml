@@ -96,3 +96,237 @@ paths:
       responses:
         "200": { description: Linked, content: { application/json: { schema: { type: object, properties: { linked: { type: boolean }, tenant: { type: string } } } } } }
         "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/sedra/booking/services:
+    get:
+      operationId: StoreSedraBookingServices
+      tags: [Sedra bookings]
+      summary: Services customers can book online
+      description: Only for businesses with the reservations module active (404 otherwise). Prices are exact decimal strings in the currency's precision.
+      security: [{ publishable_key: [] }]
+      parameters: [{ name: location_id, in: query, schema: { type: string } }]
+      responses:
+        "200":
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [services]
+                properties:
+                  services:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, price, currency_code, duration_min, location_ids]
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                        name_ar: { type: [string, "null"] }
+                        description: { type: [string, "null"] }
+                        description_ar: { type: [string, "null"] }
+                        category: { type: [string, "null"] }
+                        images: { type: array, items: { type: string } }
+                        price: { $ref: "#/components/schemas/SedraMoney" }
+                        currency_code: { type: string }
+                        duration_min: { type: integer }
+                        location_ids: { type: array, items: { type: string } }
+                        deposit: { type: object, properties: { type: { type: string, enum: [none, fixed, percent, full] }, value: { type: number } } }
+                        cancellation_policy: { type: [object, "null"], properties: { free_until_hours: { type: integer }, fee_type: { type: string, enum: [none, fixed, percent, deposit] }, fee_value: { type: number } } }
+                        reschedule_policy: { type: [object, "null"], properties: { allowed_until_hours: { type: integer } } }
+                        requires_confirmation: { type: boolean }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/sedra/booking/locations:
+    get:
+      operationId: StoreSedraBookingLocations
+      tags: [Sedra bookings]
+      summary: Business locations
+      security: [{ publishable_key: [] }]
+      responses:
+        "200": { description: Locations, content: { application/json: { schema: { type: object, required: [locations], properties: { locations: { type: array, items: { type: object, required: [id, name, timezone], properties: { id: { type: string }, name: { type: string }, name_ar: { type: [string, "null"] }, address: { type: [object, "null"] }, timezone: { type: string, examples: [Asia/Bahrain] }, phone: { type: [string, "null"] } } } } } } } } }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/sedra/booking/staff:
+    get:
+      operationId: StoreSedraBookingStaff
+      tags: [Sedra bookings]
+      summary: Who can provide a service at a location (names only, never schedules)
+      security: [{ publishable_key: [] }]
+      parameters:
+        - { name: service_id, in: query, required: true, schema: { type: string } }
+        - { name: location_id, in: query, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Staff, content: { application/json: { schema: { type: object, required: [staff], properties: { staff: { type: array, items: { type: object, required: [id, name], properties: { id: { type: string }, name: { type: string }, title: { type: [string, "null"] }, specialties: { type: array, items: { type: string } } } } } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/sedra/booking/availability:
+    get:
+      operationId: StoreSedraBookingAvailability
+      tags: [Sedra bookings]
+      summary: Real available start times
+      description: Computed on the server from opening hours, staff schedules, time off, existing bookings and resource capacity. Grouped by local date in the location's time zone; instants are UTC ISO strings.
+      security: [{ publishable_key: [] }]
+      parameters:
+        - { name: service_id, in: query, required: true, schema: { type: string } }
+        - { name: location_id, in: query, required: true, schema: { type: string } }
+        - { name: staff_id, in: query, schema: { type: string } }
+        - { name: from_date, in: query, schema: { type: string, format: date }, description: "Local date YYYY-MM-DD; default today" }
+        - { name: days, in: query, schema: { type: integer, minimum: 1, maximum: 14, default: 7 } }
+      responses:
+        "200":
+          description: Availability
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [timezone, service_id, location_id, dates]
+                properties:
+                  timezone: { type: string }
+                  service_id: { type: string }
+                  location_id: { type: string }
+                  dates:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, slots]
+                      properties:
+                        date: { type: string, format: date }
+                        slots: { type: array, items: { type: object, required: [starts_at, ends_at, staff], properties: { starts_at: { type: string, format: date-time }, ends_at: { type: string, format: date-time }, staff: { type: array, items: { type: object, properties: { id: { type: string }, name: { type: string } } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+  /store/sedra/booking/bookings:
+    post:
+      operationId: StoreSedraBookingHold
+      tags: [Sedra bookings]
+      summary: Hold a time slot (10 minutes)
+      description: |
+        Signed-in customers book as themselves (customer bearer token); guests give a name and receive a one-time
+        `access_token`. Send it as `x-booking-token` on later calls. Abuse limits: per-IP rate limit and at most 3
+        unfinished holds per visitor. Then pay (if a deposit applies) and confirm.
+      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [service_id, location_id, starts_at]
+              additionalProperties: false
+              properties:
+                service_id: { type: string }
+                location_id: { type: string }
+                staff_id: { type: string }
+                starts_at: { type: string, format: date-time }
+                guest: { type: object, required: [name], properties: { name: { type: string }, email: { type: string, format: email }, phone: { type: string } } }
+                note: { type: string, maxLength: 500 }
+                idempotency_key: { type: string, minLength: 8, maxLength: 128 }
+      responses:
+        "200": { description: Hold, content: { application/json: { schema: { type: object, required: [booking, replayed], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" }, access_token: { type: [string, "null"] }, replayed: { type: boolean } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+    get:
+      operationId: StoreSedraBookingMine
+      tags: [Sedra bookings]
+      summary: The signed-in customer's bookings at this business
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      responses:
+        "200": { description: Bookings, content: { application/json: { schema: { type: object, required: [bookings], properties: { bookings: { type: array, items: { $ref: "#/components/schemas/SedraCustomerBooking" } } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/sedra/booking/bookings/{id}:
+    get:
+      operationId: StoreSedraBookingGet
+      tags: [Sedra bookings]
+      summary: One of my bookings (customer token or x-booking-token)
+      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
+      responses:
+        "200": { description: Booking, content: { application/json: { schema: { type: object, required: [booking], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" } } } } } }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/sedra/booking/bookings/{id}/payment:
+    post:
+      operationId: StoreSedraBookingPayment
+      tags: [Sedra bookings]
+      summary: Start paying the deposit or prepayment
+      description: Creates a payment session with one of the business's enabled providers (sandbox today). Success is verified on the server at /confirm, never from a browser redirect.
+      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { provider_id: { type: string, examples: [pp_sedra_sandbox] }, data: { type: object } } } } } }
+      responses:
+        "200": { description: Payment session, content: { application/json: { schema: { type: object, required: [payment_collection_id, payment_session], properties: { payment_collection_id: { type: string }, payment_session: { type: object, required: [id, provider_id, status, amount], properties: { id: { type: string }, provider_id: { type: string }, status: { type: string }, amount: { $ref: "#/components/schemas/SedraMoney" }, data: { type: object } } } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /store/sedra/booking/bookings/{id}/confirm:
+    post:
+      operationId: StoreSedraBookingConfirm
+      tags: [Sedra bookings]
+      summary: Confirm the hold
+      description: "accept_policy: true records acceptance of a cancellation policy with fees (required when one applies). Errors: 409 payment_required, payment_not_authorized, hold_expired; 400 policy_not_accepted (details.reason)."
+      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { accept_policy: { type: boolean } } } } } }
+      responses:
+        "200": { description: Confirmed (or pending_confirmation), content: { application/json: { schema: { type: object, required: [booking], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /store/sedra/booking/bookings/{id}/cancel:
+    post:
+      operationId: StoreSedraBookingCancel
+      tags: [Sedra bookings]
+      summary: See cancellation terms, or cancel with confirm=true
+      description: Without confirm=true returns the terms (refund and any retained fee under the accepted policy). Only money already paid can be retained; nothing new is charged.
+      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { confirm: { type: boolean } } } } } }
+      responses:
+        "200": { description: Terms or cancelled booking, content: { application/json: { schema: { type: object, required: [confirmed], properties: { confirmed: { type: boolean }, terms: { $ref: "#/components/schemas/SedraCancellationTerms" }, booking: { $ref: "#/components/schemas/SedraCustomerBooking" } } } } } }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /store/sedra/booking/bookings/{id}/reschedule:
+    post:
+      operationId: StoreSedraBookingReschedule
+      tags: [Sedra bookings]
+      summary: Move to another available time (within the rescheduling window)
+      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [starts_at], properties: { starts_at: { type: string, format: date-time }, staff_id: { type: string } } } } } }
+      responses:
+        "200": { description: New booking (the old one becomes rescheduled), content: { application/json: { schema: { type: object, required: [booking, previous_booking_id], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" }, previous_booking_id: { type: string } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+components:
+  parameters:
+    BookingId: { name: id, in: path, required: true, schema: { type: string } }
+    BookingToken: { name: x-booking-token, in: header, required: false, schema: { type: string }, description: Guest access token returned when the hold was created }
+  schemas:
+    SedraMoney: { type: string, pattern: "^-?[0-9]+(\\.[0-9]+)?$", description: "Exact decimal in the currency's precision (BHD: 3 decimals)", examples: ["12.500"] }
+    SedraCancellationTerms:
+      type: object
+      properties:
+        in_free_window: { type: boolean }
+        fee: { $ref: "#/components/schemas/SedraMoney" }
+        retained: { $ref: "#/components/schemas/SedraMoney" }
+        refund: { $ref: "#/components/schemas/SedraMoney" }
+        currency_code: { type: string }
+        hours_before_start: { type: number }
+        policy: { type: object }
+    SedraCustomerBooking:
+      type: object
+      required: [id, reference, status, service_id, location_id, starts_at, ends_at, price, currency_code, payment_mode, payment_status]
+      properties:
+        id: { type: string }
+        reference: { type: string, examples: [BK-7K2M9QH] }
+        status: { type: string, enum: [hold, pending_confirmation, confirmed, checked_in, in_progress, completed, cancelled, rescheduled, no_show, expired] }
+        service_id: { type: string }
+        location_id: { type: string }
+        staff: { type: [object, "null"], properties: { id: { type: string }, name: { type: [string, "null"] } } }
+        starts_at: { type: string, format: date-time }
+        ends_at: { type: string, format: date-time }
+        hold_expires_at: { type: [string, "null"], format: date-time }
+        price: { $ref: "#/components/schemas/SedraMoney" }
+        currency_code: { type: string }
+        deposit_amount: { $ref: "#/components/schemas/SedraMoney" }
+        paid_amount: { $ref: "#/components/schemas/SedraMoney" }
+        payment_mode: { type: string, enum: [free, pay_at_location, deposit, full] }
+        payment_status: { type: string, enum: [not_required, unpaid, awaiting_payment, deposit_paid, paid, partially_refunded, refunded] }
+        policy: { type: [object, "null"] }
+        cancellation: { type: [object, "null"] }
+        rescheduled_to_id: { type: [string, "null"] }

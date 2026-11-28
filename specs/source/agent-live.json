@@ -163,6 +163,3544 @@
         "x-sedra-vendor-aware": true
       }
     },
+    "/sedra/agent/invoke/bookings.approve": {
+      "post": {
+        "description": "Approves a booking waiting for merchant confirmation (services that require confirmation).\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_approve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve a pending booking",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.approve",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_approve",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.assign": {
+      "post": {
+        "description": "Moves the same time slot to another staff member who is free (same start time). Use bookings.reschedule to change the time.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_assign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "staff_id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "staff_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reassign staff",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.assign",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_assign",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.availability.search": {
+      "post": {
+        "description": "Real available start times for a service at a location (optionally one staff member), computed from opening hours, staff schedules, time off, existing bookings and resource capacity. Never invents availability.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_availability_search",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "days": {
+                        "default": 7,
+                        "maximum": 31,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "from_date": {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "type": "string"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "service_id": {
+                        "pattern": "^bsvc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "staff_id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "service_id",
+                      "location_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Search available appointments",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.availability.search",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_availability_search",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.calendar": {
+      "post": {
+        "description": "Day, week (Saturday start) or month view of bookings for the business, a location or a staff member, in the location's time zone.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_calendar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "date": {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "type": "string"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "staff_id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "view": {
+                        "default": "week",
+                        "enum": [
+                          "day",
+                          "week",
+                          "month"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "date"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Booking calendar",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.calendar",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_calendar",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.cancel": {
+      "post": {
+        "description": "Cancels a booking on behalf of the business: full refund of anything paid online, time released. People only (the Sedra app); AI assistants use bookings.cancel_request, which needs approval.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_cancel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "reason": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel a booking (staff)",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.cancel",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "bookings_cancel",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.cancel_request": {
+      "post": {
+        "description": "Asks a person to approve cancelling a booking (with a full refund of online payments). Nothing changes until a manager approves it in the Sedra app.\n\nScope: `bookings:write`. Min role: `manager`. Requires human approval.",
+        "operationId": "bookings_cancel_request",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "reason": {
+                        "maxLength": 500,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "reason"
+                    ],
+                    "type": "object"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Request a booking cancellation",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "sensitive",
+        "x-sedra-capability": "bookings.cancel_request",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_cancel_request",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": true,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.check_in": {
+      "post": {
+        "description": "Marks the customer as arrived.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_check_in",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Check a customer in",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.check_in",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_check_in",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.complete": {
+      "post": {
+        "description": "Marks the service as delivered.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_complete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Complete the appointment",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.complete",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_complete",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.confirm": {
+      "post": {
+        "description": "Confirms a hold. Free and pay-at-location bookings confirm directly; deposit/prepaid bookings confirm only after the payment provider authorizes the payment server-side. accept_policy records the customer's acceptance of the cancellation policy when it has fees.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_confirm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "accept_policy": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Confirm a booking hold",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.confirm",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_confirm",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.exceptions.add": {
+      "post": {
+        "description": "Adds an absolute exception (ISO times with offset): time_off/holiday/maintenance remove availability, extra_availability adds it. Existing bookings inside the period are reported, not cancelled. Supports dry_run.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_exceptions_add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ends_at": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "time_off",
+                          "holiday",
+                          "maintenance",
+                          "extra_availability"
+                        ],
+                        "type": "string"
+                      },
+                      "owner_id": {
+                        "type": "string"
+                      },
+                      "owner_type": {
+                        "enum": [
+                          "location",
+                          "staff",
+                          "resource"
+                        ],
+                        "type": "string"
+                      },
+                      "reason": {
+                        "maxLength": 200,
+                        "type": "string"
+                      },
+                      "starts_at": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner_type",
+                      "owner_id",
+                      "kind",
+                      "starts_at",
+                      "ends_at"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add time off, holiday, maintenance or extra hours",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.exceptions.add",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_exceptions_add",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.exceptions.remove": {
+      "post": {
+        "description": "Removes a time off, holiday, maintenance or extra-availability entry.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_exceptions_remove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bexc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove an exception",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.exceptions.remove",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_exceptions_remove",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.get": {
+      "post": {
+        "description": "One booking with its full history (status changes, reassignments, notes, payments) and current cancellation terms.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a booking",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_get",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.hold": {
+      "post": {
+        "description": "Temporarily reserves a real available slot (default 10 minutes) for a customer or guest. Prevents double booking. Confirm it with bookings.confirm. Requires idempotency_key.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_hold",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "customer_id": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "guest": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "email": {
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "phone": {
+                            "maxLength": 40,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "hold_minutes": {
+                        "maximum": 30,
+                        "minimum": 2,
+                        "type": "integer"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 1000,
+                        "type": "string"
+                      },
+                      "service_id": {
+                        "pattern": "^bsvc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "staff_id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "starts_at": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "service_id",
+                      "location_id",
+                      "starts_at"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a booking hold",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.hold",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_hold",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.list": {
+      "post": {
+        "description": "Bookings in a period (default next 7 days), filterable by status, staff, location or customer (appointment history). Contact details are masked.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "customer_id": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "limit": {
+                        "default": 50,
+                        "maximum": 200,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "offset": {
+                        "default": 0,
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "staff_id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "status": {
+                        "items": {
+                          "enum": [
+                            "hold",
+                            "pending_confirmation",
+                            "confirmed",
+                            "checked_in",
+                            "in_progress",
+                            "completed",
+                            "cancelled",
+                            "rescheduled",
+                            "no_show",
+                            "expired"
+                          ],
+                          "type": "string"
+                        },
+                        "maxItems": 10,
+                        "type": "array"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List bookings",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.locations.list": {
+      "post": {
+        "description": "Locations (branches) where services are delivered, with time zones.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_locations_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List booking locations",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.locations.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_locations_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.locations.upsert": {
+      "post": {
+        "description": "Creates or updates a location (name, address, IANA time zone, default Asia/Bahrain). Opening hours are set with bookings.schedule.set.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_locations_upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "address": {
+                        "additionalProperties": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "name": {
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "name_ar": {
+                        "maxLength": 120,
+                        "type": "string"
+                      },
+                      "phone": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "active",
+                          "inactive"
+                        ],
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "default": "Asia/Bahrain",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create or update a booking location",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.locations.upsert",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_locations_upsert",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.no_show": {
+      "post": {
+        "description": "Marks a confirmed or checked-in booking as a no-show. Only money already paid under the accepted policy can be retained; nothing new is charged.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_no_show",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark as no-show",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.no_show",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_no_show",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.note": {
+      "post": {
+        "description": "Adds an internal note to a booking (never shown to the customer).\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_note",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 2000,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "note"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add an internal note",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.note",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_note",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.payment.record": {
+      "post": {
+        "description": "Records money received at the location (cash or card terminal) against a booking. People only; does not move money.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_payment_record",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "anyOf": [
+                          {
+                            "maximum": 1000000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "pattern": "^\\d{1,7}(\\.\\d{1,3})?$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "method": {
+                        "enum": [
+                          "cash",
+                          "card_terminal",
+                          "other"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "amount",
+                      "method"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record an in-person payment",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.payment.record",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "bookings_payment_record",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.report": {
+      "post": {
+        "description": "Counts by status, cancellation and no-show rates, completed service value vs money collected online vs outstanding, refunds and retained fees, staff and resource utilization for a period (default last 30 days).\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_report",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Booking report",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.report",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_report",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.reschedule": {
+      "post": {
+        "description": "Moves a confirmed booking to another real available time (optionally another staff member) atomically: the new time is secured before the old one is released; payment and policy carry over. Customers are bound by the rescheduling window; merchants are not.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_reschedule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "staff_id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "starts_at": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "starts_at"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reschedule a booking",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.reschedule",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_reschedule",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.resources.list": {
+      "post": {
+        "description": "Rooms, chairs, stations and equipment with capacity and status.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_resources_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List resources",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.resources.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_resources_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.resources.upsert": {
+      "post": {
+        "description": "A room, chair, treatment station or equipment at a location. capacity > 1 allows that many simultaneous bookings; status maintenance makes it unavailable.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_resources_upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "capacity": {
+                        "default": 1,
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "pattern": "^bres_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "name": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "active",
+                          "maintenance",
+                          "inactive"
+                        ],
+                        "type": "string"
+                      },
+                      "type": {
+                        "pattern": "^[a-z0-9_-]{2,40}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "location_id",
+                      "name",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create or update a resource",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.resources.upsert",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_resources_upsert",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.schedule.get": {
+      "post": {
+        "description": "Weekly hours (local time; several rows per day = breaks) and upcoming exceptions for a location, staff member or resource.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_schedule_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "owner_id": {
+                        "type": "string"
+                      },
+                      "owner_type": {
+                        "enum": [
+                          "location",
+                          "staff",
+                          "resource"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner_type",
+                      "owner_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get weekly hours and exceptions",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.schedule.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_schedule_get",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.schedule.set": {
+      "post": {
+        "description": "Replaces the weekly hours of a location (opening hours), staff member (working hours, optionally per location) or resource. Use two ranges on one day for a break. Existing bookings are not changed. Supports dry_run.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_schedule_set",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "hours": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "end_time": {
+                              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$|^24:00$",
+                              "type": "string"
+                            },
+                            "start_time": {
+                              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$|^24:00$",
+                              "type": "string"
+                            },
+                            "weekday": {
+                              "maximum": 6,
+                              "minimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "weekday",
+                            "start_time",
+                            "end_time"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 70,
+                        "type": "array"
+                      },
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "owner_id": {
+                        "type": "string"
+                      },
+                      "owner_type": {
+                        "enum": [
+                          "location",
+                          "staff",
+                          "resource"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner_type",
+                      "owner_id",
+                      "hours"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Replace weekly hours",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.schedule.set",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_schedule_set",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.services.list": {
+      "post": {
+        "description": "Bookable services with price, duration, buffers, policies and where they are offered.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_services_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "active",
+                          "inactive"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List services",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.services.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_services_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.services.upsert": {
+      "post": {
+        "description": "Creates or updates a bookable service: bilingual name/description, category, images, price (exact decimal), duration, preparation/cleanup/buffer minutes, slot interval, notice and advance limits, locations, eligible staff, required resources, deposit, cancellation and rescheduling policies, online and marketplace visibility. Supports dry_run.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_services_upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "buffer_min": {
+                        "maximum": 240,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "cancellation_policy": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "fee_type": {
+                            "default": "none",
+                            "enum": [
+                              "none",
+                              "fixed",
+                              "percent",
+                              "deposit"
+                            ],
+                            "type": "string"
+                          },
+                          "fee_value": {
+                            "maximum": 100000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "free_until_hours": {
+                            "maximum": 720,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "category": {
+                        "maxLength": 80,
+                        "type": "string"
+                      },
+                      "cleanup_min": {
+                        "maximum": 240,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "currency_code": {
+                        "default": "bhd",
+                        "enum": [
+                          "bhd",
+                          "usd",
+                          "sar",
+                          "aed",
+                          "kwd",
+                          "qar",
+                          "omr"
+                        ],
+                        "type": "string"
+                      },
+                      "deposit": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "enum": [
+                              "none",
+                              "fixed",
+                              "percent",
+                              "full"
+                            ],
+                            "type": "string"
+                          },
+                          "value": {
+                            "maximum": 100000,
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object"
+                      },
+                      "description": {
+                        "maxLength": 4000,
+                        "type": "string"
+                      },
+                      "description_ar": {
+                        "maxLength": 4000,
+                        "type": "string"
+                      },
+                      "duration_min": {
+                        "maximum": 1440,
+                        "minimum": 5,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "pattern": "^bsvc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "images": {
+                        "items": {
+                          "format": "uri",
+                          "type": "string"
+                        },
+                        "maxItems": 10,
+                        "type": "array"
+                      },
+                      "location_ids": {
+                        "items": {
+                          "pattern": "^bloc_[0-9A-Z]{26}$",
+                          "type": "string"
+                        },
+                        "maxItems": 50,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "marketplace_visible": {
+                        "type": "boolean"
+                      },
+                      "max_advance_days": {
+                        "maximum": 365,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "min_notice_min": {
+                        "maximum": 43200,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "name": {
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "name_ar": {
+                        "maxLength": 120,
+                        "type": "string"
+                      },
+                      "online_bookable": {
+                        "type": "boolean"
+                      },
+                      "prep_min": {
+                        "maximum": 240,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "price": {
+                        "anyOf": [
+                          {
+                            "maximum": 1000000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "pattern": "^\\d{1,7}(\\.\\d{1,3})?$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "requires_confirmation": {
+                        "type": "boolean"
+                      },
+                      "reschedule_policy": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "allowed_until_hours": {
+                            "maximum": 720,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "resource_requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "quantity": {
+                              "maximum": 20,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "type": {
+                              "maxLength": 40,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "quantity"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 5,
+                        "type": "array"
+                      },
+                      "slot_interval_min": {
+                        "maximum": 240,
+                        "minimum": 5,
+                        "type": "integer"
+                      },
+                      "staff_ids": {
+                        "anyOf": [
+                          {
+                            "items": {
+                              "pattern": "^bstf_[0-9A-Z]{26}$",
+                              "type": "string"
+                            },
+                            "maxItems": 200,
+                            "type": "array"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "active",
+                          "inactive"
+                        ],
+                        "type": "string"
+                      },
+                      "tax_inclusive": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "price",
+                      "duration_min",
+                      "location_ids"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create or update a service",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.services.upsert",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_services_upsert",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.staff.list": {
+      "post": {
+        "description": "Service providers with locations, specialties and status.\n\nScope: `bookings:read`. Min role: `viewer`.",
+        "operationId": "bookings_staff_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "location_id": {
+                        "pattern": "^bloc_[0-9A-Z]{26}$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List staff",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "bookings.staff.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_staff_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.staff.upsert": {
+      "post": {
+        "description": "Creates or updates a service provider. user_id links an existing Sedra user who is a member of this business (no separate login is created). Supports dry_run.\n\nScope: `bookings:write`. Min role: `manager`.",
+        "operationId": "bookings_staff_upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bio": {
+                        "maxLength": 2000,
+                        "type": "string"
+                      },
+                      "bookable": {
+                        "type": "boolean"
+                      },
+                      "display_name": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "pattern": "^bstf_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "location_ids": {
+                        "items": {
+                          "pattern": "^bloc_[0-9A-Z]{26}$",
+                          "type": "string"
+                        },
+                        "maxItems": 50,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "specialties": {
+                        "items": {
+                          "maxLength": 60,
+                          "type": "string"
+                        },
+                        "maxItems": 20,
+                        "type": "array"
+                      },
+                      "status": {
+                        "enum": [
+                          "active",
+                          "inactive"
+                        ],
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 80,
+                        "type": "string"
+                      },
+                      "user_id": {
+                        "anyOf": [
+                          {
+                            "maxLength": 60,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "display_name",
+                      "location_ids"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create or update a staff profile",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.staff.upsert",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_staff_upsert",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/bookings.start": {
+      "post": {
+        "description": "Marks the service as started.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "operationId": "bookings_start",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "pattern": "^bkg_[0-9A-Z]{26}$",
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start the appointment",
+        "tags": [
+          "bookings"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "bookings.start",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "bookings_start",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "bookings:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/business.modules.list": {
       "post": {
         "description": "Which business modules (physical products, marketplace, vending, reservations...) are enabled, entitled and active for the selected business, plus its plan features and limits. Read-only; enabling modules is reserved for the business owner in the Sedra app.\n\nScope: `platform:read`. Min role: `viewer`.",

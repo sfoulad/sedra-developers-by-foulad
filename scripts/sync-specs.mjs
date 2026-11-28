@@ -182,7 +182,7 @@ function storefront() {
     },
     servers: SERVERS,
     security: [{ publishable_key: [] }],
-    tags: [...tagObjs, { name: "Sedra store", description: "Sedra extensions: tenant-scoped configuration, categories and order history." }],
+    tags: [...tagObjs, { name: "Sedra store", description: "Sedra extensions: tenant-scoped configuration, categories and order history." }, { name: "Sedra bookings", description: "Services, availability and appointment booking (businesses with the reservations module)." }],
     paths,
     components: {
       ...components,

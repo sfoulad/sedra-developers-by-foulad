@@ -56,6 +56,16 @@ await call("GET", `/store/carts/${cart.id}`, "/store/carts/{id}")
 const pc = (await call("POST", "/store/payment-collections", "/store/payment-collections", { cart_id: cart.id })).payment_collection
 await call("POST", `/store/payment-collections/${pc.id}/payment-sessions`, "/store/payment-collections/{id}/payment-sessions", { provider_id: "pp_sedra_sandbox" })
 
+// Bookings (read-only; the demo business has the reservations module enabled by the booking acceptance suite).
+const bsvc = await call("GET", "/store/sedra/booking/services", "/store/sedra/booking/services")
+const blocs = await call("GET", "/store/sedra/booking/locations", "/store/sedra/booking/locations")
+const svc0 = bsvc?.services?.find((s) => (s.location_ids ?? []).length)
+if (svc0) {
+  await call("GET", `/store/sedra/booking/staff?service_id=${svc0.id}&location_id=${svc0.location_ids[0]}`, "/store/sedra/booking/staff")
+  await call("GET", `/store/sedra/booking/availability?service_id=${svc0.id}&location_id=${svc0.location_ids[0]}&days=3`, "/store/sedra/booking/availability")
+}
+void blocs
+
 const bad = results.filter((r) => !r.ok)
 const i = process.argv.indexOf("--json")
 if (i > 0) fs.writeFileSync(process.argv[i + 1], JSON.stringify({ api: API, at: new Date().toISOString(), results }, null, 2))

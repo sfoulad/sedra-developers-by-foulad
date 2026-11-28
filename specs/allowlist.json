@@ -43,6 +43,7 @@
     "devices_config_update",
     "devices_list",
     "devices_vends_list",
+    "domains_list",
     "inventory_levels_list",
     "inventory_levels_set",
     "inventory_stock_locations_list",
@@ -70,7 +71,10 @@
     "storefront_content_get",
     "storefront_content_update",
     "tenant_config_get",
-    "tenants_list"
+    "tenants_list",
+    "website_get",
+    "website_publish",
+    "website_update_draft"
   ],
   "storefront": [
     {

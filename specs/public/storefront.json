@@ -16920,6 +16920,57 @@
         ]
       }
     },
+    "/store/sedra/site": {
+      "get": {
+        "description": "Returns the published website configuration (theme, branding, navigation, home and page sections, SEO, contact, social) resolved from the publishable API key. With ?preview=<token> from the App API it returns the draft instead and is not cached. Otherwise cached privately for 60 s, varying by publishable key.",
+        "operationId": "sedra_store_site",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "preview",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "site": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "site"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Website"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Get this storefront's published website",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
     "/store/sedra/tenant": {
       "get": {
         "description": "Resolves the business from the publishable API key and returns its public configuration (name, locales, currency, region, theme tokens, content). Use it to brand a storefront. Cached privately for 60 s and varies by publishable key.",

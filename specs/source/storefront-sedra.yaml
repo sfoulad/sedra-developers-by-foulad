@@ -30,6 +30,18 @@ paths:
                       content: { type: object, description: "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}" }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/sedra/site:
+    get:
+      operationId: sedra_store_site
+      tags: [Sedra store]
+      summary: Get this storefront's published website
+      description: "Returns the published website configuration (theme, branding, navigation, home and page sections, SEO, contact, social) resolved from the publishable API key. With ?preview=<token> from the App API it returns the draft instead and is not cached. Otherwise cached privately for 60 s, varying by publishable key."
+      security: [{ publishable_key: [] }]
+      parameters: [{ name: preview, in: query, required: false, schema: { type: string } }]
+      responses:
+        "200": { description: Website, content: { application/json: { schema: { type: object, required: [site], properties: { site: { type: object } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
   /store/sedra/categories:
     get:
       operationId: sedra_store_categories

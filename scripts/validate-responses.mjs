@@ -39,6 +39,7 @@ async function call(method, path, opPath, body) {
 const tenant = (await call("GET", "/store/sedra/tenant", "/store/sedra/tenant")).tenant
 const region = tenant.region_id
 await call("GET", "/store/sedra/categories", "/store/sedra/categories")
+await call("GET", "/store/sedra/site", "/store/sedra/site")
 const regions = await call("GET", "/store/regions", "/store/regions")
 await call("GET", `/store/regions/${regions.regions[0].id}`, "/store/regions/{id}")
 const list = await call("GET", `/store/products?limit=20&region_id=${region}`, "/store/products")

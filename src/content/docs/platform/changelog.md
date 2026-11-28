@@ -3,6 +3,14 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (websites and domains)
+
+- **Websites**: themes (`retail`, `services`, `salon`, `hybrid`), validated sections, draft, preview, publish with version history and rollback. See [Themes, websites and domains](/build/themes/).
+- **Sedra App API**: `/themes`, `/businesses/{tenant}/website/*`, `/businesses/{tenant}/domains/*`.
+- **Storefront API**: `GET /store/sedra/site` (published website, or the draft with a preview token).
+- **Agent API and MCP**: `website_get`, `website_update_draft`, `website_publish` (always requires approval), `domains_list`.
+- **Domains**: hostname registration and DNS ownership verification are available; serving websites on custom domains is not available yet.
+
 ## 2026-11-28 (marketplace participation)
 
 - **Independent businesses can sell in a marketplace** without duplicating anything: published products join the marketplace's sales channel with shared inventory, and published services book against the business's own staff and resources (no double booking across channels). Operators moderate every listing. Payouts are reported, not transferred.

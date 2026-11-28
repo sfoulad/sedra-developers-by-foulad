@@ -1188,6 +1188,229 @@
         ]
       }
     },
+    "/businesses/{tenant}/domains": {
+      "get": {
+        "description": "Members. Status: pending_verification, verified, provisioning, active, failed, removed. The check response reports provisioning not_configured until Sedra serves custom domains.",
+        "operationId": "app_domains",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Hostnames with DNS instructions and status",
+        "tags": [
+          "Website"
+        ]
+      },
+      "post": {
+        "description": "Owner. A Sedra subdomain (name.sedra.one, reserved names refused) or a custom domain verified by a TXT record. Audited.",
+        "operationId": "app_domain_add",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "hostname": {
+                    "maxLength": 253,
+                    "minLength": 4,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hostname"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Add a hostname",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/domains/{id}/check": {
+      "post": {
+        "description": "Members.",
+        "operationId": "app_domain_check",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Re-check DNS ownership and HTTPS",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/domains/{id}/primary": {
+      "post": {
+        "description": "Owner. Only verified or active domains. Audited.",
+        "operationId": "app_domain_primary",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Make this the primary domain",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/domains/{id}/remove": {
+      "post": {
+        "description": "Owner. Audited.",
+        "operationId": "app_domain_remove",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Stop using this domain",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
     "/businesses/{tenant}/entitlements": {
       "get": {
         "operationId": "app_business_entitlements",
@@ -2081,6 +2304,281 @@
         ]
       }
     },
+    "/businesses/{tenant}/website": {
+      "get": {
+        "description": "Members. has_unpublished_changes is true when the draft differs from the live version.",
+        "operationId": "app_website_get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Website: theme, draft and published state",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/website/draft": {
+      "post": {
+        "description": "Manager. Partial update of theme_id, branding, home, pages, navigation, footer, seo, contact, social, announcement. Validated section by section (hero, announcement, product_collection, service_list, booking_cta, text, image_banner, locations, contact, faq). Never publishes; returns warnings, for example a booking section while reservations is off.",
+        "operationId": "app_website_draft",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "properties": {
+                  "theme_id": {
+                    "enum": [
+                      "retail",
+                      "services",
+                      "salon",
+                      "hybrid"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Edit the website draft",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/website/preview-token": {
+      "post": {
+        "description": "Manager. Valid 24 hours; pass it to the storefront site endpoint as ?preview=.",
+        "operationId": "app_website_preview",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Create a draft preview token",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/website/publish": {
+      "post": {
+        "description": "Owner. Requires the website_publishing entitlement. Creates a new numbered version. Audited.",
+        "operationId": "app_website_publish",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "note": {
+                    "maxLength": 200,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Publish the draft",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/website/rollback": {
+      "post": {
+        "description": "Owner. Creates a new version with the earlier content. Audited.",
+        "operationId": "app_website_rollback",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "version": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "version"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Republish an earlier version",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/website/versions": {
+      "get": {
+        "description": "Members.",
+        "operationId": "app_website_versions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Published versions, newest first",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
     "/capabilities": {
       "get": {
         "description": "Same catalog as the Agent API, including app-only (human-only) team operations.",
@@ -2725,6 +3223,38 @@
           "Account"
         ]
       }
+    },
+    "/themes": {
+      "get": {
+        "description": "Reusable themes with supported modules, section types and defaults. Any signed-in user.",
+        "operationId": "app_themes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Website themes",
+        "tags": [
+          "Website"
+        ]
+      }
     }
   },
   "security": [
@@ -2742,6 +3272,10 @@
     {
       "description": "Marketplace participation for independent businesses, and marketplace operator moderation",
       "name": "Marketplace"
+    },
+    {
+      "description": "Merchant website themes, draft, publish and rollback, and domains",
+      "name": "Website"
     },
     {
       "description": "Business modules, entitlements and the app experience",

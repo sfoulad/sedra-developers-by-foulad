@@ -13,6 +13,7 @@ servers:
 security: [{ app_session: [] }]
 tags:
   - { name: Marketplace, description: "Marketplace participation for independent businesses, and marketplace operator moderation" }
+  - { name: Website, description: "Merchant website themes, draft, publish and rollback, and domains" }
   - { name: Businesses, description: "Business modules, entitlements and the app experience" }
   - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
   - { name: Account, description: "Who am I, which experience to show, invitations, push." }
@@ -422,6 +423,153 @@ paths:
       description: "Audited."
       parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
       requestBody: { required: true, content: { application/json: { schema: { type: object, required: [approve], properties: { approve: { type: boolean }, note: { type: string } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /themes:
+    get:
+      operationId: app_themes
+      tags: [Website]
+      summary: "Website themes"
+      description: "Reusable themes with supported modules, section types and defaults. Any signed-in user."
+      parameters: []
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website:
+    get:
+      operationId: app_website_get
+      tags: [Website]
+      summary: "Website: theme, draft and published state"
+      description: "Members. has_unpublished_changes is true when the draft differs from the live version."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/draft:
+    post:
+      operationId: app_website_draft
+      tags: [Website]
+      summary: "Edit the website draft"
+      description: "Manager. Partial update of theme_id, branding, home, pages, navigation, footer, seo, contact, social, announcement. Validated section by section (hero, announcement, product_collection, service_list, booking_cta, text, image_banner, locations, contact, faq). Never publishes; returns warnings, for example a booking section while reservations is off."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { theme_id: { type: string, enum: [retail, services, salon, hybrid] } }, additionalProperties: true } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/preview-token:
+    post:
+      operationId: app_website_preview
+      tags: [Website]
+      summary: "Create a draft preview token"
+      description: "Manager. Valid 24 hours; pass it to the storefront site endpoint as ?preview=."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/publish:
+    post:
+      operationId: app_website_publish
+      tags: [Website]
+      summary: "Publish the draft"
+      description: "Owner. Requires the website_publishing entitlement. Creates a new numbered version. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, properties: { note: { type: string, maxLength: 200 } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/versions:
+    get:
+      operationId: app_website_versions
+      tags: [Website]
+      summary: "Published versions, newest first"
+      description: "Members."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/rollback:
+    post:
+      operationId: app_website_rollback
+      tags: [Website]
+      summary: "Republish an earlier version"
+      description: "Owner. Creates a new version with the earlier content. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [version], additionalProperties: false, properties: { version: { type: integer, minimum: 1 } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/domains:
+    get:
+      operationId: app_domains
+      tags: [Website]
+      summary: "Hostnames with DNS instructions and status"
+      description: "Members. Status: pending_verification, verified, provisioning, active, failed, removed. The check response reports provisioning not_configured until Sedra serves custom domains."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+    post:
+      operationId: app_domain_add
+      tags: [Website]
+      summary: "Add a hostname"
+      description: "Owner. A Sedra subdomain (name.sedra.one, reserved names refused) or a custom domain verified by a TXT record. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [hostname], additionalProperties: false, properties: { hostname: { type: string, minLength: 4, maxLength: 253 } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/domains/{id}/check:
+    post:
+      operationId: app_domain_check
+      tags: [Website]
+      summary: "Re-check DNS ownership and HTTPS"
+      description: "Members."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/domains/{id}/primary:
+    post:
+      operationId: app_domain_primary
+      tags: [Website]
+      summary: "Make this the primary domain"
+      description: "Owner. Only verified or active domains. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/domains/{id}/remove:
+    post:
+      operationId: app_domain_remove
+      tags: [Website]
+      summary: "Stop using this domain"
+      description: "Owner. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: object } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }

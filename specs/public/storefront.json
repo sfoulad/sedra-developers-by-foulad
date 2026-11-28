@@ -3571,10 +3571,22 @@
             "type": "string"
           },
           "details": {
-            "description": "Extra context, e.g. field errors for invalid_input or retry_after_ms for rate_limited"
+            "description": "Extra context, e.g. field errors for invalid_input, retry_after_ms for rate_limited, or a stable reason string (for example recent_auth_required, identity_in_use, last_sign_in_method)"
           },
           "message": {
             "type": "string"
+          },
+          "user_message": {
+            "description": "Short user-facing title for the code in English and Arabic. Show it to people; keep code and details.reason for logic.",
+            "properties": {
+              "ar": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "type": "object"
           }
         },
         "required": [
@@ -15735,6 +15747,349 @@
         "x-authenticated": false
       }
     },
+    "/store/sedra/account": {
+      "get": {
+        "description": "One Sedra customer account works at every Sedra store. Returns the customer and the businesses they shop at (counts and dates only). Each business sees only its own orders and bookings.",
+        "operationId": "sedra_store_account",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "businesses": {
+                      "items": {
+                        "properties": {
+                          "handle": {
+                            "type": "string"
+                          },
+                          "last_activity_at": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "orders_count": {
+                            "type": "integer"
+                          },
+                          "reservations_count": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "customer": {
+                      "properties": {
+                        "account_type": {
+                          "enum": [
+                            "registered",
+                            "guest"
+                          ],
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "first_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "last_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "phone": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Account"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "The signed-in customer's Sedra account",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/account/data-export": {
+      "get": {
+        "description": "The customer's account, orders, reservations and consents across Sedra stores (JSON).",
+        "operationId": "sedra_store_account_export",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Export"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Export the customer's data",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/account/delete-request": {
+      "post": {
+        "description": "Send { confirm: \"DELETE\" }. Erases name, email, phone, addresses and sign-in. Orders and reservations stay as the businesses' financial records. Irreversible.",
+        "operationId": "sedra_store_account_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "confirm": {
+                    "const": "DELETE",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "confirm"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "customer_id": {
+                      "type": "string"
+                    },
+                    "deleted": {
+                      "type": "boolean"
+                    },
+                    "kept": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "removed": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Deleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Delete the customer's account",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/auth/handoff": {
+      "post": {
+        "description": "On the store where the customer is signed in. Returns a one-time code for the destination store host, valid for 120 seconds. code_challenge = BASE64URL(SHA-256(code_verifier)); the destination keeps the verifier. Cookies are never shared between domains.",
+        "operationId": "sedra_store_auth_handoff",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "code_challenge": {
+                    "maxLength": 43,
+                    "minLength": 43,
+                    "type": "string"
+                  },
+                  "host": {
+                    "example": "market.sedra.one",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "host",
+                  "code_challenge"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "host": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Code"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Carry the customer's sign-in to another Sedra store",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/auth/handoff/exchange": {
+      "post": {
+        "description": "On the destination store, with its own publishable key. Codes are single use, bound to the host and checked with PKCE (details.reason invalid_code or code_mismatch). Links the customer to this business.",
+        "operationId": "sedra_store_auth_handoff_exchange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "code_verifier": {
+                    "type": "string"
+                  },
+                  "host": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "code_verifier",
+                  "host"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "customer_id": {
+                      "type": "string"
+                    },
+                    "token": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "const": "Bearer",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Customer token"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Exchange a handoff code for a customer token on this store",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
     "/store/sedra/booking/availability": {
       "get": {
         "description": "Computed on the server from opening hours, staff schedules, time off, existing bookings and resource capacity. Grouped by local date in the location's time zone; instants are UTC ISO strings.",
@@ -17063,13 +17418,27 @@
                           ],
                           "type": "string"
                         },
+                        "demo_data": {
+                          "description": "true while the store shows sample data; show a demonstration notice",
+                          "type": "boolean"
+                        },
                         "handle": {
                           "example": "midad-store",
                           "type": "string"
                         },
+                        "is_sedra_marketplace": {
+                          "description": "true for Sedra Marketplace (market.sedra.one)",
+                          "type": "boolean"
+                        },
                         "name": {
                           "example": "Midad Store",
                           "type": "string"
+                        },
+                        "name_ar": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "region_id": {
                           "type": [

@@ -191,6 +191,34 @@
         },
         "type": "object"
       },
+      "BusinessRoles": {
+        "description": "A business can hold several roles at once. Joining a marketplace never changes mode.",
+        "properties": {
+          "independent_merchant": {
+            "type": "boolean"
+          },
+          "is_sedra_marketplace": {
+            "type": "boolean"
+          },
+          "marketplace_operator": {
+            "type": "boolean"
+          },
+          "marketplace_participant": {
+            "type": "boolean"
+          },
+          "mode": {
+            "enum": [
+              "single",
+              "marketplace"
+            ],
+            "type": "string"
+          },
+          "mode_meaning": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "Entitlements": {
         "properties": {
           "features": {
@@ -299,6 +327,37 @@
           "status",
           "capability"
         ],
+        "type": "object"
+      },
+      "MarketplaceOperator": {
+        "properties": {
+          "accepting_vendors": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "is_sedra_marketplace": {
+            "type": "boolean"
+          },
+          "participants": {
+            "properties": {
+              "approved": {
+                "type": "integer"
+              },
+              "pending": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "vendors": {
+            "type": "integer"
+          }
+        },
         "type": "object"
       },
       "Me": {
@@ -531,23 +590,229 @@
           }
         ]
       },
+      "Money": {
+        "properties": {
+          "amount": {
+            "description": "Exact decimal string (BHD has 3 decimals)",
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Profile": {
+        "properties": {
+          "avatar_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "full_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locale": {
+            "enum": [
+              "en",
+              "ar",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notification_categories": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "properties": {
+                    "ar": {
+                      "type": "string"
+                    },
+                    "en": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "phone": {
+            "description": "Contact information only; not a sign-in method",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone_verified": {
+            "type": "boolean"
+          },
+          "preferences": {
+            "properties": {
+              "notifications": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "description": "approvals, orders, bookings, payments, applications, devices, platform",
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "sign_in_methods": {
+            "type": "integer"
+          },
+          "user_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "SalesChannelState": {
         "properties": {
+          "actions": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "min_role": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
           "active": {
             "type": "boolean"
           },
-          "id": {
+          "approval_status": {
+            "description": "Marketplace participation only",
             "enum": [
-              "website",
-              "marketplace",
+              "none",
+              "pending",
+              "approved",
+              "rejected",
+              "suspended",
+              "withdrawn",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commission_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "description": "website | marketplace (Sedra Marketplace, or the business's own marketplace for operators) | marketplace:{handle} (another marketplace) | vending | pos | external",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "own_storefront",
+              "marketplace_participation",
+              "marketplace_operator",
               "vending",
               "pos",
-              "external"
+              "integration"
             ],
             "type": "string"
           },
+          "marketplace": {
+            "properties": {
+              "handle": {
+                "type": "string"
+              },
+              "is_sedra_marketplace": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "tenant_id": {
+                "type": "string"
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "name": {
             "type": "string"
+          },
+          "name_ar": {
+            "type": "string"
+          },
+          "participation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "status": {
             "enum": [
@@ -563,6 +828,61 @@
           "status",
           "active"
         ],
+        "type": "object"
+      },
+      "SalesTotals": {
+        "description": "Per currency. Amounts are exact decimal strings. Never Sedra revenue.",
+        "properties": {
+          "canceled_count": {
+            "type": "integer"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "discounts": {
+            "type": "string"
+          },
+          "gross_sales": {
+            "description": "Item price x quantity before discounts, shipping and tax (service price for reservations)",
+            "type": "string"
+          },
+          "net_sales": {
+            "description": "gross_sales - discounts - refunds",
+            "type": "string"
+          },
+          "orders_count": {
+            "type": "integer"
+          },
+          "outstanding": {
+            "type": "string"
+          },
+          "paid": {
+            "description": "Payments captured",
+            "type": "string"
+          },
+          "processing_fees": {
+            "description": "Not reported by providers yet",
+            "type": [
+              "null"
+            ]
+          },
+          "refunds": {
+            "type": "string"
+          },
+          "reservations_count": {
+            "type": "integer"
+          },
+          "shipping": {
+            "type": "string"
+          },
+          "taxes": {
+            "type": "string"
+          },
+          "total_sales": {
+            "description": "Charged to customers",
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "SedraError": {
@@ -614,10 +934,22 @@
             "type": "string"
           },
           "details": {
-            "description": "Extra context, e.g. field errors for invalid_input or retry_after_ms for rate_limited"
+            "description": "Extra context, e.g. field errors for invalid_input, retry_after_ms for rate_limited, or a stable reason string (for example recent_auth_required, identity_in_use, last_sign_in_method)"
           },
           "message": {
             "type": "string"
+          },
+          "user_message": {
+            "description": "Short user-facing title for the code in English and Arabic. Show it to people; keep code and details.reason for logic.",
+            "properties": {
+              "ar": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "type": "object"
           }
         },
         "required": [
@@ -1268,6 +1600,342 @@
         ]
       }
     },
+    "/businesses/{tenant}/customers": {
+      "get": {
+        "description": "Only customers related to this business, with counts and totals for this business only. Contact details are masked below the manager role (contact_masked). total_spent is non-canceled order totals per currency.",
+        "operationId": "app_business_customers",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "customers": {
+                      "items": {
+                        "properties": {
+                          "account_type": {
+                            "enum": [
+                              "registered",
+                              "guest"
+                            ],
+                            "type": "string"
+                          },
+                          "contact_masked": {
+                            "type": "boolean"
+                          },
+                          "email": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "first_activity_at": {
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "first_name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "last_activity_at": {
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "last_name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "marketing_consent": {
+                            "type": "boolean"
+                          },
+                          "orders_count": {
+                            "type": "integer"
+                          },
+                          "phone": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "relationship_status": {
+                            "enum": [
+                              "active",
+                              "blocked",
+                              "erased"
+                            ],
+                            "type": "string"
+                          },
+                          "reservations_count": {
+                            "type": "integer"
+                          },
+                          "total_spent": {
+                            "items": {
+                              "$ref": "#/components/schemas/Money"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tenant_id": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Customers"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "This business's customers",
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/businesses/{tenant}/customers/{id}": {
+      "get": {
+        "description": "This business's orders, reservations, notes and consent for the customer. A customer of another business returns 404.",
+        "operationId": "app_business_customer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "customer": {
+                      "type": "object"
+                    },
+                    "orders": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "relationship": {
+                      "properties": {
+                        "communication_preferences": {
+                          "type": "object"
+                        },
+                        "consent_source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "consent_updated_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "first_activity_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_activity_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "marketing_consent": {
+                          "type": "boolean"
+                        },
+                        "notes": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "reservations": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Customer"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "summary": "One customer of this business",
+        "tags": [
+          "Customers"
+        ]
+      },
+      "patch": {
+        "description": "Visible to this business only. Audited.",
+        "operationId": "app_business_customer_update",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "communication_preferences": {
+                    "properties": {
+                      "email": {
+                        "type": "boolean"
+                      },
+                      "push": {
+                        "type": "boolean"
+                      },
+                      "sms": {
+                        "type": "boolean"
+                      },
+                      "whatsapp": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "consent_source": {
+                    "type": "string"
+                  },
+                  "marketing_consent": {
+                    "type": "boolean"
+                  },
+                  "notes": {
+                    "maxLength": 4000,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "active",
+                      "blocked"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "summary": "Update this business's notes and consent for a customer (managers)",
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
     "/businesses/{tenant}/domains": {
       "get": {
         "description": "Members. Status: pending_verification, verified, provisioning, active, failed, removed. The check response reports provisioning not_configured until Sedra serves custom domains.",
@@ -1541,8 +2209,14 @@
                       },
                       "type": "array"
                     },
+                    "business_roles": {
+                      "$ref": "#/components/schemas/BusinessRoles"
+                    },
                     "entitlements": {
                       "type": "object"
+                    },
+                    "marketplace_operator": {
+                      "$ref": "#/components/schemas/MarketplaceOperator"
                     },
                     "role": {
                       "enum": [
@@ -2871,8 +3545,455 @@
         ]
       }
     },
+    "/businesses/{tenant}/reports/marketplace": {
+      "get": {
+        "description": "as_participant: this business's shares sold in marketplaces (commission, vendor earnings, payable by settlement status). as_operator: commissions of the marketplace the business runs (null otherwise). Vendor payouts are not enabled yet; payable amounts accrue and nothing is paid out.",
+        "operationId": "app_report_marketplace",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "interval",
+            "schema": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "quarter",
+                "year"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "environment",
+            "schema": {
+              "enum": [
+                "production",
+                "sandbox"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "as_operator": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "as_participant": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Report"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Marketplace channel report",
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/businesses/{tenant}/reports/sales": {
+      "get": {
+        "description": "Summary per currency, chart series in calendar buckets of the requested timezone (2026-11-28, 2026-11-23 for the Monday week, 2026-11, 2026-Q4, 2026) and breakdowns by category, channel, payment method, payment status and vendor allocation. from is inclusive, to exclusive. Sandbox payments are excluded unless environment=sandbox. Merchant money, never Sedra revenue. Marketplace orders count once, under the marketplace.",
+        "operationId": "app_report_sales",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "description": "Inclusive",
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exclusive",
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "IANA name; default the business timezone",
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "interval",
+            "schema": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "quarter",
+                "year"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "environment",
+            "schema": {
+              "default": "production",
+              "enum": [
+                "production",
+                "sandbox"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "enum": [
+                "website",
+                "marketplace",
+                "vending"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "product",
+                "reservation"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payment_provider",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payment_status",
+            "schema": {
+              "enum": [
+                "not_paid",
+                "partially_paid",
+                "paid",
+                "partially_refunded",
+                "refunded"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "breakdowns": {
+                      "type": "object"
+                    },
+                    "definitions": {
+                      "type": "object"
+                    },
+                    "filters": {
+                      "type": "object"
+                    },
+                    "period": {
+                      "type": "object"
+                    },
+                    "series": {
+                      "items": {
+                        "properties": {
+                          "bucket": {
+                            "type": "string"
+                          },
+                          "by_currency": {
+                            "items": {
+                              "$ref": "#/components/schemas/SalesTotals"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "summary": {
+                      "properties": {
+                        "by_currency": {
+                          "items": {
+                            "$ref": "#/components/schemas/SalesTotals"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Report"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Sales report (orders and reservations)",
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/businesses/{tenant}/reports/transactions": {
+      "get": {
+        "description": "Same filters and rules as the sales report, so totals always match. sort: created_at, -created_at, total, -total.",
+        "operationId": "app_report_transactions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "description": "Inclusive",
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exclusive",
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "IANA name; default the business timezone",
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "interval",
+            "schema": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "quarter",
+                "year"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "environment",
+            "schema": {
+              "default": "production",
+              "enum": [
+                "production",
+                "sandbox"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "enum": [
+                "website",
+                "marketplace",
+                "vending"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "product",
+                "reservation"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payment_provider",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payment_status",
+            "schema": {
+              "enum": [
+                "not_paid",
+                "partially_paid",
+                "paid",
+                "partially_refunded",
+                "refunded"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "transactions": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Transactions"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Orders and reservations behind the sales report",
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
     "/businesses/{tenant}/sales-channels": {
       "get": {
+        "description": "Sedra Marketplace participation (approval_status) is reported apart from operating a marketplace (marketplace_operator). actions lists the endpoints that change each channel.",
         "operationId": "app_business_sales_channels",
         "parameters": [
           {
@@ -2885,6 +4006,18 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "active_channels": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "business_roles": {
+                      "$ref": "#/components/schemas/BusinessRoles"
+                    },
+                    "marketplace_operator": {
+                      "$ref": "#/components/schemas/MarketplaceOperator"
+                    },
                     "sales_channels": {
                       "items": {
                         "$ref": "#/components/schemas/SalesChannelState"
@@ -2905,7 +4038,7 @@
             "$ref": "#/components/responses/SedraForbidden"
           }
         },
-        "summary": "Where the business can sell, given its active modules",
+        "summary": "Where the business sells (several channels can be active at once)",
         "tags": [
           "Businesses"
         ]
@@ -3469,6 +4602,229 @@
         ]
       }
     },
+    "/me/avatar": {
+      "delete": {
+        "operationId": "app_me_avatar_remove",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "avatar_url": {
+                      "type": "null"
+                    },
+                    "removed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Removed"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "Remove my profile photo",
+        "tags": [
+          "Profile"
+        ]
+      },
+      "post": {
+        "description": "PNG, JPEG or WebP, at most 2 MB, sent as base64. The content is checked, not just the declared type (details.reason too_large, unsupported_type or type_mismatch). The photo is served from media.sedra.one.",
+        "operationId": "app_me_avatar_set",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "content_type": {
+                    "enum": [
+                      "image/png",
+                      "image/jpeg",
+                      "image/webp"
+                    ],
+                    "type": "string"
+                  },
+                  "image_base64": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "image_base64"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "avatar_url": {
+                      "type": "string"
+                    },
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "content_type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Stored"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "Upload or replace my profile photo",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
+    "/me/profile": {
+      "get": {
+        "operationId": "app_me_profile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "profile": {
+                      "$ref": "#/components/schemas/Profile"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Profile"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "My profile",
+        "tags": [
+          "Profile"
+        ]
+      },
+      "patch": {
+        "description": "full_name splits into first and last name. Unknown notification categories are refused. Push delivery honours the preferences; the in-app inbox always records notifications.",
+        "operationId": "app_me_profile_update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "display_name": {
+                    "maxLength": 60,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "first_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "full_name": {
+                    "maxLength": 120,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "last_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "locale": {
+                    "enum": [
+                      "en",
+                      "ar",
+                      null
+                    ],
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "phone": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "preferences": {
+                    "properties": {
+                      "notifications": {
+                        "additionalProperties": {
+                          "type": "boolean"
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "profile": {
+                      "$ref": "#/components/schemas/Profile"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Updated"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "Update my profile (partial)",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
     "/modules": {
       "get": {
         "description": "Modules with honest status (available, preview, planned), industries and onboarding suggestions. Industry is descriptive only.",
@@ -3935,6 +5291,18 @@
     {
       "description": "Who am I, which experience to show, invitations, push.",
       "name": "Account"
+    },
+    {
+      "description": "The signed-in person's profile, photo and notification preferences",
+      "name": "Profile"
+    },
+    {
+      "description": "The business's own customers (one Sedra customer, one relationship per business)",
+      "name": "Customers"
+    },
+    {
+      "description": "The business's sales, transactions and marketplace channel reports with shared filters",
+      "name": "Reports"
     },
     {
       "description": "Apply to sell on Sedra (own store or marketplace vendor).",

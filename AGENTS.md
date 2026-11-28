@@ -23,4 +23,6 @@ npm run build && npm run check:links
 Then update the guide that describes the behaviour and add an entry to `src/content/docs/platform/changelog.md`.
 Hand-written contracts (`specs/source/app.yaml`, `device.yaml`, `storefront-sedra.yaml`) must match the backend routes; the live contract tests in `tests/contracts` check the important behaviour.
 
+Note: PRs opened by `sync-specs` use the default token, so CI does not start on them automatically; push a commit or close/reopen to run it.
+
 CI: `ci.yml` (lint, tests, live contracts, examples, build, links; oasdiff breaking-change check on PRs, bypass only with the `breaking-change-approved` label plus a changelog entry), `sync-specs.yml` (daily PR with contract changes). Merging to `main` deploys when `CLOUDFLARE_API_TOKEN` is configured.

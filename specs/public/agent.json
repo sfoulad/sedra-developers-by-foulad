@@ -172,7 +172,7 @@
     },
     "securitySchemes": {
       "sedra_api_key": {
-        "description": "Sedra API credential: `sdr_ai_…` (AI assistants) or `sdr_int_…` (integrations). Legacy `fos_` credentials remain valid.",
+        "description": "Sedra API credential: `sdr_ai_…` (AI assistants) or `sdr_int_…` (integrations).",
         "scheme": "bearer",
         "type": "http"
       }

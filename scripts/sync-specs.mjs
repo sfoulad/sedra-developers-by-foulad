@@ -132,7 +132,7 @@ async function agent() {
     tags: tags.map((t) => ({ name: t, description: TAG_TEXT[t] ?? "" })),
     paths,
     components: {
-      securitySchemes: { sedra_api_key: { type: "http", scheme: "bearer", description: "Sedra API credential: `sdr_ai_…` (AI assistants) or `sdr_int_…` (integrations). Legacy `fos_` credentials remain valid." } },
+      securitySchemes: { sedra_api_key: { type: "http", scheme: "bearer", description: "Sedra API credential: `sdr_ai_…` (AI assistants) or `sdr_int_…` (integrations)." } },
       schemas: { InvokeResult: live.components.schemas.InvokeResult },
     },
   }

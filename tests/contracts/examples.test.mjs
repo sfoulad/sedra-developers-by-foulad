@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process"
 
 const run = (cmd, args) => execFileSync(cmd, args, { encoding: "utf8", timeout: 240_000, env: process.env })
 const has = (cmd) => { try { execFileSync("which", [cmd]); return true } catch { return false } }
-const EXPECT = /Foulad Store[\s\S]*- .+: .*3\.250|Foulad Store[\s\S]*- /
+const EXPECT = /Midad Store[\s\S]*- .+: .*\d+\.\d{3}/
 
 test("cURL storefront example", () => assert.match(run("bash", ["examples/curl/storefront.sh"]), /"products":\[/))
 test("TypeScript storefront example", () => assert.match(run("node", ["examples/typescript/storefront.mjs"]), EXPECT))

@@ -3,7 +3,7 @@ info:
   title: Sedra Device API (Preview)
   version: 0.9.0
   description: |
-    **Preview.** For vending machines, kiosks and POS devices (e.g. Foulad ATM).
+    **Preview.** For vending machines, kiosks and POS devices.
     Implemented and tested with a software simulator; **no physical hardware has been
     certified yet**. Each device belongs to one business, has its own sales channel and
     stock location, and is issued a secret by the business owner.
@@ -15,7 +15,7 @@ info:
     Safety: the platform records intents and confirmations only. It never actuates
     hardware; dispensing and interlocks stay on the device.
 servers:
-  - { url: https://api.sedra.one/foulad/devices, description: "Development (demo data, sandbox payments)" }
+  - { url: https://api.sedra.one/sedra/devices, description: "Development (demo data, sandbox payments)" }
 security: [{ device_token: [] }]
 tags:
   - { name: Catalog, description: "Prices, availability and configuration for this machine." }

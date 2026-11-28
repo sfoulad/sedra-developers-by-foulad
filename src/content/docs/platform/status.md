@@ -5,14 +5,14 @@ description: What is available, what is a preview, and what is planned. Updated 
 
 | Area | Status |
 | --- | --- |
-| Storefront API (Medusa 2.23.1 subset and Sedra extensions) | <span class="status">Available</span> (development) |
+| Storefront API | <span class="status">Available</span> (development) |
 | Merchant Agent API (41 capabilities) | <span class="status">Available</span> (development) |
 | MCP server | <span class="status">Available</span> (development) |
 | Sedra App API | <span class="status">Available</span>, first-party app only |
 | Device API | <span class="status">Preview</span>, simulated, not tested on hardware |
 | Payments | <span class="status">Sandbox only</span>. No live provider. |
 | Outbound webhooks | <span class="status">Planned</span> |
-| Foulad ID sign-in | <span class="status">Planned</span>. The module exists but is not connected. |
+| Single sign-on across products | <span class="status">Not planned now</span>. Authentication is designed so it can be added later. |
 | Self-service credentials in the app | <span class="status">Planned</span> |
 | Official SDKs (TypeScript, Swift, Python) | <span class="status">Not available</span>. Use plain HTTP or generate from OpenAPI. |
 | ACP, UCP | <span class="status">Not implemented</span> |
@@ -27,4 +27,4 @@ There is a single **development** environment at `api.sedra.one` with demo busin
 - Customer accounts are shared across brands (one email, one account). Order history is per brand.
 - Marketplace commission is calculated on line value before order-level discounts. Payouts are reported, not transferred.
 - Backend rate limits are per server instance.
-- Medusa's official Store schema is not strict about nullable fields, so generated clients may fail to decode some responses (see [Apple apps](/build/apple/)).
+- The Storefront API schema is not strict about nullable fields, so generated clients may fail to decode some responses (see [Apple apps](/build/apple/)).

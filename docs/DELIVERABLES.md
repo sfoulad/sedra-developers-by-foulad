@@ -42,3 +42,10 @@ $0 added: Workers static assets (included in Workers Paid), public repo Actions 
 
 ## How other agents maintain it
 See `AGENTS.md` (also `CLAUDE.md`) and https://developers.sedra.one/platform/standards/.
+
+## Update 2026-11-28: authentication and naming
+- Central identity (Foulad ID) removed as a dependency from backend, MCP gateway and all docs; unreleased provider deleted.
+- App sign-in is a pluggable provider registry (`GET /sedra/app/auth/providers`); SSO can be added later as one more provider.
+- All public paths documented as `/sedra/...` and `/store/sedra/...` (legacy paths remain as backend aliases); sandbox payment id `pp_sedra_sandbox`; MCP OAuth scope `sedra`.
+- Public contracts and site contain no upstream-engine or Foulad names (enforced by `npm test`); examples use the Midad Store demo.
+- Verified on production: platform acceptance 48/48 and app acceptance 26/26 on /sedra paths, MCP + OAuth 8/8, storefronts 8/8, portal safety 9/9, live contracts and examples 14/14.

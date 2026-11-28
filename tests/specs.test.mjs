@@ -28,14 +28,14 @@ test("agent spec contains exactly the allowlisted operations", () => {
   assert.deepEqual(ids, [...allow.agent].sort())
 })
 
-test("storefront spec contains only allowlisted Medusa operations plus Sedra extensions", () => {
+test("storefront spec contains only allowlisted commerce operations plus Sedra extensions", () => {
   const allowed = new Set(allow.storefront.map((x) => `${x.method} ${x.path}`))
-  for (const { p, m } of ops(specs.storefront)) if (!p.startsWith("/store/foulad/")) assert.ok(allowed.has(`${m} ${p}`), `${m} ${p}`)
+  for (const { p, m } of ops(specs.storefront)) if (!p.startsWith("/store/sedra/")) assert.ok(allowed.has(`${m} ${p}`), `${m} ${p}`)
   for (const banned of ["/store/product-categories", "/store/collections", "/store/orders"]) assert.ok(!specs.storefront.paths[banned], banned)
 })
 
 test("every operation declares security (or is an explicit public sign-in)", () => {
-  const publicOk = new Set(["/auth/customer/{auth_provider}", "/auth/customer/{auth_provider}/register", "/auth/apple", "/auth/google", "/auth/refresh"])
+  const publicOk = new Set(["/auth/customer/{auth_provider}", "/auth/customer/{auth_provider}/register", "/auth/apple", "/auth/google", "/auth/refresh", "/auth/providers"])
   for (const [k, d] of Object.entries(specs)) for (const { p, o } of ops(d)) {
     const sec = o.security ?? d.security
     if (publicOk.has(p)) continue
@@ -55,5 +55,13 @@ test("every write capability requires an idempotency key and documents approvals
     const schema = o.requestBody?.content?.["application/json"]?.schema
     assert.ok(schema?.properties?.idempotency_key || JSON.stringify(schema).includes("idempotency_key"), `${o.operationId} lacks idempotency_key`)
     assert.equal(typeof o["x-sedra-requires-approval"], "boolean", o.operationId)
+  }
+})
+
+test("public contracts use Sedra names only", () => {
+  for (const [k, d] of Object.entries(specs)) {
+    const blob = JSON.stringify(d)
+    assert.ok(!/medusa/i.test(blob), `${k} mentions the upstream engine name`)
+    assert.ok(!/foulad/i.test(blob), `${k} mentions a legacy name or path`)
   }
 })

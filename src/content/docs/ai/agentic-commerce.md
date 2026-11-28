@@ -24,4 +24,4 @@ description: Where Sedra stands on ACP, UCP and AI shopping agents, and the rule
 
 ## How ACP or UCP will be added
 
-As a separate adapter that maps protocol checkout sessions onto the existing Medusa cart workflows, uses only Storefront API data, and is enabled per business. The adapter will not have access to administration capabilities. It will be built when the specifications stabilise and a GCC payment provider supports delegated payments.
+As a separate adapter that maps protocol checkout sessions onto the existing cart and checkout workflows, uses only Storefront API data, and is enabled per business. The adapter will not have access to administration capabilities. It will be built when the specifications stabilise and a GCC payment provider supports delegated payments.

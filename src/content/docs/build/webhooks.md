@@ -18,15 +18,15 @@ Sedra does **not** send webhooks to your servers today. There is no endpoint to 
 
 These are the only notifications the platform sends. Each carries a `data.type` the app uses to open the right screen.
 
-| Internal event | Who is notified | `data` |
+| When | Who is notified | `data` |
 | --- | --- | --- |
-| `order.placed` | Business members (not vendors); marketplace vendors get their own share | `{ type: "order", order_id, tenant_id }` |
-| `foulad.approval.created` | Members who can approve, for that business or vendor | `{ type: "approval", approval_id, tenant_id }` |
-| `foulad.application.created` | Platform administrators | `{ type: "application", application_id }` |
-| `foulad.application.decided` | The applicant | `{ type: "application", application_id }` |
+| An order is placed | Business members (not vendors); marketplace vendors get their own share | `{ type: "order", order_id, tenant_id }` |
+| An approval is requested | Members who can approve, for that business or vendor | `{ type: "approval", approval_id, tenant_id }` |
+| A seller joins the waiting list | Platform administrators | `{ type: "application", application_id }` |
+| A seller application is decided | The applicant | `{ type: "application", application_id }` |
 
-These events run on Medusa's internal event bus. They are **not** a public subscription API.
+These notifications come from Sedra's internal events. They are **not** a public subscription API.
 
 ## Planned
 
-Signed outbound webhooks for integrations (order placed, fulfilment created, refund completed, stock low), with per-business endpoints, retries and a delivery log. The event names above may change before that ships. This page will document the contract when it is live; check the [changelog](/platform/changelog/).
+Signed outbound webhooks for integrations (order placed, fulfilment created, refund completed, stock low), with per-business endpoints, retries and a delivery log. Event names will be published with that contract. This page will document the contract when it is live; check the [changelog](/platform/changelog/).

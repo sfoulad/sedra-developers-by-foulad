@@ -9,7 +9,7 @@ info:
     operations go through `POST /invoke/{capability}`, which runs the same governed
     operations documented in the Agent API.
 servers:
-  - { url: https://api.sedra.one/foulad/app, description: "Development (demo data, sandbox payments)" }
+  - { url: https://api.sedra.one/sedra/app, description: "Development (demo data, sandbox payments)" }
 security: [{ app_session: [] }]
 tags:
   - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
@@ -62,6 +62,31 @@ paths:
       responses:
         "200": { $ref: "#/components/responses/Tokens" }
         "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+  /auth/providers:
+    get:
+      operationId: app_auth_providers
+      tags: [Authentication]
+      summary: List sign-in methods
+      description: Sign-in methods enabled on this server. Render sign-in buttons from this list. Development-only methods are never listed.
+      security: []
+      responses:
+        "200":
+          description: Enabled providers
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [providers]
+                properties:
+                  providers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name]
+                      properties:
+                        id: { type: string, example: apple }
+                        name: { type: string, example: Apple }
         "429": { $ref: "#/components/responses/SedraRateLimited" }
   /auth/refresh:
     post:
@@ -191,7 +216,7 @@ paths:
       operationId: app_invoke
       tags: [Operations]
       summary: Run a business operation as the signed-in person
-      description: Same envelope and rules as the Agent API (`POST /foulad/agent/invoke/{capability}`), executed as a human. Writes need an `idempotency_key`; sensitive operations return **202** with an `approval_id`.
+      description: Same envelope and rules as the Agent API (`POST /sedra/agent/invoke/{capability}`), executed as a human. Writes need an `idempotency_key`; sensitive operations return **202** with an `approval_id`.
       parameters: [{ name: capability, in: path, required: true, schema: { type: string, example: reports.daily_briefing } }]
       requestBody:
         required: true
@@ -205,7 +230,7 @@ paths:
                 idempotency_key: { type: string, minLength: 8, maxLength: 128 }
                 dry_run: { type: boolean }
                 reason: { type: string }
-            example: { tenant: foulad-store, input: {} }
+            example: { tenant: midad-store, input: {} }
       responses:
         "200": { description: "Success, dry run or replay", content: { application/json: { schema: { $ref: "#/components/schemas/InvokeResult" } } } }
         "202": { description: Pending human approval, content: { application/json: { schema: { $ref: "#/components/schemas/InvokeResult" } } } }

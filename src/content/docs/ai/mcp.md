@@ -51,5 +51,4 @@ Consumer AI subscriptions are licensed for interactive use. They are **not** a l
 
 ## Planned
 
-- Sign in with **Foulad ID** on the authorization page instead of pasting a credential.
 - Self-service AI credentials in the Sedra app.

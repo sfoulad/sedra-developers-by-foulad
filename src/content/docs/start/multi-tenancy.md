@@ -3,10 +3,10 @@ title: Businesses and multi-tenancy
 description: How Sedra keeps many businesses apart on one platform, and what that means for your code.
 ---
 
-A **tenant** is one business on Sedra, for example *Foulad Store* or *Midad Store*. A tenant has a `handle` (`foulad-store`), an ID (`ten_…`) and a mode:
+A **tenant** is one business on Sedra, for example *Midad Store*. A tenant has a `handle` (`midad-store`), an ID (`ten_…`) and a mode:
 
 - `single`: the business runs its own store.
-- `marketplace`: the business hosts **vendors** that sell through it (for example *Foulad Market*).
+- `marketplace`: the business hosts **vendors** that sell through it (a marketplace business).
 
 ## How isolation works
 
@@ -17,7 +17,7 @@ Sedra enforces tenant boundaries in the application layer, on every request:
 - **Fail closed**: a record that is not linked to a business is invisible to every business-scoped call.
 
 :::caution[What isolation is not]
-Businesses share one database and one Medusa installation. **Sales channels alone are not a security boundary**: Sedra adds tenant links and checks on top of them, and these checks are what keep data apart. Customer accounts are shared across brands (one email, one account), while order history is scoped per brand.
+Businesses share one database and one platform installation. **Sales channels alone are not a security boundary**: Sedra adds tenant links and checks on top of them, and these checks are what keep data apart. Customer accounts are shared across brands (one email, one account), while order history is scoped per brand.
 :::
 
 ## Choosing the business in a call

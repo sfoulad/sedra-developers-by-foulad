@@ -6,7 +6,7 @@ import FoundationNetworking
 
 let api = ProcessInfo.processInfo.environment["SEDRA_API_URL"] ?? "https://api.sedra.one"
 let publishableKey = ProcessInfo.processInfo.environment["SEDRA_PUBLISHABLE_KEY"]
-  ?? "pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241" // public demo key
+  ?? "pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e" // public demo key
 
 struct TenantEnvelope: Decodable { let tenant: Tenant }
 struct Tenant: Decodable { let name: String; let handle: String; let region_id: String; let currency_code: String }
@@ -26,7 +26,7 @@ func store<T: Decodable>(_ path: String, as: T.Type) async throws -> T {
   return try JSONDecoder().decode(T.self, from: data)
 }
 
-let tenant = try await store("/store/foulad/tenant", as: TenantEnvelope.self).tenant
+let tenant = try await store("/store/sedra/tenant", as: TenantEnvelope.self).tenant
 let list = try await store("/store/products?limit=3&region_id=\(tenant.region_id)&fields=id,title,*variants.calculated_price", as: ProductList.self)
 print(tenant.name)
 for p in list.products {

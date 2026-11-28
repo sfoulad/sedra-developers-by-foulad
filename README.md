@@ -1,6 +1,6 @@
-# Sedra Developers by Foulad
+# Sedra Developers
 
-Source of **https://developers.sedra.one**: the developer portal for [Sedra](https://sedra.one) (سيدرا), the multi-business commerce platform by Foulad.
+Source of **https://developers.sedra.one**: the developer portal for [Sedra](https://sedra.one) (سيدرا), the multi-business commerce platform with Sedra AI and Sedra MCP.
 
 - Guides: Astro + Starlight (local Pagefind search, light/dark, RTL-ready)
 - Interactive API reference: [Scalar](https://github.com/scalar/scalar) `@scalar/api-reference` (self-hosted npm build, unmodified; telemetry, hosted MCP and AI agent disabled; no proxy)
@@ -29,4 +29,4 @@ Read [`AGENTS.md`](AGENTS.md) and the [documentation standards](https://develope
 
 ## License
 
-Documentation and code in this repository: MIT. Scalar is MIT-licensed by Scalar, Inc. Medusa's Store API description is MIT-licensed by Medusa.
+Documentation and code in this repository: MIT. Third-party notices: [`NOTICE`](NOTICE).

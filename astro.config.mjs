@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Sedra Developers",
-      description: "Build storefronts, apps, integrations and AI assistants on Sedra, the multi-business commerce platform by Foulad.",
+      description: "Build storefronts, apps, integrations and AI assistants on Sedra, the multi-business commerce platform.",
       logo: { src: "./src/assets/sedra-icon.png", alt: "Sedra" },
       favicon: "/favicon.png",
       customCss: ["./src/styles/sedra.css"],
@@ -72,7 +72,7 @@ export default defineConfig({
       plugins: [
         starlightLlmsTxt({
           projectName: "Sedra",
-          description: "Sedra (سيدرا) by Foulad is a multi-business headless commerce platform built on Medusa 2.23.1, operated through a native Apple app, public APIs and an MCP server for AI assistants. Development environment only: demo data and sandbox payments.",
+          description: "Sedra (سيدرا) is a multi-business headless commerce platform, operated through a native Apple app, public APIs and an MCP server for AI assistants. Development environment only: demo data and sandbox payments.",
           details: "Machine-readable contracts: https://developers.sedra.one/openapi/index.json (OpenAPI 3.1) and https://developers.sedra.one/mcp/tools.json (MCP tools). Never send privileged credentials to shopping agents; they use the Storefront API with a publishable key only.",
           promote: ["index*", "start/**"],
           exclude: ["platform/standards"],

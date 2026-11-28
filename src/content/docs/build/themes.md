@@ -3,19 +3,19 @@ title: Themes and branding
 description: What a business can customize today, and how a storefront should read it.
 ---
 
-Each business stores its brand in Sedra, and every storefront reads it from `GET /store/foulad/tenant`. A new brand needs no code change.
+Each business stores its brand in Sedra, and every storefront reads it from `GET /store/sedra/tenant`. A new brand needs no code change.
 
 ## What exists today
 
 ```json
 {
   "theme": {
-    "colors": { "primary": "#0B1F3A", "accent": "#C9A227", "background": "#F6F7F9", "surface": "#FFFFFF", "text": "#0E1726", "muted": "#5B6676" },
-    "radius": "6px",
-    "layout": "grid",
-    "font_latin": "Inter",
-    "font_arabic": "IBM Plex Sans Arabic",
-    "logo_text": { "en": "FOULAD", "ar": "فولاذ" }
+    "colors": { "primary": "#1E4D3A", "accent": "#B5651D", "background": "#FBF6EC", "surface": "#FFFDF8", "text": "#2A2118", "muted": "#7A6A55" },
+    "radius": "14px",
+    "layout": "editorial",
+    "font_latin": "Lora",
+    "font_arabic": "Amiri",
+    "logo_text": { "en": "Midad", "ar": "مِداد" }
   },
   "content": {
     "announcement": { "en": "…", "ar": "…" },

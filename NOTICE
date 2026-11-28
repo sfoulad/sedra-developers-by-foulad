@@ -1,0 +1,7 @@
+Third-party notices
+
+- The Storefront API description in specs/public/storefront.json is derived from the Store API
+  OpenAPI description of the Medusa commerce engine 2.23.1, Copyright (c) Medusa, MIT License
+  (https://github.com/medusajs/medusa/blob/develop/LICENSE).
+- public/vendor/scalar: @scalar/api-reference, Copyright (c) Scalar, MIT License
+  (https://github.com/scalar/scalar/blob/main/LICENSE).

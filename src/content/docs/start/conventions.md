@@ -29,7 +29,7 @@ Sedra endpoints return errors in one shape:
 | `rate_limited` | 429 | Slow down and retry later |
 | `internal` | 500 | Unexpected error. It is logged; retry with the same idempotency key |
 
-Medusa Store API endpoints keep Medusa's own error format (`{ "type": "...", "message": "..." }`).
+Core Storefront endpoints (products, carts, checkout, customers) use a simpler error format: `{ "type": "...", "message": "..." }`. Sedra extensions under `/store/sedra` use the format above.
 
 ## Results of Agent API calls
 
@@ -61,4 +61,4 @@ Results that include text written by merchants or customers (product description
 
 ## Money
 
-Amounts are decimal numbers in the currency's major unit, as Medusa returns them (for example `12.5` BHD). BHD has three decimal places. Format with `Intl.NumberFormat("en-BH", { style: "currency", currency: "BHD" })`.
+Amounts are decimal numbers in the currency's major unit, as the API returns them (for example `12.5` BHD). BHD has three decimal places. Format with `Intl.NumberFormat("en-BH", { style: "currency", currency: "BHD" })`.

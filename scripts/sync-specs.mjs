@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds the PUBLIC OpenAPI documents in specs/public from authoritative sources:
- *  - agent.json      live backend  https://api.sedra.one/foulad/openapi  (allowlisted, human-only removed)
+ *  - agent.json      live backend  https://api.sedra.one/sedra/openapi  (allowlisted, human-only removed)
  *  - storefront.json Medusa 2.23.1 official Store spec (allowlisted endpoints) + Sedra store extensions
  *  - app.json        specs/source/app.yaml   (first-party app API, contract-tested)
  *  - device.json     specs/source/device.yaml (preview, contract-tested)
@@ -14,7 +14,7 @@ import fs from "node:fs"
 import { load as yamlLoad } from "js-yaml"
 
 const OFFLINE = process.argv.includes("--offline")
-const AGENT_URL = process.env.SEDRA_OPENAPI_URL || "https://api.sedra.one/foulad/openapi"
+const AGENT_URL = process.env.SEDRA_OPENAPI_URL || "https://api.sedra.one/sedra/openapi"
 const read = (p) => (p.endsWith(".json") ? JSON.parse(fs.readFileSync(p, "utf8")) : yamlLoad(fs.readFileSync(p, "utf8")))
 const write = (p, o) => fs.writeFileSync(p, JSON.stringify(sortKeys(o), null, 2) + "\n")
 const allow = read("specs/allowlist.json")
@@ -52,6 +52,33 @@ function mergeComponents(target, ...sources) {
 }
 
 const SERVERS = [{ url: "https://api.sedra.one", description: "Development environment (demo data, sandbox payments)" }]
+
+/**
+ * Public contracts describe Sedra only: strip upstream product names, links and doc pointers
+ * from inherited descriptions. (Attribution for the upstream MIT-licensed description is in NOTICE.)
+ */
+function sanitize(v) {
+  if (Array.isArray(v)) return v.map(sanitize)
+  if (v && typeof v === "object") {
+    const o = {}
+    for (const [k, val] of Object.entries(v)) {
+      if (k === "externalDocs" || k === "x-featureFlag" || k === "x-codeSamples" || k === "x-sidebar-summary" || k === "x-since") continue
+      o[k] = sanitize(val)
+    }
+    return o
+  }
+  if (typeof v === "string") {
+    return v
+      .replace(/\[([^\]]+)\]\((https?:\/\/)?[^)]*medusajs\.com[^)]*\)/gi, "$1")
+      .replace(/https?:\/\/[^\s)"']*medusajs\.com[^\s)"']*/gi, "")
+      .replace(/\bthe Medusa application\b/gi, "Sedra")
+      .replace(/\bMedusaError\b/g, "Sedra error")
+      .replace(/\bMedusa's\b/g, "Sedra's")
+      .replace(/\bMedusa\b/g, "Sedra")
+      .replace(/\bmedusa\b/g, "sedra")
+  }
+  return v
+}
 
 /* ---------------- Agent API ---------------- */
 async function agent() {
@@ -125,7 +152,6 @@ function storefront() {
     const needsCustomer = JSON.stringify(o.security ?? []).includes("jwt_token") || JSON.stringify(o.security ?? []).includes("cookie_auth")
     if (path.startsWith("/store/")) o.security = needsCustomer ? [{ publishable_key: [], customer_bearer: [] }] : [{ publishable_key: [] }]
     else o.security = []
-    o["x-sedra-upstream"] = "medusa@2.23.1"
     delete o["x-codeSamples"]
     paths[path] = { ...(paths[path] ?? {}), [method]: o }
     if (medusa.paths[path].parameters) paths[path].parameters = medusa.paths[path].parameters
@@ -144,8 +170,7 @@ function storefront() {
     info: {
       title: "Sedra Storefront API",
       version: "2.23.1",
-      description: "Everything a custom storefront or shopping app needs: products, carts, checkout, customers and orders. Built on the **official Medusa 2.23.1 Store API** (an allowlisted subset that is safe for multi-business use) plus Sedra store extensions. Every `/store` request needs your storefront's publishable key in `x-publishable-api-key`; it selects the business.",
-      "x-sedra-upstream": "https://github.com/medusajs/medusa/blob/v2.23.1/www/apps/api-reference/specs/store/openapi.full.yaml",
+      description: "Everything a custom storefront or shopping app needs: products, carts, checkout, customers and orders, plus Sedra store extensions. Only operations that are safe for multi-business use are included. Every `/store` request needs your storefront's publishable key in `x-publishable-api-key`; it selects the business.",
     },
     servers: SERVERS,
     security: [{ publishable_key: [] }],
@@ -160,6 +185,7 @@ function storefront() {
     },
   }
   mergeComponents(doc, common, ext)
+  Object.assign(doc, sanitize(doc))
   report.counts.storefront = Object.values(paths).reduce((n, it) => n + Object.keys(it).filter((k) => k !== "parameters").length, 0)
   return doc
 }

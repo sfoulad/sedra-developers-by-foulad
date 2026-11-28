@@ -888,6 +888,57 @@
         ]
       }
     },
+    "/auth/providers": {
+      "get": {
+        "description": "Sign-in methods enabled on this server. Render sign-in buttons from this list. Development-only methods are never listed.",
+        "operationId": "app_auth_providers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "providers": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "example": "apple",
+                            "type": "string"
+                          },
+                          "name": {
+                            "example": "Apple",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "providers"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Enabled providers"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [],
+        "summary": "List sign-in methods",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
     "/auth/refresh": {
       "post": {
         "description": "Returns new tokens; the old refresh token stops working. Presenting an already-rotated refresh token revokes the whole session (theft detection), so sign in again.",
@@ -1026,7 +1077,7 @@
     },
     "/invoke/{capability}": {
       "post": {
-        "description": "Same envelope and rules as the Agent API (`POST /foulad/agent/invoke/{capability}`), executed as a human. Writes need an `idempotency_key`; sensitive operations return **202** with an `approval_id`.",
+        "description": "Same envelope and rules as the Agent API (`POST /sedra/agent/invoke/{capability}`), executed as a human. Writes need an `idempotency_key`; sensitive operations return **202** with an `approval_id`.",
         "operationId": "app_invoke",
         "parameters": [
           {
@@ -1044,7 +1095,7 @@
             "application/json": {
               "example": {
                 "input": {},
-                "tenant": "foulad-store"
+                "tenant": "midad-store"
               },
               "schema": {
                 "properties": {
@@ -1309,7 +1360,7 @@
   "servers": [
     {
       "description": "Development (demo data, sandbox payments)",
-      "url": "https://api.sedra.one/foulad/app"
+      "url": "https://api.sedra.one/sedra/app"
     }
   ],
   "tags": [

@@ -7,15 +7,15 @@ You can call the **Storefront API** right now: it only needs a publishable key, 
 
 ## 1. Read a demo business
 
-The demo business **Foulad Store** uses this publishable key:
+The demo business **Midad Store** uses this publishable key:
 
 ```text
-pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241
+pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e
 ```
 
 ```bash
-curl https://api.sedra.one/store/foulad/tenant \
-  -H "x-publishable-api-key: pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241"
+curl https://api.sedra.one/store/sedra/tenant \
+  -H "x-publishable-api-key: pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e"
 ```
 
 The response describes the business: name, handle, default locale, theme tokens and storefront content. The key picks the business; you never pass a tenant ID to the Storefront API.
@@ -24,7 +24,7 @@ The response describes the business: name, handle, default locale, theme tokens 
 
 ```bash
 curl "https://api.sedra.one/store/products?limit=3&fields=id,title,handle,*variants.calculated_price&region_id=$REGION_ID" \
-  -H "x-publishable-api-key: pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241"
+  -H "x-publishable-api-key: pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e"
 ```
 
 Get a `region_id` from `GET /store/regions` first (Bahrain uses BHD with three decimals). Without a region the products come back without prices.

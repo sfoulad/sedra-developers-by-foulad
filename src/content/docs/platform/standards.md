@@ -1,13 +1,13 @@
 ---
 title: Documentation standards
-description: How this portal is maintained, and the shared standard for Foulad developer portals (Sedra, Midad and future products).
+description: How this portal is maintained, and the shared standard for related developer portals (Sedra, Midad and future products).
 ---
 
-This page is for people and AI agents who maintain Sedra's documentation, and for teams building other Foulad developer portals.
+This page is for people and AI agents who maintain Sedra's documentation, and for teams building related developer portals.
 
-## Shared Foulad portal standard
+## Shared portal standard
 
-Any Foulad developer portal (for example a future Midad portal) should follow these so they feel like one family and can share tooling:
+Any related developer portal (for example a future Midad portal) should follow these so they feel like one family and can share tooling:
 
 | Topic | Standard |
 | --- | --- |
@@ -25,7 +25,7 @@ Any Foulad developer portal (for example a future Midad portal) should follow th
 ## Repository layout
 
 ```text
-specs/source/      sources: Medusa spec, hand-written Sedra specs, live agent snapshot
+specs/source/      sources: commerce engine Store spec, hand-written Sedra specs, live agent snapshot
 specs/allowlist.json   reviewed list of public operations
 specs/public/      generated public contracts (do not edit)
 scripts/           sync-specs, generate, postbuild (CSP), check-links

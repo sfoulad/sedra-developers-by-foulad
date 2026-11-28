@@ -11,12 +11,12 @@ The development environment only has the **Sedra sandbox** payment provider. No 
 
 | Provider | Status |
 | --- | --- |
-| Sedra sandbox (`pp_foulad-sandbox_foulad-sandbox`) | **Available** in development: success, decline, pending with signed webhook, capture, partial refunds with over-refund protection, cancellation |
+| Sedra sandbox (`pp_sedra_sandbox`) | **Available** in development: success, decline, pending with signed webhook, capture, partial refunds with over-refund protection, cancellation |
 | Tap Payments (BENEFIT debit, Apple Pay, mada, KNET, cards) | **Planned.** First candidate for Bahrain. Needs a merchant account. |
 | BENEFIT Payment Gateway, BenefitPay | **Planned**, through an acquiring bank or aggregator |
 | MyFatoorah, Amazon Payment Services | **Options under evaluation** |
 
-Live providers will be added as Medusa payment provider modules and tested against each provider's sandbox before any real transaction. Sedra never stores card data: hosted payment pages and tokens stay with the provider.
+Live providers will be added as Sedra payment provider modules and tested against each provider's sandbox before any real transaction. Sedra never stores card data: hosted payment pages and tokens stay with the provider.
 
 ## Using the sandbox in checkout
 
@@ -28,7 +28,7 @@ curl -X POST https://api.sedra.one/store/payment-collections \
 
 curl -X POST https://api.sedra.one/store/payment-collections/$PAYCOL_ID/payment-sessions \
   -H "x-publishable-api-key: $PK" -H "content-type: application/json" \
-  -d '{"provider_id":"pp_foulad-sandbox_foulad-sandbox"}'
+  -d '{"provider_id":"pp_sedra_sandbox"}'
 
 curl -X POST https://api.sedra.one/store/carts/$CART_ID/complete -H "x-publishable-api-key: $PK"
 ```

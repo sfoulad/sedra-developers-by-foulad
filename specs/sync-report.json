@@ -1,11 +1,11 @@
 {
   "counts": {
     "agent": 41,
-    "app": 16,
+    "app": 17,
     "device": 8,
     "storefront": 30
   },
-  "generated_at": "2026-11-28T13:01:58.674Z",
+  "generated_at": "2026-11-28T13:26:20.125Z",
   "held_back": {},
   "removed": {
     "agent": []

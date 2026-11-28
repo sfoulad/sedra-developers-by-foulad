@@ -201,7 +201,7 @@
     }
   },
   "info": {
-    "description": "**Preview.** For vending machines, kiosks and POS devices (e.g. Foulad ATM).\nImplemented and tested with a software simulator; **no physical hardware has been\ncertified yet**. Each device belongs to one business, has its own sales channel and\nstock location, and is issued a secret by the business owner.\n\nEvery request needs `Authorization: Bearer sdr_dev_…` (legacy `fos_dev_…`) and\n`X-Device-Timestamp` (Unix ms, ±5 min). State-changing requests also need a unique\n`X-Device-Nonce` (16–64 chars); reusing one returns 409.\n\nSafety: the platform records intents and confirmations only. It never actuates\nhardware; dispensing and interlocks stay on the device.\n",
+    "description": "**Preview.** For vending machines, kiosks and POS devices.\nImplemented and tested with a software simulator; **no physical hardware has been\ncertified yet**. Each device belongs to one business, has its own sales channel and\nstock location, and is issued a secret by the business owner.\n\nEvery request needs `Authorization: Bearer sdr_dev_…` (legacy `fos_dev_…`) and\n`X-Device-Timestamp` (Unix ms, ±5 min). State-changing requests also need a unique\n`X-Device-Nonce` (16–64 chars); reusing one returns 409.\n\nSafety: the platform records intents and confirmations only. It never actuates\nhardware; dispensing and interlocks stay on the device.\n",
     "title": "Sedra Device API (Preview)",
     "version": "0.9.0"
   },
@@ -739,7 +739,7 @@
   "servers": [
     {
       "description": "Development (demo data, sandbox payments)",
-      "url": "https://api.sedra.one/foulad/devices"
+      "url": "https://api.sedra.one/sedra/devices"
     }
   ],
   "tags": [

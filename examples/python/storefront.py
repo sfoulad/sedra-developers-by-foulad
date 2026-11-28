@@ -4,7 +4,7 @@ import os
 import urllib.request
 
 API = os.environ.get("SEDRA_API_URL", "https://api.sedra.one")
-PK = os.environ.get("SEDRA_PUBLISHABLE_KEY", "pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241")  # public demo key
+PK = os.environ.get("SEDRA_PUBLISHABLE_KEY", "pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e")  # public demo key
 
 
 def store(path: str) -> dict:
@@ -13,7 +13,7 @@ def store(path: str) -> dict:
         return json.load(r)
 
 
-tenant = store("/store/foulad/tenant")["tenant"]
+tenant = store("/store/sedra/tenant")["tenant"]
 products = store(f"/store/products?limit=3&region_id={tenant['region_id']}&fields=id,title,handle,*variants.calculated_price")["products"]
 print(tenant["name"])
 for p in products:

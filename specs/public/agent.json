@@ -182,11 +182,11 @@
     "description": "Governed business operations for **merchant integrations and AI assistants** (the same operations power Sedra's MCP server). Every call is authorized by credential scope and business role, validated, rate-limited and audited. Writes need an `idempotency_key`; sensitive operations only create an approval request.",
     "title": "Sedra Agent API",
     "version": "0.1.0",
-    "x-sedra-source": "https://api.sedra.one/foulad/openapi"
+    "x-sedra-source": "https://api.sedra.one/sedra/openapi"
   },
   "openapi": "3.1.0",
   "paths": {
-    "/foulad/agent/invoke/approvals.list": {
+    "/sedra/agent/invoke/approvals.list": {
       "post": {
         "description": "Lists sensitive operations awaiting or after human approval for a business. Agents cannot approve; a human must decide in the Sedra app.",
         "operationId": "approvals_list",
@@ -281,7 +281,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.categories.create": {
+    "/sedra/agent/invoke/catalog.categories.create": {
       "post": {
         "description": "Creates a product category in the selected business (optionally under a parent category of the same business).",
         "operationId": "catalog_categories_create",
@@ -401,7 +401,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/catalog.categories.list": {
+    "/sedra/agent/invoke/catalog.categories.list": {
       "post": {
         "description": "Lists the selected business's product categories.",
         "operationId": "catalog_categories_list",
@@ -478,7 +478,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.prices.bulk_update": {
+    "/sedra/agent/invoke/catalog.prices.bulk_update": {
       "post": {
         "description": "Changes prices of many variants in the business currency. Sensitive: returns a before/after preview and requires human approval before applying.",
         "operationId": "catalog_prices_bulk_update",
@@ -607,7 +607,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.products.create": {
+    "/sedra/agent/invoke/catalog.products.create": {
       "post": {
         "description": "Creates a product in the selected business with one or more variants priced in the business currency, attaches it to the business's sales channel and seeds stock at the business's stock locations. Supports dry_run. Defaults to draft.",
         "operationId": "catalog_products_create",
@@ -789,7 +789,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.products.delete": {
+    "/sedra/agent/invoke/catalog.products.delete": {
       "post": {
         "description": "Deletes products from the selected business. Sensitive: creates an approval request that a human manager must approve before anything is deleted.",
         "operationId": "catalog_products_delete",
@@ -903,7 +903,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.products.get": {
+    "/sedra/agent/invoke/catalog.products.get": {
       "post": {
         "description": "Returns one product of the selected business by id or handle.",
         "operationId": "catalog_products_get",
@@ -989,7 +989,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.products.search": {
+    "/sedra/agent/invoke/catalog.products.search": {
       "post": {
         "description": "Searches the selected business's products by text (title/handle/description) and status. Returns variants, SKUs and prices. Only this business's products are visible.",
         "operationId": "catalog_products_search",
@@ -1092,7 +1092,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/catalog.products.update": {
+    "/sedra/agent/invoke/catalog.products.update": {
       "post": {
         "description": "Updates title, description, Arabic texts, status (draft/published), thumbnail or categories of a product in the selected business. Prices are changed with catalog.prices.bulk_update.",
         "operationId": "catalog_products_update",
@@ -1233,7 +1233,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/customers.list": {
+    "/sedra/agent/invoke/customers.list": {
       "post": {
         "description": "Lists customers of the selected business. Emails and phone numbers are masked; addresses and payment data are never returned.",
         "operationId": "customers_list",
@@ -1327,7 +1327,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/devices.config.update": {
+    "/sedra/agent/invoke/devices.config.update": {
       "post": {
         "description": "Updates non-safety business configuration of a device (display message, maintenance mode). Hardware control, dispensing and safety interlocks are NOT accessible. Supports dry_run.",
         "operationId": "devices_config_update",
@@ -1450,7 +1450,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/devices.list": {
+    "/sedra/agent/invoke/devices.list": {
       "post": {
         "description": "Lists the selected business's vending machines / kiosks with status, last-seen time and latest telemetry. Agents can read device state but can never actuate hardware.",
         "operationId": "devices_list",
@@ -1527,7 +1527,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/devices.vends.list": {
+    "/sedra/agent/invoke/devices.vends.list": {
       "post": {
         "description": "Lists recent vending transactions (paid, dispensed, failed, refund requested) for the business's devices.",
         "operationId": "devices_vends_list",
@@ -1623,7 +1623,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/inventory.levels.list": {
+    "/sedra/agent/invoke/inventory.levels.list": {
       "post": {
         "description": "Lists stocked, reserved and available quantities per variant and stock location for the selected business. Optionally filter by product or a low-stock threshold.",
         "operationId": "inventory_levels_list",
@@ -1709,7 +1709,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/inventory.levels.set": {
+    "/sedra/agent/invoke/inventory.levels.set": {
       "post": {
         "description": "Sets the stocked quantity of a variant at one of the business's stock locations (absolute value, or a relative adjustment with `adjust_by`). Supports dry_run.",
         "operationId": "inventory_levels_set",
@@ -1833,7 +1833,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/inventory.stock_locations.list": {
+    "/sedra/agent/invoke/inventory.stock_locations.list": {
       "post": {
         "description": "Lists the selected business's stock locations (warehouses, shops, vending machines).",
         "operationId": "inventory_stock_locations_list",
@@ -1910,7 +1910,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/jobs.status": {
+    "/sedra/agent/invoke/jobs.status": {
       "post": {
         "description": "Shows the heartbeat of Sedra background jobs (last run, status, run count). Platform-wide, read-only.",
         "operationId": "jobs_status",
@@ -1981,7 +1981,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/marketplace.payouts.summary": {
+    "/sedra/agent/invoke/marketplace.payouts.summary": {
       "post": {
         "description": "Totals per vendor for a period: sales, marketplace commission and amount owed to the vendor (fulfilled orders only count as payable). Vendors see only their own line.",
         "operationId": "marketplace_payouts_summary",
@@ -2069,7 +2069,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/marketplace.vendor_orders.list": {
+    "/sedra/agent/invoke/marketplace.vendor_orders.list": {
       "post": {
         "description": "Per-vendor shares of marketplace orders (items, subtotal, commission, payout, status). Vendors see only their own; operators can filter by vendor.",
         "operationId": "marketplace_vendor_orders_list",
@@ -2164,7 +2164,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/marketplace.vendors.list": {
+    "/sedra/agent/invoke/marketplace.vendors.list": {
       "post": {
         "description": "Lists the vendors selling in this marketplace with status, commission rate, product count and sales in the last 30 days.",
         "operationId": "marketplace_vendors_list",
@@ -2249,7 +2249,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/marketplace.vendors.set_commission": {
+    "/sedra/agent/invoke/marketplace.vendors.set_commission": {
       "post": {
         "description": "Changes the commission percentage the marketplace keeps from a vendor's sales. Applies to new orders. Sensitive: requires human approval.",
         "operationId": "marketplace_vendors_set_commission",
@@ -2364,7 +2364,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/marketplace.vendors.set_status": {
+    "/sedra/agent/invoke/marketplace.vendors.set_status": {
       "post": {
         "description": "Suspends a vendor (its products stay listed only if you also unpublish them) or reactivates it. Suspended vendors cannot make changes.",
         "operationId": "marketplace_vendors_set_status",
@@ -2482,7 +2482,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/operations.audit_log": {
+    "/sedra/agent/invoke/operations.audit_log": {
       "post": {
         "description": "Returns recent audited operations for a business, newest first.",
         "operationId": "operations_audit_log",
@@ -2569,7 +2569,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/operations.failed": {
+    "/sedra/agent/invoke/operations.failed": {
       "post": {
         "description": "Returns recent failed or denied capability calls for a business (from the audit log) to help diagnose integration or permission problems.",
         "operationId": "operations_failed",
@@ -2653,7 +2653,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/orders.fulfillment.create": {
+    "/sedra/agent/invoke/orders.fulfillment.create": {
       "post": {
         "description": "Creates a fulfillment for all (or the listed) unfulfilled items of an order in the selected business, from one of its stock locations. Supports dry_run.",
         "operationId": "orders_fulfillment_create",
@@ -2782,7 +2782,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/orders.get": {
+    "/sedra/agent/invoke/orders.get": {
       "post": {
         "description": "Returns one order of the selected business including items, totals, payments and fulfillments.",
         "operationId": "orders_get",
@@ -2866,7 +2866,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/orders.list": {
+    "/sedra/agent/invoke/orders.list": {
       "post": {
         "description": "Lists the selected business's orders, newest first, with payment and fulfillment status. Customer emails are masked.",
         "operationId": "orders_list",
@@ -2972,7 +2972,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/orders.refund": {
+    "/sedra/agent/invoke/orders.refund": {
       "post": {
         "description": "Refunds all or part of an order's captured payment. Sensitive: creates an approval request; nothing is refunded until a human manager approves.",
         "operationId": "orders_refund",
@@ -3089,7 +3089,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/platform.capabilities": {
+    "/sedra/agent/invoke/platform.capabilities": {
       "post": {
         "description": "Lists every Sedra capability with its input schema, required scope and whether it needs approval. Only capabilities you hold the scope for are marked usable.",
         "operationId": "platform_capabilities",
@@ -3160,7 +3160,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/platform.whoami": {
+    "/sedra/agent/invoke/platform.whoami": {
       "post": {
         "description": "Returns the authenticated identity, its granted scopes and the businesses it can access with which role.",
         "operationId": "platform_whoami",
@@ -3231,7 +3231,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/promotions.create": {
+    "/sedra/agent/invoke/promotions.create": {
       "post": {
         "description": "Creates an order-level discount code for the selected business (percentage or fixed amount in the business currency). Created as draft unless activate=true. Supports dry_run.",
         "operationId": "promotions_create",
@@ -3357,7 +3357,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/promotions.list": {
+    "/sedra/agent/invoke/promotions.list": {
       "post": {
         "description": "Lists the selected business's promotions (codes, type, value, status).",
         "operationId": "promotions_list",
@@ -3434,7 +3434,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/promotions.set_status": {
+    "/sedra/agent/invoke/promotions.set_status": {
       "post": {
         "description": "Changes a promotion's status (active / inactive / draft) in the selected business.",
         "operationId": "promotions_set_status",
@@ -3549,7 +3549,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/reports.compare_businesses": {
+    "/sedra/agent/invoke/reports.compare_businesses": {
       "post": {
         "description": "Compares sales across every business this identity can report on (it silently skips businesses it is not authorized for). Default period: last 30 days.",
         "operationId": "reports_compare_businesses",
@@ -3633,7 +3633,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/reports.daily_briefing": {
+    "/sedra/agent/invoke/reports.daily_briefing": {
       "post": {
         "description": "One-call morning summary: today and yesterday vs the same days last week, orders waiting to be fulfilled, low-stock items and pending approvals. Times use Asia/Bahrain.",
         "operationId": "reports_daily_briefing",
@@ -3717,7 +3717,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/reports.inventory": {
+    "/sedra/agent/invoke/reports.inventory": {
       "post": {
         "description": "Stock totals per variant for the selected business plus a list of low-stock items at or below the threshold (default 5).",
         "operationId": "reports_inventory",
@@ -3801,7 +3801,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/reports.sales_summary": {
+    "/sedra/agent/invoke/reports.sales_summary": {
       "post": {
         "description": "Revenue, order count, average order value, daily breakdown and top products for the selected business over a period (default last 30 days). Amounts are in the business currency (BHD has 3 decimals).",
         "operationId": "reports_sales_summary",
@@ -3891,7 +3891,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/storefront.content.get": {
+    "/sedra/agent/invoke/storefront.content.get": {
       "post": {
         "description": "Returns the selected business's editable storefront content (announcement bar, hero texts, SEO description) and theme tokens.",
         "operationId": "storefront_content_get",
@@ -3968,7 +3968,7 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/storefront.content.update": {
+    "/sedra/agent/invoke/storefront.content.update": {
       "post": {
         "description": "Updates bilingual storefront content (announcement, hero title/subtitle, SEO description) for the selected business. Theme colors are changed with theme_tokens (hex colors only). Supports dry_run.",
         "operationId": "storefront_content_update",
@@ -4150,9 +4150,9 @@
         "x-sedra-vendor-aware": false
       }
     },
-    "/foulad/agent/invoke/tenant.config.get": {
+    "/sedra/agent/invoke/tenant.config.get": {
       "post": {
-        "description": "Returns one business's configuration: currency, locales, timezone, domains, theme tokens, storefront content and the Medusa resources it owns (sales channels, stock locations). Contains no secrets.",
+        "description": "Returns one business's configuration: currency, locales, timezone, domains, theme tokens, storefront content and the commerce resources it owns (sales channels, stock locations). Contains no secrets.",
         "operationId": "tenant_config_get",
         "requestBody": {
           "content": {
@@ -4227,7 +4227,7 @@
         "x-sedra-vendor-aware": true
       }
     },
-    "/foulad/agent/invoke/tenants.list": {
+    "/sedra/agent/invoke/tenants.list": {
       "post": {
         "description": "Lists the businesses (tenants) this identity may operate, with currency, locales and its role. Use a business handle or id as the `tenant` argument of other tools.",
         "operationId": "tenants_list",

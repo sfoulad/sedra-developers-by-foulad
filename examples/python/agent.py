@@ -12,7 +12,7 @@ TENANT = os.environ["SEDRA_TENANT"]
 
 def invoke(capability: str, body: "dict | None" = None) -> dict:
     req = urllib.request.Request(
-        f"{API}/foulad/agent/invoke/{capability}",
+        f"{API}/sedra/agent/invoke/{capability}",
         data=json.dumps(body or {}).encode(),
         headers={"authorization": f"Bearer {KEY}", "content-type": "application/json", "user-agent": "sedra-example/1"},
         method="POST",

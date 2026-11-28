@@ -10,6 +10,8 @@ Scope: this repository only. The backend lives in `sfoulad/sedra` (folder `foula
 4. **Do not edit generated files**: `specs/public/*`, `specs/source/agent-live.json`, `src/content/docs/ai/mcp-tools.mdx`, `public/openapi`, `public/mcp`, `public/vendor`.
 5. **Keep Scalar unmodified and self-hosted.** No telemetry, no Scalar-hosted MCP/agent/proxy. The CSP only allows `connect-src 'self' https://api.sedra.one`.
 6. **Design family**: Midad style (Figtree/Tajawal, black and white). Do not change the Sedra logo.
+7. **Sedra names only** in anything published (guides, contracts, examples): Sedra, Sedra AI, Sedra MCP. Never name the upstream commerce engine or use legacy `foulad` names or paths; document `/sedra/...` and `/store/sedra/...` paths and `pp_sedra_sandbox`. `npm test` fails if a contract mentions them. Upstream attribution lives only in `NOTICE`.
+8. **No central identity dependency.** Centralized identity / SSO is postponed. Document only the authentication each API implements today (Apple/Google app sign-in, API credentials, MCP OAuth, device signing, customer email/password). Do not present SSO as planned.
 
 ## When the backend changes
 

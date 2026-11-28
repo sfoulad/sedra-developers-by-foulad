@@ -277,10 +277,6 @@
           },
           "metadata": {
             "description": "The category's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/admin#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -567,10 +563,6 @@
           },
           "metadata": {
             "description": "The cart's metadata.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "original_item_subtotal": {
@@ -792,10 +784,6 @@
           },
           "metadata": {
             "description": "The item's metadata.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "original_subtotal": {
@@ -979,9 +967,6 @@
           },
           "data": {
             "description": "The shipping method's data, useful for fulfillment handling by third-party services.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/cart/concepts#data-property"
-            },
             "type": "object"
           },
           "description": {
@@ -1011,10 +996,6 @@
           },
           "metadata": {
             "description": "The shipping method's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -1115,10 +1096,6 @@
           },
           "metadata": {
             "description": "The collection's metadata, used to store custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "products": {
@@ -1845,10 +1822,6 @@
           },
           "metadata": {
             "description": "The transaction's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "order_id": {
@@ -1941,9 +1914,6 @@
           },
           "data": {
             "description": "The payment's data, useful for processing by the payment provider.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/payment/payment#whats-a-payment"
-            },
             "type": "object"
           },
           "id": {
@@ -2032,10 +2002,6 @@
           },
           "metadata": {
             "description": "The payment collection's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "payment_providers": {
@@ -2140,9 +2106,6 @@
           },
           "data": {
             "description": "The payment session's data, useful for the payment provider processing the payment.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/payment/payment-session#data-property"
-            },
             "type": "object"
           },
           "id": {
@@ -2274,10 +2237,6 @@
           },
           "metadata": {
             "description": "The product's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "mid_code": {
@@ -2441,10 +2400,6 @@
           },
           "metadata": {
             "description": "The category's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/admin#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -2519,10 +2474,6 @@
           },
           "metadata": {
             "description": "The image's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/admin#manage-metadata"
-            },
             "type": "object"
           },
           "rank": {
@@ -2577,10 +2528,6 @@
           },
           "metadata": {
             "description": "The product option's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "products": {
@@ -2639,10 +2586,6 @@
           },
           "metadata": {
             "description": "The value's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "option": {
@@ -2704,10 +2647,6 @@
           },
           "metadata": {
             "description": "The tag's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "updated_at": {
@@ -2758,10 +2697,6 @@
           },
           "metadata": {
             "description": "The type's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "updated_at": {
@@ -2851,7 +2786,7 @@
             "type": "number"
           },
           "manage_inventory": {
-            "description": "Whether the Medusa application manages the variant's inventory quantity and availablility. If disabled, the variant is always considered in stock.",
+            "description": "Whether Sedra manages the variant's inventory quantity and availablility. If disabled, the variant is always considered in stock.",
             "title": "manage_inventory",
             "type": "boolean"
           },
@@ -2862,10 +2797,6 @@
           },
           "metadata": {
             "description": "The variant's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "mid_code": {
@@ -3047,10 +2978,6 @@
           },
           "metadata": {
             "description": "The refund reason's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "updated_at": {
@@ -3103,10 +3030,6 @@
           },
           "metadata": {
             "description": "The region's metadata.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -3374,10 +3297,6 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -3393,10 +3312,6 @@
           "province": {
             "description": "The address's ISO 3166-2 province code. Must be lower-case.",
             "example": "us-ca",
-            "externalDocs": {
-              "description": "Learn more about ISO 3166-2",
-              "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-            },
             "title": "province",
             "type": "string"
           }
@@ -3511,10 +3426,6 @@
         "properties": {
           "data": {
             "description": "Any additional data relevant for the third-party fulfillment provider to process the shipment.",
-            "externalDocs": {
-              "description": "Learn more about the data parameter.",
-              "url": "https://docs.medusajs.com/resources/storefront-development/checkout/shipping#data-request-body-parameter"
-            },
             "type": "object"
           },
           "option_id": {
@@ -3602,9 +3513,6 @@
           },
           "is_calculated_price_tax_inclusive": {
             "description": "Whether the calculated price is tax inclusive.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/pricing/tax-inclusive-pricing"
-            },
             "title": "is_calculated_price_tax_inclusive",
             "type": "boolean"
           },
@@ -3615,9 +3523,6 @@
           },
           "is_original_price_tax_inclusive": {
             "description": "Whether the original price is tax inclusive.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/pricing/tax-inclusive-pricing"
-            },
             "title": "is_original_price_tax_inclusive",
             "type": "boolean"
           },
@@ -3770,10 +3675,6 @@
           },
           "metadata": {
             "description": "The cart's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "original_item_subtotal": {
@@ -3840,10 +3741,7 @@
             "type": "string"
           },
           "sales_channel_id": {
-            "description": "The ID of the cart's sales channel. The created order is associated with the same sales channel.\n\nA product's availability in a sales channel only filters the products you retrieve. Medusa doesn't reject a variant added to the cart when its product isn't available in the cart's sales channel. Refer to the guide in the external documentation to learn how to enforce that validation.\n",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/cart/sales-channel-availability"
-            },
+            "description": "The ID of the cart's sales channel. The created order is associated with the same sales channel.\n\nA product's availability in a sales channel only filters the products you retrieve. Sedra doesn't reject a variant added to the cart when its product isn't available in the cart's sales channel. Refer to the guide in the external documentation to learn how to enforce that validation.\n",
             "title": "sales_channel_id",
             "type": "string"
           },
@@ -4000,10 +3898,6 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -4019,10 +3913,6 @@
           "province": {
             "description": "The address's lower-case ISO 3166-2 province code.",
             "example": "us-ca",
-            "externalDocs": {
-              "description": "Learn more about ISO 3166-2",
-              "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-            },
             "title": "province",
             "type": "string"
           },
@@ -4096,12 +3986,12 @@
             "type": "string"
           },
           "discount_tax_total": {
-            "description": "The total amount of discounts applied to the line item's tax. Represents the tax portion of discounts. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The total amount of discounts applied to the line item's tax. Represents the tax portion of discounts. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "discount_tax_total",
             "type": "number"
           },
           "discount_total": {
-            "description": "The total amount of discounts applied to the line item, including the tax portion of discounts. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The total amount of discounts applied to the line item, including the tax portion of discounts. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "discount_total",
             "type": "number"
           },
@@ -4121,40 +4011,36 @@
             "type": "boolean"
           },
           "item_subtotal": {
-            "description": "The line item's subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "item_subtotal",
             "type": "number"
           },
           "item_tax_total": {
-            "description": "The line item's tax total after discounts. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's tax total after discounts. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "item_tax_total",
             "type": "number"
           },
           "item_total": {
-            "description": "The line item's total after discounts, including taxes. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's total after discounts, including taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "item_total",
             "type": "number"
           },
           "metadata": {
             "description": "The item's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "original_subtotal": {
-            "description": "The line item's original subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's original subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "original_subtotal",
             "type": "number"
           },
           "original_tax_total": {
-            "description": "The line item's original tax total before discounts. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's original tax total before discounts. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "original_tax_total",
             "type": "number"
           },
           "original_total": {
-            "description": "The line item's original total before discounts, including taxes. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's original total before discounts, including taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "original_total",
             "type": "number"
           },
@@ -4212,7 +4098,7 @@
             "type": "string"
           },
           "subtotal": {
-            "description": "The line item's subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's subtotal before discounts, excluding taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "subtotal",
             "type": "number"
           },
@@ -4243,7 +4129,7 @@
             "type": "array"
           },
           "tax_total": {
-            "description": "The line item's tax total after discounts. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's tax total after discounts. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "tax_total",
             "type": "number"
           },
@@ -4258,7 +4144,7 @@
             "type": "string"
           },
           "total": {
-            "description": "The line item's total after discounts, including taxes. This field is only available if you expand the `items.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-cart-item-totals) guide.",
+            "description": "The line item's total after discounts, including taxes. This field is only available if you expand the `items.*` relation. Learn more in the Cart Totals guide.",
             "title": "total",
             "type": "number"
           },
@@ -4451,9 +4337,6 @@
           },
           "data": {
             "description": "The shipping method's data, useful for fulfillment handling by third-party services.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/cart/concepts#data-property"
-            },
             "type": "object"
           },
           "description": {
@@ -4462,12 +4345,12 @@
             "type": "string"
           },
           "discount_tax_total": {
-            "description": "The total amount of discounts applied to the shipping method's tax. Represents the tax portion of discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The total amount of discounts applied to the shipping method's tax. Represents the tax portion of discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "discount_tax_total",
             "type": "number"
           },
           "discount_total": {
-            "description": "The total amount of discounts applied to the shipping method, including the tax portion of discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The total amount of discounts applied to the shipping method, including the tax portion of discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "discount_total",
             "type": "number"
           },
@@ -4483,10 +4366,6 @@
           },
           "metadata": {
             "description": "The shipping method's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -4495,17 +4374,17 @@
             "type": "string"
           },
           "original_subtotal": {
-            "description": "The shipping method's original subtotal before discounts, excluding taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The shipping method's original subtotal before discounts, excluding taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "original_subtotal",
             "type": "number"
           },
           "original_tax_total": {
-            "description": "The shipping method's original tax total before discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The shipping method's original tax total before discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "original_tax_total",
             "type": "number"
           },
           "original_total": {
-            "description": "The shipping method's original total before discounts, including taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The shipping method's original total before discounts, including taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "original_total",
             "type": "number"
           },
@@ -4515,7 +4394,7 @@
             "type": "string"
           },
           "subtotal": {
-            "description": "The shipping method's subtotal before discounts, excluding taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The shipping method's subtotal before discounts, excluding taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "subtotal",
             "type": "number"
           },
@@ -4546,12 +4425,12 @@
             "type": "array"
           },
           "tax_total": {
-            "description": "The shipping method's tax total after discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The shipping method's tax total after discounts. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "tax_total",
             "type": "number"
           },
           "total": {
-            "description": "The shipping method's total after discounts, including taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the [Cart Totals](https://docs.medusajs.com/resources/storefront-development/cart/totals#retrieve-and-show-shipping-method-totals) guide.",
+            "description": "The shipping method's total after discounts, including taxes. This field is only available if you expand the `shipping_methods.*` relation. Learn more in the Cart Totals guide.",
             "title": "total",
             "type": "number"
           },
@@ -4587,9 +4466,6 @@
           },
           "data": {
             "description": "The shipping option's data, useful for the provider handling fulfillment.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/fulfillment/shipping-option#data-property"
-            },
             "type": "object"
           },
           "id": {
@@ -4740,10 +4616,6 @@
           },
           "metadata": {
             "description": "The collection's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "products": {
@@ -4804,10 +4676,6 @@
           },
           "metadata": {
             "description": "The cart's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "region_id": {
@@ -4816,10 +4684,7 @@
             "type": "string"
           },
           "sales_channel_id": {
-            "description": "The ID of the sales channel that cart is created in. If not provided, the store's default sales channel is associated with the cart instead.\n\nA product's availability in a sales channel only filters the products you retrieve. Medusa doesn't reject a variant added to the cart when its product isn't available in the cart's sales channel. Refer to the guide in the external documentation to learn how to enforce that validation.\n",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/cart/sales-channel-availability"
-            },
+            "description": "The ID of the sales channel that cart is created in. If not provided, the store's default sales channel is associated with the cart instead.\n\nA product's availability in a sales channel only filters the products you retrieve. Sedra doesn't reject a variant added to the cart when its product isn't available in the cart's sales channel. Refer to the guide in the external documentation to learn how to enforce that validation.\n",
             "title": "sales_channel_id",
             "type": "string"
           },
@@ -4856,10 +4721,6 @@
           },
           "metadata": {
             "description": "The customer's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -4941,10 +4802,6 @@
           "province": {
             "description": "The address's ISO 3166-2 province code. Must be lower-case.",
             "example": "us-ca",
-            "externalDocs": {
-              "description": "Learn more about ISO 3166-2",
-              "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-            },
             "title": "province",
             "type": "string"
           }
@@ -5027,10 +4884,6 @@
           },
           "metadata": {
             "description": "The customer's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -5130,10 +4983,6 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -5149,10 +4998,6 @@
           "province": {
             "description": "The address's lower-case ISO 3166-2 province code.",
             "example": "us-ca",
-            "externalDocs": {
-              "description": "Learn more about ISO 3166-2",
-              "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-            },
             "title": "province",
             "type": "string"
           },
@@ -5205,8 +5050,7 @@
             "deprecated": true,
             "description": "The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.",
             "title": "estimate_count",
-            "type": "number",
-            "x-featureFlag": "index_engine"
+            "type": "number"
           },
           "limit": {
             "description": "The maximum number of items returned.",
@@ -5336,10 +5180,6 @@
         "properties": {
           "data": {
             "description": "Any data necessary for the payment provider to process the payment.",
-            "externalDocs": {
-              "description": "Learn more about the payment session's data property",
-              "url": "https://docs.medusajs.com/resources/commerce-modules/payment/payment-session#data-property"
-            },
             "type": "object"
           },
           "provider_id": {
@@ -5380,9 +5220,6 @@
           },
           "custom_display_id": {
             "description": "The custom display ID of the order.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id"
-            },
             "title": "custom_display_id",
             "type": "string"
           },
@@ -5480,10 +5317,6 @@
           },
           "metadata": {
             "description": "The order's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "original_item_subtotal": {
@@ -5735,10 +5568,6 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -5754,10 +5583,6 @@
           "province": {
             "description": "The address's lower-case ISO 3166-2 province code.",
             "example": "us-ca",
-            "externalDocs": {
-              "description": "Learn more about ISO 3166-2",
-              "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-            },
             "title": "province",
             "type": "string"
           },
@@ -5799,9 +5624,6 @@
           },
           "data": {
             "description": "Data useful for the fulfillment provider handling it. This is taken from the associated shipping option.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/fulfillment/shipping-option#data-property"
-            },
             "type": "object"
           },
           "delivered_at": {
@@ -5827,10 +5649,6 @@
           },
           "metadata": {
             "description": "The fulfillment's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "packed_at": {
@@ -5985,10 +5803,6 @@
           },
           "metadata": {
             "description": "Custom key-value pairs of the item.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "original_subtotal": {
@@ -6257,9 +6071,6 @@
           },
           "data": {
             "description": "The shipping method's data, useful for fulfillment provider handling its fulfillment.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/fulfillment/shipping-option#data-property"
-            },
             "type": "object"
           },
           "description": {
@@ -6308,10 +6119,6 @@
           },
           "metadata": {
             "description": "The shipping method's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -6454,10 +6261,6 @@
           },
           "metadata": {
             "description": "The payment collection's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "payment_providers": {
@@ -6573,9 +6376,6 @@
           },
           "data": {
             "description": "The payment session's data, useful for the payment provider processing the payment.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/payment/payment-session#data-property"
-            },
             "type": "object"
           },
           "id": {
@@ -6793,10 +6593,6 @@
           },
           "metadata": {
             "description": "The product's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "mid_code": {
@@ -6933,10 +6729,6 @@
           },
           "metadata": {
             "description": "The image's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "rank": {
@@ -6977,8 +6769,7 @@
               "estimate_count": {
                 "description": "The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.",
                 "title": "estimate_count",
-                "type": "number",
-                "x-featureFlag": "index_engine"
+                "type": "number"
               },
               "limit": {
                 "description": "The maximum number of items returned.",
@@ -7046,10 +6837,6 @@
           },
           "metadata": {
             "description": "The option's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "product": {
@@ -7111,10 +6898,6 @@
           },
           "metadata": {
             "description": "The value's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "option": {
@@ -7189,10 +6972,6 @@
           },
           "metadata": {
             "description": "The tag's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "updated_at": {
@@ -7243,10 +7022,6 @@
           },
           "metadata": {
             "description": "The product type's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "updated_at": {
@@ -7327,10 +7102,6 @@
           },
           "inventory_quantity": {
             "description": "The variant's inventory quantity. This property is only available if you pass `+variants.inventory_quantity` in the `fields` query parameter.",
-            "externalDocs": {
-              "description": "Storefront guide: How to retrieve a product variant's inventory details.",
-              "url": "https://docs.medusajs.com/resources/storefront-development/products/inventory"
-            },
             "title": "inventory_quantity",
             "type": "number"
           },
@@ -7340,11 +7111,7 @@
             "type": "number"
           },
           "manage_inventory": {
-            "description": "Whether Medusa manages the variant's inventory. If disabled, the variant is always considered in stock.",
-            "externalDocs": {
-              "description": "Storefront guide: How to retrieve a product variant's inventory details.",
-              "url": "https://docs.medusajs.com/resources/storefront-development/products/inventory"
-            },
+            "description": "Whether Sedra manages the variant's inventory. If disabled, the variant is always considered in stock.",
             "title": "manage_inventory",
             "type": "boolean"
           },
@@ -7355,10 +7122,6 @@
           },
           "metadata": {
             "description": "The variant's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "mid_code": {
@@ -7488,10 +7251,6 @@
           },
           "metadata": {
             "description": "The region's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -7568,15 +7327,12 @@
         "description": "The shipping option's details.",
         "properties": {
           "amount": {
-            "description": "The shipping option's amount. For a shipping option whose `price_type` is `calculated`, this amount isn't reliable until it's computed by the fulfillment provider using the [Calculate Shipping Option Price API route](https://docs.medusajs.com/api/store#shipping-options_postshippingoptionsidcalculate).",
+            "description": "The shipping option's amount. For a shipping option whose `price_type` is `calculated`, this amount isn't reliable until it's computed by the fulfillment provider using the Calculate Shipping Option Price API route.",
             "title": "amount",
             "type": "number"
           },
           "data": {
             "description": "The shipping option's data, useful for the provider handling fulfillment.",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/fulfillment/shipping-option#data-property"
-            },
             "type": "object"
           },
           "id": {
@@ -7591,10 +7347,6 @@
           },
           "metadata": {
             "description": "The shipping option's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "name": {
@@ -7826,10 +7578,6 @@
           },
           "metadata": {
             "description": "The customer's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -7892,10 +7640,6 @@
           },
           "metadata": {
             "description": "The address's metadata, can hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "phone": {
@@ -7911,10 +7655,6 @@
           "province": {
             "description": "The address's ISO 3166-2 province code. Must be lower-case.",
             "example": "us-ca",
-            "externalDocs": {
-              "description": "Learn more about ISO 3166-2",
-              "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-            },
             "title": "province",
             "type": "string"
           }
@@ -7962,10 +7702,6 @@
           },
           "metadata": {
             "description": "The cart's metadata, ca hold custom key-value pairs.",
-            "externalDocs": {
-              "description": "Learn how to manage metadata",
-              "url": "https://docs.medusajs.com/api/store#manage-metadata"
-            },
             "type": "object"
           },
           "region_id": {
@@ -7974,10 +7710,7 @@
             "type": "string"
           },
           "sales_channel_id": {
-            "description": "The ID of the associated sales channel.\n\nA product's availability in a sales channel only filters the products you retrieve. Medusa doesn't reject a variant added to the cart when its product isn't available in the cart's sales channel. Refer to the guide in the external documentation to learn how to enforce that validation.\n",
-            "externalDocs": {
-              "url": "https://docs.medusajs.com/resources/commerce-modules/cart/sales-channel-availability"
-            },
+            "description": "The ID of the associated sales channel.\n\nA product's availability in a sales channel only filters the products you retrieve. Sedra doesn't reject a variant added to the cart when its product isn't available in the cart's sales channel. Refer to the guide in the external documentation to learn how to enforce that validation.\n",
             "title": "sales_channel_id",
             "type": "string"
           },
@@ -8016,20 +7749,15 @@
     }
   },
   "info": {
-    "description": "Everything a custom storefront or shopping app needs: products, carts, checkout, customers and orders. Built on the **official Medusa 2.23.1 Store API** (an allowlisted subset that is safe for multi-business use) plus Sedra store extensions. Every `/store` request needs your storefront's publishable key in `x-publishable-api-key`; it selects the business.",
+    "description": "Everything a custom storefront or shopping app needs: products, carts, checkout, customers and orders, plus Sedra store extensions. Only operations that are safe for multi-business use are included. Every `/store` request needs your storefront's publishable key in `x-publishable-api-key`; it selects the business.",
     "title": "Sedra Storefront API",
-    "version": "2.23.1",
-    "x-sedra-upstream": "https://github.com/medusajs/medusa/blob/v2.23.1/www/apps/api-reference/specs/store/openapi.full.yaml"
+    "version": "2.23.1"
   },
   "openapi": "3.1.0",
   "paths": {
     "/auth/customer/{auth_provider}": {
       "post": {
         "description": "Authenticate a customer and receive the JWT token to be used in the header of subsequent requests.\n\nWhen used with a third-party provider, such as Google, the request returns a `location` property. You redirect to the specified URL in your storefront to continue authentication with the third-party service.\n",
-        "externalDocs": {
-          "description": "Storefront development: How to login as a customer",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/login#1-using-a-jwt-token"
-        },
         "operationId": "PostActor_typeAuth_provider",
         "parameters": [
           {
@@ -8047,7 +7775,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "description": "The input data necessary for authentication. \nFor example, for email-pass authentication, pass `email` and `password` properties. \nFor the Google and GitHub authentication providers, you can pass `callback_url` to indicate the URL in the frontend that the customer should be redirected to after completing their authentication. This will override the provider's `callbackUrl` configurations in `medusa-config.ts`.\n",
+                "description": "The input data necessary for authentication. \nFor example, for email-pass authentication, pass `email` and `password` properties. \nFor the Google and GitHub authentication providers, you can pass `callback_url` to indicate the URL in the frontend that the customer should be redirected to after completing their authentication. This will override the provider's `callbackUrl` configurations in `sedra-config.ts`.\n",
                 "title": "input",
                 "type": "object"
               }
@@ -8096,17 +7824,12 @@
         "tags": [
           "Auth"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       }
     },
     "/auth/customer/{auth_provider}/register": {
       "post": {
         "description": "This API route retrieves a registration JWT token of a customer that hasn't been registered yet. The token is used in the header of requests that create a customer.",
-        "externalDocs": {
-          "description": "Storefront development: How to register a customer",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/register"
-        },
         "operationId": "PostActor_typeAuth_provider_register",
         "parameters": [
           {
@@ -8170,8 +7893,7 @@
         "tags": [
           "Auth"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       }
     },
     "/store/carts": {
@@ -8180,28 +7902,21 @@
         "operationId": "PostCarts",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -8212,9 +7927,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -8226,10 +7938,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -8528,7 +8236,6 @@
             "payload": "```ts\n{\n  id, // The ID of the cart\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "createCartWorkflow"
       }
     },
@@ -8547,28 +8254,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -8579,9 +8279,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -8593,10 +8290,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -8862,8 +8555,7 @@
           "payment_collection.payment_sessions.provider_id",
           "payment_collection.payment_sessions.status"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       },
       "post": {
         "description": "Update a cart's details. This unsets the payment methods chosen before, and the customer would have to choose them again. Also, if the customer has chosen a shipping method whose option isn't valid for the cart's shipping address anymore, the shipping method will be unset. For example, if the shipping option is valid only in the US geo zone, and the shipping address's country code is `DE`, the shipping method will be unset.",
@@ -8879,28 +8571,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -8911,9 +8596,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -8925,10 +8607,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -9242,17 +8920,12 @@
             "payload": "```ts\n{\n  id, // The ID of the cart\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "updateCartWorkflow"
       }
     },
     "/store/carts/{id}/complete": {
       "post": {
         "description": "Complete a cart and place an order.",
-        "externalDocs": {
-          "description": "Storefront guide: How to implement cart completion during checkout.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/checkout/complete-cart"
-        },
         "operationId": "PostCartsIdComplete",
         "parameters": [
           {
@@ -9265,28 +8938,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -9297,9 +8963,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -9311,10 +8974,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -9364,7 +9023,7 @@
                               "type": "string"
                             },
                             "type": {
-                              "description": "The error's type. Can be a [MedusaError type](https://docs.medusajs.com/learn/fundamentals/api-routes/errors#medusaerror-types) or `payment_authorization_error` or `payment_requires_more_error` for payment-related errors.\n",
+                              "description": "The error's type. Can be a Sedra error type or `payment_authorization_error` or `payment_requires_more_error` for payment-related errors.\n",
                               "title": "type",
                               "type": "string"
                             }
@@ -9669,17 +9328,12 @@
             "since": "2.18.0"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "completeCartWorkflow"
       }
     },
     "/store/carts/{id}/line-items": {
       "post": {
         "description": "Add a product variant as a line item in the cart.",
-        "externalDocs": {
-          "description": "Storefront guide: How to add a product variant to the cart.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/cart/manage-items#add-product-variant-to-cart"
-        },
         "operationId": "PostCartsIdLineItems",
         "parameters": [
           {
@@ -9692,28 +9346,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -9724,9 +9371,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -9738,10 +9382,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -10061,18 +9701,12 @@
             "payload": "```ts\n{\n  id, // The ID of the cart\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Add Line Item",
         "x-workflow": "addToCartWorkflow"
       }
     },
     "/store/carts/{id}/line-items/{line_id}": {
       "delete": {
         "description": "Remove a line item from a cart.",
-        "externalDocs": {
-          "description": "Storefront guide: How to remove line item from cart.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/cart/manage-items#remove-line-item-from-cart"
-        },
         "operationId": "DeleteCartsIdLineItemsLine_id",
         "parameters": [
           {
@@ -10094,28 +9728,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -10126,9 +9753,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -10140,10 +9764,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -10457,16 +10077,10 @@
             "payload": "```ts\n{\n  id, // The ID of the cart\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Remove Line Item",
         "x-workflow": "deleteLineItemsWorkflow"
       },
       "post": {
         "description": "Update a line item's details in the cart.",
-        "externalDocs": {
-          "description": "Storefront guide: How to update a cart's line item.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/cart/manage-items#update-line-item-in-cart"
-        },
         "operationId": "PostCartsIdLineItemsLine_id",
         "parameters": [
           {
@@ -10488,28 +10102,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -10520,9 +10127,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -10534,10 +10138,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -10851,18 +10451,12 @@
             "payload": "```ts\n{\n  id, // The ID of the cart\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Update Line Item",
         "x-workflow": "updateLineItemInCartWorkflow"
       }
     },
     "/store/carts/{id}/promotions": {
       "delete": {
         "description": "Remove a list of promotions from a cart.",
-        "externalDocs": {
-          "description": "Storefront guide: How to remove a promotion from cart.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/cart/manage-promotions#remove-promotion-from-cart"
-        },
         "operationId": "DeleteCartsIdPromotions",
         "parameters": [
           {
@@ -10875,28 +10469,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -10907,9 +10494,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -10921,10 +10505,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -11210,15 +10790,10 @@
         ],
         "x-authenticated": false,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "updateCartPromotionsWorkflow"
       },
       "post": {
         "description": "Add a list of promotions to a cart.",
-        "externalDocs": {
-          "description": "Storefront guide: How to add a promotion to cart.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/cart/manage-promotions#add-promotion-to-cart"
-        },
         "operationId": "PostCartsIdPromotions",
         "parameters": [
           {
@@ -11231,28 +10806,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -11263,9 +10831,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -11277,10 +10842,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -11557,18 +11118,12 @@
         ],
         "x-authenticated": false,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Add Promotions",
         "x-workflow": "updateCartPromotionsWorkflow"
       }
     },
     "/store/carts/{id}/shipping-methods": {
       "post": {
         "description": "Add a shipping method to a cart. Use this API route when the customer chooses their preferred shipping option.\n\nIf the chosen shipping option's `price_type` is `calculated`, its price is computed by the associated fulfillment provider when it's added to the cart. If the provider fails to calculate the price, this route returns an error.\n",
-        "externalDocs": {
-          "description": "Storefront guide: How to implement shipping during checkout.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/checkout/shipping"
-        },
         "operationId": "PostCartsIdShippingMethods",
         "parameters": [
           {
@@ -11581,28 +11136,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -11613,10 +11161,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -11627,9 +11171,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. Without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -11954,43 +11495,30 @@
             "payload": "```ts\n{\n  id, // The ID of the cart\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Add Shipping Method",
         "x-workflow": "addShippingMethodToCartWorkflow"
       }
     },
     "/store/customers": {
       "post": {
         "description": "Register a customer. Use the `/auth/customer/emailpass/register` API route first to retrieve the registration token and pass it in the header of the request.",
-        "externalDocs": {
-          "description": "Storefront guide: How to register a customer.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/register"
-        },
         "operationId": "PostCustomers",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -12000,10 +11528,7 @@
             "name": "fields",
             "required": false,
             "schema": {
-              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
+              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the Retrieve Custom Links documentation.",
               "title": "fields",
               "type": "string"
             }
@@ -12015,10 +11540,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -12114,55 +11635,40 @@
             "payload": "```ts\n{\n  id, // The ID of the customer\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "createCustomerAccountWorkflow"
       }
     },
     "/store/customers/me": {
       "get": {
         "description": "Retrieve the logged-in customer. You can expand the customer's relations or select the fields that should be returned.",
-        "externalDocs": {
-          "description": "Storefront guide: How to retrieve the logged-in customer.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/retrieve"
-        },
         "operationId": "GetCustomersMe",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
           {
-            "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation.",
+            "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the Retrieve Custom Links documentation.",
             "in": "query",
             "name": "fields",
             "required": false,
             "schema": {
-              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
+              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the Retrieve Custom Links documentation.",
               "title": "fields",
               "type": "string"
             }
@@ -12174,10 +11680,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -12255,41 +11757,28 @@
           "addresses.created_at",
           "addresses.updated_at"
         ],
-        "x-authenticated": true,
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Get Customer"
+        "x-authenticated": true
       },
       "post": {
         "description": "Update the logged-in customer's details.",
-        "externalDocs": {
-          "description": "Storefront guide: How to edit a customer's profile.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/profile"
-        },
         "operationId": "PostCustomersMe",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -12299,10 +11788,7 @@
             "name": "fields",
             "required": false,
             "schema": {
-              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
+              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the Retrieve Custom Links documentation.",
               "title": "fields",
               "type": "string"
             }
@@ -12314,10 +11800,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -12413,42 +11895,30 @@
             "payload": "```ts\n{\n  id, // The ID of the customer\n}\n```"
           }
         ],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "updateCustomersWorkflow"
       }
     },
     "/store/customers/me/addresses": {
       "get": {
         "description": "Retrieve the addresses of the logged-in customer. The addresses can be filtered by fields such as `country_code`. The addresses can also be sorted or paginated.",
-        "externalDocs": {
-          "description": "Storefront guide: How to retrieve the logged-in customer's addresses.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/addresses#list-customer-addresses"
-        },
         "operationId": "GetCustomersMeAddresses",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -12570,10 +12040,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -12584,9 +12050,6 @@
             "required": false,
             "schema": {
               "description": "Limit the number of items returned in the list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "limit",
               "type": "number"
             }
@@ -12598,9 +12061,6 @@
             "required": false,
             "schema": {
               "description": "The number of items to skip when retrieving a list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "offset",
               "type": "number"
             }
@@ -12612,9 +12072,6 @@
             "required": false,
             "schema": {
               "description": "The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "order",
               "type": "string"
             }
@@ -12637,9 +12094,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. Without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -12706,53 +12160,38 @@
           "updated_at"
         ],
         "x-authenticated": true,
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-sidebary-summary": "List Addresses"
       },
       "post": {
         "description": "Create an address for the logged-in customer.",
-        "externalDocs": {
-          "description": "Storefront guide: How to create an address for the logged-in customer.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/customers/addresses#add-customer-address"
-        },
         "operationId": "PostCustomersMeAddresses",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
           {
-            "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation.",
+            "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the Retrieve Custom Links documentation.",
             "in": "query",
             "name": "fields",
             "required": false,
             "schema": {
-              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
+              "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the Retrieve Custom Links documentation.",
               "title": "fields",
               "type": "string"
             }
@@ -12764,10 +12203,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -12856,288 +12291,12 @@
         ],
         "x-authenticated": true,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Create Address",
         "x-workflow": "createCustomerAddressesWorkflow"
-      }
-    },
-    "/store/foulad/categories": {
-      "get": {
-        "description": "Returns only the business's own categories. Use this instead of Medusa's /store/product-categories, which is platform-wide.",
-        "operationId": "sedra_store_categories",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "product_categories": {
-                      "items": {
-                        "properties": {
-                          "handle": {
-                            "type": "string"
-                          },
-                          "id": {
-                            "example": "pcat_01H...",
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "name_ar": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "parent_category_id": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Categories"
-          },
-          "404": {
-            "$ref": "#/components/responses/SedraNotFound"
-          }
-        },
-        "security": [
-          {
-            "publishable_key": []
-          }
-        ],
-        "summary": "List this storefront's categories",
-        "tags": [
-          "Sedra store"
-        ]
-      }
-    },
-    "/store/foulad/customers/link": {
-      "post": {
-        "description": "Idempotent. Call after sign-in or registration so the business sees the customer. Orders placed at the storefront link the customer automatically as well.",
-        "operationId": "sedra_store_link_customer",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "linked": {
-                      "type": "boolean"
-                    },
-                    "tenant": {
-                      "type": "string"
-                    }
-                  },
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Linked"
-          },
-          "401": {
-            "$ref": "#/components/responses/SedraUnauthorized"
-          }
-        },
-        "security": [
-          {
-            "customer_bearer": [],
-            "publishable_key": []
-          }
-        ],
-        "summary": "Record that the signed-in customer shops at this business",
-        "tags": [
-          "Sedra store"
-        ]
-      }
-    },
-    "/store/foulad/orders": {
-      "get": {
-        "description": "Order history scoped to this storefront's business. Customer accounts are platform-wide, but order visibility is per storefront.",
-        "operationId": "sedra_store_my_orders",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "orders": {
-                      "items": {
-                        "properties": {
-                          "created_at": {
-                            "format": "date-time",
-                            "type": "string"
-                          },
-                          "currency_code": {
-                            "type": "string"
-                          },
-                          "display_id": {
-                            "type": "integer"
-                          },
-                          "fulfillment_status": {
-                            "type": "string"
-                          },
-                          "id": {
-                            "type": "string"
-                          },
-                          "items": {
-                            "items": {
-                              "properties": {
-                                "quantity": {
-                                  "type": "number"
-                                },
-                                "thumbnail": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
-                                },
-                                "title": {
-                                  "type": "string"
-                                },
-                                "unit_price": {
-                                  "type": "number"
-                                }
-                              },
-                              "type": "object"
-                            },
-                            "type": "array"
-                          },
-                          "payment_status": {
-                            "type": "string"
-                          },
-                          "status": {
-                            "type": "string"
-                          },
-                          "total": {
-                            "description": "Major units (BHD has 3 decimals)",
-                            "type": "number"
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Orders"
-          },
-          "401": {
-            "$ref": "#/components/responses/SedraUnauthorized"
-          }
-        },
-        "security": [
-          {
-            "customer_bearer": [],
-            "publishable_key": []
-          }
-        ],
-        "summary": "List the signed-in customer's orders at this storefront",
-        "tags": [
-          "Sedra store"
-        ]
-      }
-    },
-    "/store/foulad/tenant": {
-      "get": {
-        "description": "Resolves the business from the publishable API key and returns its public configuration (name, locales, currency, region, theme tokens, content). Use it to brand a storefront. Cached privately for 60 s and varies by publishable key.",
-        "operationId": "sedra_store_tenant",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "tenant": {
-                      "properties": {
-                        "content": {
-                          "description": "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}",
-                          "type": "object"
-                        },
-                        "currency_code": {
-                          "example": "bhd",
-                          "type": "string"
-                        },
-                        "default_locale": {
-                          "enum": [
-                            "en",
-                            "ar"
-                          ],
-                          "type": "string"
-                        },
-                        "handle": {
-                          "example": "foulad-store",
-                          "type": "string"
-                        },
-                        "name": {
-                          "example": "Foulad Store",
-                          "type": "string"
-                        },
-                        "region_id": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "supported_locales": {
-                          "items": {
-                            "type": "string"
-                          },
-                          "type": "array"
-                        },
-                        "theme": {
-                          "description": "Design tokens: colors{primary,accent,background,surface,text,muted}, radius, font_latin, font_arabic, layout, logo_text{en,ar}",
-                          "type": "object"
-                        },
-                        "timezone": {
-                          "example": "Asia/Bahrain",
-                          "type": "string"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  },
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Business configuration"
-          },
-          "400": {
-            "$ref": "#/components/responses/SedraBadRequest"
-          },
-          "404": {
-            "$ref": "#/components/responses/SedraNotFound"
-          }
-        },
-        "security": [
-          {
-            "publishable_key": []
-          }
-        ],
-        "summary": "Get this storefront's business configuration",
-        "tags": [
-          "Sedra store"
-        ]
       }
     },
     "/store/orders/{id}": {
       "get": {
-        "description": "Retrieve an order by its ID. You can expand the order's relations or select the fields that should be returned. This API route doesn't require customer authentication, so that guest customers can view their order confirmation page after placing an order. To restrict access to this API route, refer to the [Restrict Order Retrieval guide](https://docs.medusajs.com/resources/commerce-modules/order/secure-order-retrieval).",
+        "description": "Retrieve an order by its ID. You can expand the order's relations or select the fields that should be returned. This API route doesn't require customer authentication, so that guest customers can view their order confirmation page after placing an order. To restrict access to this API route, refer to the Restrict Order Retrieval guide.",
         "operationId": "GetOrdersId",
         "parameters": [
           {
@@ -13150,28 +12309,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -13182,9 +12334,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -13196,10 +12345,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -13474,42 +12619,30 @@
         ],
         "x-authenticated": false,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "getOrderDetailWorkflow"
       }
     },
     "/store/payment-collections": {
       "post": {
         "description": "Create a payment collection for a cart. This is used during checkout, where the payment collection holds the cart's payment sessions.",
-        "externalDocs": {
-          "description": "Storefront guide: How to implement payment during checkout.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/checkout/payment"
-        },
         "operationId": "PostPaymentCollections",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -13520,9 +12653,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -13534,10 +12664,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -13607,17 +12733,12 @@
         ],
         "x-authenticated": false,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "createPaymentCollectionForCartWorkflow"
       }
     },
     "/store/payment-collections/{id}/payment-sessions": {
       "post": {
-        "description": "Initialize and add a payment session to a payment collection. This is used during checkout, where you create a payment collection for the cart, then initialize a payment session for the payment provider that the customer chooses.\nIt's highly recommended to have an amount greater than `0` in the payment collection, as some payment providers, such as Stripe, require a non-zero amount to create a payment session. Otherwise, an error will be thrown on the payment provider's side.\nIn cases where you want to create a payment session for a payment collection with an amount of `0`, you can use the Manual System Payment Provider instead of third-party payment providers. The Manual System Payment Provider is built into Medusa and allows you to create payment sessions without interacting with an external payment provider.\nMake sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) user guide.\n",
-        "externalDocs": {
-          "description": "Storefront guide: How to implement payment during checkout.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/checkout/payment"
-        },
+        "description": "Initialize and add a payment session to a payment collection. This is used during checkout, where you create a payment collection for the cart, then initialize a payment session for the payment provider that the customer chooses.\nIt's highly recommended to have an amount greater than `0` in the payment collection, as some payment providers, such as Stripe, require a non-zero amount to create a payment session. Otherwise, an error will be thrown on the payment provider's side.\nIn cases where you want to create a payment session for a payment collection with an amount of `0`, you can use the Manual System Payment Provider instead of third-party payment providers. The Manual System Payment Provider is built into Sedra and allows you to create payment sessions without interacting with an external payment provider.\nMake sure to configure the Manual System Payment Provider in your store's region. Learn more in the Manage Region user guide.\n",
         "operationId": "PostPaymentCollectionsIdPaymentSessions",
         "parameters": [
           {
@@ -13630,28 +12751,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -13662,9 +12776,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -13676,10 +12787,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -13749,43 +12856,30 @@
         ],
         "x-authenticated": false,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
-        "x-sidebar-summary": "Initialize Payment Session",
         "x-workflow": "createPaymentSessionsWorkflow"
       }
     },
     "/store/payment-providers": {
       "get": {
         "description": "Retrieve a list of payment providers. You must provide the `region_id` query parameter to retrieve the payment providers enabled in that region.",
-        "externalDocs": {
-          "description": "Storefront guide: How to implement payment during checkout.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/checkout/payment"
-        },
         "operationId": "GetPaymentProviders",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -13796,9 +12890,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -13810,9 +12901,6 @@
             "required": false,
             "schema": {
               "description": "The number of items to skip when retrieving a list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "offset",
               "type": "number"
             }
@@ -13824,9 +12912,6 @@
             "required": false,
             "schema": {
               "description": "Limit the number of items returned in the list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "limit",
               "type": "number"
             }
@@ -13871,10 +12956,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -13965,42 +13046,30 @@
           "id",
           "is_enabled"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       }
     },
     "/store/products": {
       "get": {
-        "description": "Retrieve a list of products. The products can be filtered by fields such as `id`. The products can also be sorted or paginated.\n\nYou can retrieve the content of the products translated to a specific locale either by passing the `locale` query parameter or by setting the `x-medusa-locale` header to the desired locale code in BCP 47 format. If you don't pass a locale, and your store has a default locale, the default locale will be used.\n\nWith localization, the products' content like title and description will be in the specified locale if a translation is available,  and fallback to the original content otherwise. Learn more in the [Localization](#localization) section.\n",
-        "externalDocs": {
-          "description": "Storefront guide: How to retrieve a product variants' prices.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/products/price"
-        },
+        "description": "Retrieve a list of products. The products can be filtered by fields such as `id`. The products can also be sorted or paginated.\n\nYou can retrieve the content of the products translated to a specific locale either by passing the `locale` query parameter or by setting the `x-sedra-locale` header to the desired locale code in BCP 47 format. If you don't pass a locale, and your store has a default locale, the default locale will be used.\n\nWith localization, the products' content like title and description will be in the specified locale if a translation is available,  and fallback to the original content otherwise. Learn more in the [Localization](#localization) section.\n",
         "operationId": "GetProducts",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -14011,9 +13080,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -14025,9 +13091,6 @@
             "required": false,
             "schema": {
               "description": "The number of items to skip when retrieving a list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "offset",
               "type": "number"
             }
@@ -14039,9 +13102,6 @@
             "required": false,
             "schema": {
               "description": "Limit the number of items returned in the list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "limit",
               "type": "number"
             }
@@ -14185,10 +13245,6 @@
             "required": false,
             "schema": {
               "description": "Filter by a collection's ID to retrieve the products in it.",
-              "externalDocs": {
-                "description": "Storefront guide: Retrieve a collection's products.",
-                "url": "https://docs.medusajs.com/resources/storefront-development/products/collections/products"
-              },
               "items": {
                 "description": "A collection's ID.",
                 "title": "collection_id",
@@ -14885,10 +13941,6 @@
             "required": false,
             "schema": {
               "description": "The ID of the region the products are being viewed from. This is required if you're retrieving product variant prices with taxes.",
-              "externalDocs": {
-                "description": "Storefront guide: How to show product variants' prices with taxes.",
-                "url": "https://docs.medusajs.com/resources/storefront-development/products/price/examples/tax-price"
-              },
               "title": "region_id",
               "type": "string"
             }
@@ -14901,10 +13953,6 @@
             "schema": {
               "description": "The lower-case ISO 3166-2 province code the products are being viewed from. This is useful to narrow down the tax context when calculating product variant prices with taxes.",
               "example": "us-ca",
-              "externalDocs": {
-                "description": "Learn more about ISO 3166-2",
-                "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-              },
               "title": "province",
               "type": "string"
             }
@@ -15288,9 +14336,6 @@
                     },
                     "fields": {
                       "description": "Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. Without prefix it will replace the entire default fields.",
-                      "externalDocs": {
-                        "url": "#select-fields-and-relations"
-                      },
                       "title": "fields",
                       "type": "string"
                     },
@@ -15314,22 +14359,16 @@
                     },
                     "limit": {
                       "description": "Limit the number of items returned in the list.",
-                      "externalDocs": {
-                        "url": "#pagination"
-                      },
                       "title": "limit",
                       "type": "number"
                     },
                     "manage_inventory": {
-                      "description": "Filter by whether Medusa manages the variant's inventory.",
+                      "description": "Filter by whether Sedra manages the variant's inventory.",
                       "title": "manage_inventory",
                       "type": "boolean"
                     },
                     "offset": {
                       "description": "The number of items to skip when retrieving a list.",
-                      "externalDocs": {
-                        "url": "#pagination"
-                      },
                       "title": "offset",
                       "type": "number"
                     },
@@ -15351,9 +14390,6 @@
                     },
                     "order": {
                       "description": "The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`.",
-                      "externalDocs": {
-                        "url": "#pagination"
-                      },
                       "title": "order",
                       "type": "string"
                     },
@@ -15667,10 +14703,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -15873,17 +14905,12 @@
           "collection.deleted_at",
           "collection.metadata"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       }
     },
     "/store/products/{id}": {
       "get": {
-        "description": "Retrieve a product by its ID. You can expand the product's relations or select the fields that should be returned.\n\nYou can retrieve the content of the product translated to a specific locale either by passing the `locale` query parameter or by setting the `x-medusa-locale` header to the desired locale code in BCP 47 format. If you don't pass a locale, and your store has a default locale, the default locale will be used.\n\nWith localization, the product's content like title and description will be in the specified locale if a translation is available,  and fallback to the original content otherwise. Learn more in the [Localization](#localization) section.\n",
-        "externalDocs": {
-          "description": "Storefront guide: How to retrieve a product variants' prices.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/products/price"
-        },
+        "description": "Retrieve a product by its ID. You can expand the product's relations or select the fields that should be returned.\n\nYou can retrieve the content of the product translated to a specific locale either by passing the `locale` query parameter or by setting the `x-sedra-locale` header to the desired locale code in BCP 47 format. If you don't pass a locale, and your store has a default locale, the default locale will be used.\n\nWith localization, the product's content like title and description will be in the specified locale if a translation is available,  and fallback to the original content otherwise. Learn more in the [Localization](#localization) section.\n",
         "operationId": "GetProductsId",
         "parameters": [
           {
@@ -15896,28 +14923,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -15928,9 +14948,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -15942,10 +14959,6 @@
             "required": false,
             "schema": {
               "description": "The ID of the region the product is being viewed from. This is required if you're retrieving product variant prices with taxes.",
-              "externalDocs": {
-                "description": "Storefront guide: How to show product variants' prices with taxes.",
-                "url": "https://docs.medusajs.com/resources/storefront-development/products/price/examples/tax-price"
-              },
               "title": "region_id",
               "type": "string"
             }
@@ -15969,10 +14982,6 @@
             "schema": {
               "description": "The lower-case ISO 3166-2 province code the product is being viewed from. This is useful to narrow down the tax context when calculating product variant prices with taxes.",
               "example": "us-ca",
-              "externalDocs": {
-                "description": "Learn more about ISO 3166-2",
-                "url": "https://en.wikipedia.org/wiki/ISO_3166-2"
-              },
               "title": "province",
               "type": "string"
             }
@@ -15995,10 +15004,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -16132,42 +15137,30 @@
           "collection.deleted_at",
           "collection.metadata"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       }
     },
     "/store/regions": {
       "get": {
         "description": "Retrieve a list of regions. The regions can be filtered by fields such as `id`. The regions can also be sorted or paginated.",
-        "externalDocs": {
-          "description": "Storefront guide: How to retrieve a list of regions.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/regions/list"
-        },
         "operationId": "GetRegions",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -16178,9 +15171,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -16192,9 +15182,6 @@
             "required": false,
             "schema": {
               "description": "The number of items to skip when retrieving a list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "offset",
               "type": "number"
             }
@@ -16206,9 +15193,6 @@
             "required": false,
             "schema": {
               "description": "Limit the number of items returned in the list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "limit",
               "type": "number"
             }
@@ -16350,10 +15334,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -16459,8 +15439,7 @@
           "payment_providers.id",
           "payment_providers.is_enabled"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
       }
     },
     "/store/regions/{id}": {
@@ -16478,28 +15457,21 @@
             }
           },
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -16510,9 +15482,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -16524,10 +15493,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -16599,42 +15564,304 @@
           "payment_providers.id",
           "payment_providers.is_enabled"
         ],
-        "x-authenticated": false,
-        "x-sedra-upstream": "medusa@2.23.1"
+        "x-authenticated": false
+      }
+    },
+    "/store/sedra/categories": {
+      "get": {
+        "description": "Returns only the business's own categories. Use this instead of the generic /store/product-categories, which is platform-wide.",
+        "operationId": "sedra_store_categories",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "product_categories": {
+                      "items": {
+                        "properties": {
+                          "handle": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "example": "pcat_01H...",
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "name_ar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "parent_category_id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Categories"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "List this storefront's categories",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/customers/link": {
+      "post": {
+        "description": "Idempotent. Call after sign-in or registration so the business sees the customer. Orders placed at the storefront link the customer automatically as well.",
+        "operationId": "sedra_store_link_customer",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "linked": {
+                      "type": "boolean"
+                    },
+                    "tenant": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Linked"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "Record that the signed-in customer shops at this business",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/orders": {
+      "get": {
+        "description": "Order history scoped to this storefront's business. Customer accounts are platform-wide, but order visibility is per storefront.",
+        "operationId": "sedra_store_my_orders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "orders": {
+                      "items": {
+                        "properties": {
+                          "created_at": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "currency_code": {
+                            "type": "string"
+                          },
+                          "display_id": {
+                            "type": "integer"
+                          },
+                          "fulfillment_status": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "items": {
+                            "items": {
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "thumbnail": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "unit_price": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "payment_status": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "description": "Major units (BHD has 3 decimals)",
+                            "type": "number"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Orders"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "security": [
+          {
+            "customer_bearer": [],
+            "publishable_key": []
+          }
+        ],
+        "summary": "List the signed-in customer's orders at this storefront",
+        "tags": [
+          "Sedra store"
+        ]
+      }
+    },
+    "/store/sedra/tenant": {
+      "get": {
+        "description": "Resolves the business from the publishable API key and returns its public configuration (name, locales, currency, region, theme tokens, content). Use it to brand a storefront. Cached privately for 60 s and varies by publishable key.",
+        "operationId": "sedra_store_tenant",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "tenant": {
+                      "properties": {
+                        "content": {
+                          "description": "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}",
+                          "type": "object"
+                        },
+                        "currency_code": {
+                          "example": "bhd",
+                          "type": "string"
+                        },
+                        "default_locale": {
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "type": "string"
+                        },
+                        "handle": {
+                          "example": "midad-store",
+                          "type": "string"
+                        },
+                        "name": {
+                          "example": "Midad Store",
+                          "type": "string"
+                        },
+                        "region_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "supported_locales": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "theme": {
+                          "description": "Design tokens: colors{primary,accent,background,surface,text,muted}, radius, font_latin, font_arabic, layout, logo_text{en,ar}",
+                          "type": "object"
+                        },
+                        "timezone": {
+                          "example": "Asia/Bahrain",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Business configuration"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          }
+        },
+        "security": [
+          {
+            "publishable_key": []
+          }
+        ],
+        "summary": "Get this storefront's business configuration",
+        "tags": [
+          "Sedra store"
+        ]
       }
     },
     "/store/shipping-options": {
       "get": {
-        "description": "Retrieve a list of shipping options for a cart. The cart's ID is set in the required `cart_id` query parameter.\n\nThe shipping options also be sorted or paginated.\n\nFor a shipping option whose `price_type` is `calculated`, the returned `amount` isn't reliable, as its price is computed on the fly by the fulfillment provider. To retrieve its price, use the [Calculate Shipping Option Price API route](https://docs.medusajs.com/api/store#shipping-options_postshippingoptionsidcalculate).\n",
-        "externalDocs": {
-          "description": "Storefront guide: How to implement shipping during checkout.",
-          "url": "https://docs.medusajs.com/resources/storefront-development/checkout/shipping"
-        },
+        "description": "Retrieve a list of shipping options for a cart. The cart's ID is set in the required `cart_id` query parameter.\n\nThe shipping options also be sorted or paginated.\n\nFor a shipping option whose `price_type` is `calculated`, the returned `amount` isn't reliable, as its price is computed on the fly by the fulfillment provider. To retrieve its price, use the Calculate Shipping Option Price API route.\n",
         "operationId": "GetShippingOptions",
         "parameters": [
           {
-            "description": "Publishable API Key created in the Medusa Admin.",
+            "description": "Publishable API Key created in the Sedra Admin.",
             "in": "header",
             "name": "x-publishable-api-key",
             "required": true,
             "schema": {
-              "externalDocs": {
-                "url": "https://docs.medusajs.com/api/store#publishable-api-key"
-              },
               "type": "string"
             }
           },
           {
             "description": "The locale in BCP 47 format to retrieve localized content.",
             "in": "header",
-            "name": "x-medusa-locale",
+            "name": "x-sedra-locale",
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           },
@@ -16645,9 +15872,6 @@
             "required": false,
             "schema": {
               "description": "Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields.",
-              "externalDocs": {
-                "url": "#select-fields-and-relations"
-              },
               "title": "fields",
               "type": "string"
             }
@@ -16659,9 +15883,6 @@
             "required": false,
             "schema": {
               "description": "The number of items to skip when retrieving a list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "offset",
               "type": "number"
             }
@@ -16673,9 +15894,6 @@
             "required": false,
             "schema": {
               "description": "Limit the number of items returned in the list.",
-              "externalDocs": {
-                "url": "#pagination"
-              },
               "title": "limit",
               "type": "number"
             }
@@ -16748,10 +15966,6 @@
             "required": false,
             "schema": {
               "example": "en-US",
-              "externalDocs": {
-                "description": "Learn more in the Serve Translations in Storefront guide.",
-                "url": "https://docs.medusajs.com/resources/commerce-modules/translation/storefront"
-              },
               "type": "string"
             }
           }
@@ -16874,7 +16088,6 @@
         ],
         "x-authenticated": false,
         "x-events": [],
-        "x-sedra-upstream": "medusa@2.23.1",
         "x-workflow": "listShippingOptionsForCartWorkflow"
       }
     }
@@ -16897,10 +16110,6 @@
     },
     {
       "description": "A cart is a virtual shopping bag that customers can use to add items they want to purchase.\n\nA cart is then used to checkout and place an order.\n\nThese API routes allow customers to create and manage their cart, and place an order.\n",
-      "externalDocs": {
-        "description": "How to implement cart functionality in a storefront.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/cart"
-      },
       "name": "Carts",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreCart"
@@ -16908,10 +16117,6 @@
     },
     {
       "description": "Customers can place orders as guest customers or register.\n\nWhen a customer registers, they can manage their profile, save addresses for later usage, and more.\n\nThese API routes allow customers to create and manage their accounts.\n",
-      "externalDocs": {
-        "description": "How to implement customer account functionalities in a storefront.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/customers"
-      },
       "name": "Customers",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreCustomer"
@@ -16926,10 +16131,6 @@
     },
     {
       "description": "A cart must have a payment collection with an authorized payment session.\n\nUse these API routes during checkout to set the cart's payment provider and authorize its payment session.\n",
-      "externalDocs": {
-        "description": "How to implement payment during checkout.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/checkout/payment"
-      },
       "name": "Payment Collections",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StorePaymentCollection"
@@ -16937,10 +16138,6 @@
     },
     {
       "description": "Each region has a set of payment providers enabled.\n\nDuring checkout, you retrieve the available payment providers in the customer's region to show them to the customer. Customers then choose their preferred provider to authorize their payment and place their order.\n\nThese API routes allow customers to view available payment providers in their region.\n",
-      "externalDocs": {
-        "description": "How to implement payment during checkout.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/checkout/payment"
-      },
       "name": "Payment Providers",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StorePaymentProvider"
@@ -16948,10 +16145,6 @@
     },
     {
       "description": "Customers browse products for their purchase.\n\nA product has variants for different option values. The customer chooses from these variants before adding it to the cart.\n\nThese API routes allow customers to browse products.\n",
-      "externalDocs": {
-        "description": "How to list products, get their prices, and more in a storefront.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/products"
-      },
       "name": "Products",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreProduct"
@@ -16959,10 +16152,6 @@
     },
     {
       "description": "Regions are different countries or geographical regions that the commerce store serves customers in.\n\nCustomers can choose what region they're in to view prices of that region's currency.\n\nUse these API routes to retrieve available regions in the store.\n",
-      "externalDocs": {
-        "description": "How to retrieve and store selected region in a storefront.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/regions"
-      },
       "name": "Regions",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreRegion"
@@ -16970,10 +16159,6 @@
     },
     {
       "description": "A shipping option is a way of shipping an item to or from the customer.\n\nDuring the checkout flow, the customer selects their preferred shipping option to receive their order.\n\nThese API routes allow customers to retrieve available shipping options for their context.\n",
-      "externalDocs": {
-        "description": "How to implement shipping during checkout.",
-        "url": "https://docs.medusajs.com/resources/storefront-development/checkout/shipping"
-      },
       "name": "Shipping Options",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreShippingOption"

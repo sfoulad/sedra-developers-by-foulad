@@ -5,18 +5,18 @@ import assert from "node:assert/strict"
 import fs from "node:fs"
 
 const API = process.env.SEDRA_API_URL || "https://api.sedra.one"
-const PK = process.env.SEDRA_DEMO_PUBLISHABLE_KEY || "pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241" // public demo storefront key (not a secret)
+const PK = process.env.SEDRA_DEMO_PUBLISHABLE_KEY || "pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e" // public demo storefront key (not a secret)
 const spec = (k) => JSON.parse(fs.readFileSync(`specs/public/${k}.json`, "utf8"))
 const get = (p, h = {}) => fetch(API + p, { headers: h })
 
 test("published agent operations still exist on the backend (no drift)", async () => {
-  const live = await (await get("/foulad/openapi")).json()
+  const live = await (await get("/sedra/openapi")).json()
   const liveIds = new Set(Object.values(live.paths).map((i) => i.post?.operationId))
   for (const item of Object.values(spec("agent").paths)) assert.ok(liveIds.has(item.post.operationId), `${item.post.operationId} removed from backend`)
 })
 
 test("agent endpoints reject missing credentials with the documented error model", async () => {
-  const r = await fetch(API + "/foulad/agent/invoke/platform.whoami", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+  const r = await fetch(API + "/sedra/agent/invoke/platform.whoami", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
   assert.equal(r.status, 401)
   const b = await r.json()
   assert.equal(b.ok, false)
@@ -24,19 +24,19 @@ test("agent endpoints reject missing credentials with the documented error model
 })
 
 test("app API: /me requires a session and returns SedraError", async () => {
-  const r = await get("/foulad/app/me")
+  const r = await get("/sedra/app/me")
   assert.equal(r.status, 401)
   assert.equal((await r.json()).error.code, "unauthenticated")
 })
 
 test("device API: catalog requires a device credential", async () => {
-  const r = await get("/foulad/devices/catalog")
+  const r = await get("/sedra/devices/catalog")
   assert.equal(r.status, 401)
   assert.equal((await r.json()).error.code, "unauthenticated")
 })
 
 test("storefront: Sedra tenant endpoint returns the business for a publishable key", async () => {
-  const r = await get("/store/foulad/tenant", { "x-publishable-api-key": PK })
+  const r = await get("/store/sedra/tenant", { "x-publishable-api-key": PK })
   assert.equal(r.status, 200)
   const b = await r.json()
   assert.ok(b.tenant?.handle, JSON.stringify(b).slice(0, 200))
@@ -44,12 +44,12 @@ test("storefront: Sedra tenant endpoint returns the business for a publishable k
 })
 
 test("storefront: Sedra categories are tenant-scoped", async () => {
-  const r = await get("/store/foulad/categories", { "x-publishable-api-key": PK })
+  const r = await get("/store/sedra/categories", { "x-publishable-api-key": PK })
   assert.equal(r.status, 200)
   assert.ok(Array.isArray((await r.json()).product_categories))
 })
 
-test("storefront: Medusa products list works with a publishable key", async () => {
+test("storefront: products list works with a publishable key", async () => {
   const r = await get("/store/products?limit=1", { "x-publishable-api-key": PK })
   assert.equal(r.status, 200)
   const b = await r.json()

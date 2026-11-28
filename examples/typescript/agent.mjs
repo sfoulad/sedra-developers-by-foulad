@@ -6,7 +6,7 @@ const TENANT = process.env.SEDRA_TENANT
 if (!KEY || !TENANT) throw new Error("Set SEDRA_API_KEY and SEDRA_TENANT")
 
 async function invoke(capability, body = {}) {
-  const r = await fetch(`${API}/foulad/agent/invoke/${capability}`, {
+  const r = await fetch(`${API}/sedra/agent/invoke/${capability}`, {
     method: "POST",
     headers: { authorization: `Bearer ${KEY}`, "content-type": "application/json" },
     body: JSON.stringify(body),

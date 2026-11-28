@@ -22,14 +22,14 @@ Every state change (`POST`) also sends `X-Device-Nonce`: a unique value of 16–
 
 | Step | Endpoint | Effect |
 | --- | --- | --- |
-| Sync prices and stock | `GET /foulad/devices/catalog` | Products available **in this machine**, with BHD prices |
-| Remote configuration | `GET /foulad/devices/config` | Display message and maintenance state |
-| Customer selects | `POST /foulad/devices/vends` | Checks stock and reserves it |
-| Payment confirmed | `POST /foulad/devices/vends/{id}/payment` | Authorizes payment and creates the order (not captured yet) |
-| Item dispensed | `POST /foulad/devices/vends/{id}/dispensed` | Fulfils from the machine's stock, **then** captures payment |
-| Dispense failed | `POST /foulad/devices/vends/{id}/failed` | Cancels the order and voids the authorization; the customer is not charged |
-| Telemetry | `POST /foulad/devices/telemetry` | Temperature, door, power, errors, firmware |
-| Stock count | `POST /foulad/devices/reconcile` | Sets stock to the physical count and reports differences |
+| Sync prices and stock | `GET /sedra/devices/catalog` | Products available **in this machine**, with BHD prices |
+| Remote configuration | `GET /sedra/devices/config` | Display message and maintenance state |
+| Customer selects | `POST /sedra/devices/vends` | Checks stock and reserves it |
+| Payment confirmed | `POST /sedra/devices/vends/{id}/payment` | Authorizes payment and creates the order (not captured yet) |
+| Item dispensed | `POST /sedra/devices/vends/{id}/dispensed` | Fulfils from the machine's stock, **then** captures payment |
+| Dispense failed | `POST /sedra/devices/vends/{id}/failed` | Cancels the order and voids the authorization; the customer is not charged |
+| Telemetry | `POST /sedra/devices/telemetry` | Temperature, door, power, errors, firmware |
+| Stock count | `POST /sedra/devices/reconcile` | Sets stock to the physical count and reports differences |
 
 ## Safety boundary
 

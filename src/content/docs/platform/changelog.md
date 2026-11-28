@@ -3,11 +3,20 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (update)
+
+- **Sedra paths.** Every public endpoint now uses Sedra paths: `/sedra/agent`, `/sedra/app`, `/sedra/devices` and `/store/sedra/*`. Earlier paths keep working as aliases, but new code should use the Sedra paths.
+- **Sandbox payment ID** is now `pp_sedra_sandbox`. The earlier ID remains enabled for existing carts.
+- **Sign-in providers endpoint**: `GET /sedra/app/auth/providers` lists the sign-in methods enabled on the server.
+- **Central identity removed from plans.** Authentication uses the mechanisms each API implements today (see [Authentication](/start/authentication/)). The design allows single sign-on to be added later without breaking changes.
+- MCP OAuth scope is now `sedra`.
+- Examples now use the **Midad Store** demo business.
+
 ## 2026-11-28
 
 - **Developer portal launched** at developers.sedra.one: guides, interactive reference (Scalar), downloadable OpenAPI 3.1 contracts, MCP tool catalog, llms.txt.
-- **Storefront API 2.23.1**: 26 allowlisted Medusa Store operations plus 4 Sedra extensions (`/store/foulad/tenant`, `categories`, `orders`, `customers/link`).
+- **Storefront API 2.23.1**: 26 allowlisted commerce operations plus 4 Sedra extensions (`/store/sedra/tenant`, `categories`, `orders`, `customers/link`).
 - **Merchant Agent API 0.1.0**: 41 capabilities with `x-sedra-*` governance metadata.
 - **Sedra App API 0.1.0** and **Device API 0.9.0 (preview)** contracts published.
 - Credentials now use the `sdr_` prefix (`sdr_ai_`, `sdr_int_`, `sdr_dev_`). `fos_` credentials remain valid.
-- Shared error responses renamed to `Sedra*` in the contracts (schema unchanged) to avoid clashes with Medusa components in generated clients.
+- Shared error responses renamed to `Sedra*` in the contracts (schema unchanged) to avoid clashes with other components in generated clients.

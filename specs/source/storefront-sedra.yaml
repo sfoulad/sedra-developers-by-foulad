@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info: { title: Sedra storefront extensions, version: 1.0.0 }
 paths:
-  /store/foulad/tenant:
+  /store/sedra/tenant:
     get:
       operationId: sedra_store_tenant
       tags: [Sedra store]
@@ -19,8 +19,8 @@ paths:
                   tenant:
                     type: object
                     properties:
-                      handle: { type: string, example: foulad-store }
-                      name: { type: string, example: Foulad Store }
+                      handle: { type: string, example: midad-store }
+                      name: { type: string, example: Midad Store }
                       default_locale: { type: string, enum: [en, ar] }
                       supported_locales: { type: array, items: { type: string } }
                       currency_code: { type: string, example: bhd }
@@ -30,12 +30,12 @@ paths:
                       content: { type: object, description: "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}" }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "404": { $ref: "#/components/responses/SedraNotFound" }
-  /store/foulad/categories:
+  /store/sedra/categories:
     get:
       operationId: sedra_store_categories
       tags: [Sedra store]
       summary: List this storefront's categories
-      description: Returns only the business's own categories. Use this instead of Medusa's /store/product-categories, which is platform-wide.
+      description: Returns only the business's own categories. Use this instead of the generic /store/product-categories, which is platform-wide.
       security: [{ publishable_key: [] }]
       responses:
         "200":
@@ -56,7 +56,7 @@ paths:
                         name_ar: { type: [string, "null"] }
                         parent_category_id: { type: [string, "null"] }
         "404": { $ref: "#/components/responses/SedraNotFound" }
-  /store/foulad/orders:
+  /store/sedra/orders:
     get:
       operationId: sedra_store_my_orders
       tags: [Sedra store]
@@ -86,7 +86,7 @@ paths:
                         fulfillment_status: { type: string }
                         items: { type: array, items: { type: object, properties: { title: { type: string }, quantity: { type: number }, unit_price: { type: number }, thumbnail: { type: [string, "null"] } } } }
         "401": { $ref: "#/components/responses/SedraUnauthorized" }
-  /store/foulad/customers/link:
+  /store/sedra/customers/link:
     post:
       operationId: sedra_store_link_customer
       tags: [Sedra store]

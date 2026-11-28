@@ -17430,6 +17430,10 @@
                           "description": "true for Sedra Marketplace (market.sedra.one)",
                           "type": "boolean"
                         },
+                        "is_test_business": {
+                          "description": "true for internal test businesses; they have no public website",
+                          "type": "boolean"
+                        },
                         "name": {
                           "example": "Midad Store",
                           "type": "string"

@@ -79,6 +79,7 @@ paths:
                       name_ar: { type: [string, "null"] }
                       demo_data: { type: boolean, description: "true while the store shows sample data; show a demonstration notice" }
                       is_sedra_marketplace: { type: boolean, description: "true for Sedra Marketplace (market.sedra.one)" }
+                      is_test_business: { type: boolean, description: "true for internal test businesses; they have no public website" }
                       default_locale: { type: string, enum: [en, ar] }
                       supported_locales: { type: array, items: { type: string } }
                       currency_code: { type: string, example: bhd }

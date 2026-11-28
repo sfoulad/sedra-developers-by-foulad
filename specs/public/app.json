@@ -200,6 +200,10 @@
           "is_sedra_marketplace": {
             "type": "boolean"
           },
+          "is_test_business": {
+            "description": "Internal test business (automated QA). Label it as a test and never present it as a real merchant.",
+            "type": "boolean"
+          },
           "marketplace_operator": {
             "type": "boolean"
           },
@@ -376,6 +380,10 @@
                 },
                 "handle": {
                   "type": "string"
+                },
+                "is_test_business": {
+                  "description": "Internal test business; show a Test label",
+                  "type": "boolean"
                 },
                 "mode": {
                   "enum": [

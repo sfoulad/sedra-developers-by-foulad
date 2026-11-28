@@ -24,6 +24,10 @@ The Sedra app signs in with **Sign in with Apple** or **Google Sign-In**. It sen
 
 Store both in the Keychain. `GET /sedra/app/me` tells the app which experience to show: `super_admin`, `merchant` or `applicant`.
 
+## Test businesses
+
+Each business in `GET /sedra/app/me` has `is_test_business`. When it is `true`, the business exists only for automated testing. Show a clear "Test" label, keep it out of merchant counts and summaries, and never present it as a real merchant. Real businesses always return `false`.
+
 ## Generated Swift clients: evaluation
 
 We evaluated Apple's [Swift OpenAPI Generator](https://github.com/apple/swift-openapi-generator) against Sedra's contracts. See the results below.

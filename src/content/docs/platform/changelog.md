@@ -3,6 +3,12 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (test businesses)
+
+- `GET /store/sedra/tenant`, the `businesses` list in `GET /sedra/app/me` and `business_roles` add `is_test_business`. It is `true` for internal businesses used by automated tests. Label them as tests and never present them as real merchants.
+- Test businesses have no public website. The marketplace directory never lists them, and they cannot join a real marketplace (or a real business join a test marketplace): `409` with `details.reason: "test_business_mismatch"`.
+- All changes are additive.
+
 ## 2026-11-29 (customers, profile, reports, Sedra Marketplace)
 
 - **Sedra Marketplace** is the platform-operated marketplace at [market.sedra.one](https://market.sedra.one) (it was previously named Foulad Market). Independent stores keep their own websites and can apply to sell there. Handles and IDs are unchanged.

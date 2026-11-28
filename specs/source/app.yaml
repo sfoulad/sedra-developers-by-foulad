@@ -1089,6 +1089,7 @@ components:
         marketplace_participant: { type: boolean }
         marketplace_operator: { type: boolean }
         is_sedra_marketplace: { type: boolean }
+        is_test_business: { type: boolean, description: "Internal test business (automated QA). Label it as a test and never present it as a real merchant." }
         mode: { type: string, enum: [single, marketplace] }
         mode_meaning: { type: string }
     MarketplaceOperator:
@@ -1155,6 +1156,7 @@ components:
               name: { type: string }
               mode: { type: string, enum: [single, marketplace] }
               status: { type: string }
+              is_test_business: { type: boolean, description: "Internal test business; show a Test label" }
               currency_code: { type: string }
               role: { type: string, enum: [viewer, operator, manager, owner] }
               vendor: { type: [object, "null"], description: "Set for marketplace vendor seats", properties: { id: { type: string }, name: { type: string }, name_ar: { type: [string, "null"] }, status: { type: string } } }

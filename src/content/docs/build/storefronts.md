@@ -56,7 +56,7 @@ Each store keeps its own first-party session, and cookies are never shared betwe
 
 Codes work once. A code presented with a different host, a different business or a wrong verifier fails with `401` (`details.reason`: `invalid_code` or `code_mismatch`). Only Sedra store hosts are accepted. Shopper accounts and merchant (Sedra app) accounts stay separate.
 
-Show a "demonstration" notice only when `GET /store/sedra/tenant` returns `demo_data: true`. Use `name_ar` in Arabic when it is present.
+Show a "demonstration" notice only when `GET /store/sedra/tenant` returns `demo_data: true`. Use `name_ar` in Arabic when it is present. `is_test_business: true` marks an internal test business; never publish a storefront for it.
 
 ## Reference storefront
 

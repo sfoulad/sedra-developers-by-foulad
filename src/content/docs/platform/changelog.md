@@ -3,6 +3,11 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-28 (catalog import fields)
+
+- **Agent API and MCP**: `catalog_products_create` accepts optional `images` (https URLs, in display order) and `external_id` (your own id, for example from a previous shop). Existing calls are unchanged.
+- **Compatibility**: fields that Sedra's apps and storefronts read are now checked automatically on every change; a field is never removed or retyped without notice.
+
 ## 2026-11-28 (payments and billing)
 
 - **Merchant payment accounts**: a business connects its own gateway with a form described by `GET /sedra/app/payment-providers`. Credentials are encrypted and write-only. Sandbox only; Tap Payments, BENEFIT and CrediMax are listed as planned. See [Payments](/build/payments/).

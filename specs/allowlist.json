@@ -1,0 +1,152 @@
+{
+  "_comment": "PUBLIC API ALLOWLIST. Reviewed list of operations that may appear on developers.sedra.one. New backend operations are held back until added here in a reviewed pull request. Excluded on purpose (storefront): Medusa /store/product-categories, /store/collections and /store/orders (list) are platform-wide in Sedra's multi-business setup; use the Sedra store extensions instead.",
+  "agent": [
+    "approvals_list",
+    "catalog_categories_create",
+    "catalog_categories_list",
+    "catalog_prices_bulk_update",
+    "catalog_products_create",
+    "catalog_products_delete",
+    "catalog_products_get",
+    "catalog_products_search",
+    "catalog_products_update",
+    "customers_list",
+    "devices_config_update",
+    "devices_list",
+    "devices_vends_list",
+    "inventory_levels_list",
+    "inventory_levels_set",
+    "inventory_stock_locations_list",
+    "jobs_status",
+    "marketplace_payouts_summary",
+    "marketplace_vendor_orders_list",
+    "marketplace_vendors_list",
+    "marketplace_vendors_set_commission",
+    "marketplace_vendors_set_status",
+    "operations_audit_log",
+    "operations_failed",
+    "orders_fulfillment_create",
+    "orders_get",
+    "orders_list",
+    "orders_refund",
+    "platform_capabilities",
+    "platform_whoami",
+    "promotions_create",
+    "promotions_list",
+    "promotions_set_status",
+    "reports_compare_businesses",
+    "reports_daily_briefing",
+    "reports_inventory",
+    "reports_sales_summary",
+    "storefront_content_get",
+    "storefront_content_update",
+    "tenant_config_get",
+    "tenants_list"
+  ],
+  "storefront": [
+    {
+      "method": "post",
+      "path": "/auth/customer/{auth_provider}"
+    },
+    {
+      "method": "post",
+      "path": "/auth/customer/{auth_provider}/register"
+    },
+    {
+      "method": "get",
+      "path": "/store/products"
+    },
+    {
+      "method": "get",
+      "path": "/store/products/{id}"
+    },
+    {
+      "method": "get",
+      "path": "/store/regions"
+    },
+    {
+      "method": "get",
+      "path": "/store/regions/{id}"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts"
+    },
+    {
+      "method": "get",
+      "path": "/store/carts/{id}"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts/{id}"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts/{id}/line-items"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts/{id}/line-items/{line_id}"
+    },
+    {
+      "method": "delete",
+      "path": "/store/carts/{id}/line-items/{line_id}"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts/{id}/promotions"
+    },
+    {
+      "method": "delete",
+      "path": "/store/carts/{id}/promotions"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts/{id}/shipping-methods"
+    },
+    {
+      "method": "post",
+      "path": "/store/carts/{id}/complete"
+    },
+    {
+      "method": "get",
+      "path": "/store/shipping-options"
+    },
+    {
+      "method": "post",
+      "path": "/store/payment-collections"
+    },
+    {
+      "method": "post",
+      "path": "/store/payment-collections/{id}/payment-sessions"
+    },
+    {
+      "method": "get",
+      "path": "/store/payment-providers"
+    },
+    {
+      "method": "post",
+      "path": "/store/customers"
+    },
+    {
+      "method": "get",
+      "path": "/store/customers/me"
+    },
+    {
+      "method": "post",
+      "path": "/store/customers/me"
+    },
+    {
+      "method": "get",
+      "path": "/store/customers/me/addresses"
+    },
+    {
+      "method": "post",
+      "path": "/store/customers/me/addresses"
+    },
+    {
+      "method": "get",
+      "path": "/store/orders/{id}"
+    }
+  ]
+}

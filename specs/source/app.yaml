@@ -1,0 +1,316 @@
+openapi: 3.1.0
+info:
+  title: Sedra App API
+  version: 1.0.0
+  description: |
+    **First-party API for Sedra's own apps** (the native Apple app). Third-party
+    integrations should use the Agent API. Covers Sign in with Apple/Google, the
+    seller waiting list, invitations, approvals and push registration. Business
+    operations go through `POST /invoke/{capability}`, which runs the same governed
+    operations documented in the Agent API.
+servers:
+  - { url: https://api.sedra.one/foulad/app, description: "Development (demo data, sandbox payments)" }
+security: [{ app_session: [] }]
+tags:
+  - { name: Authentication, description: Exchange an Apple or Google identity token for a Sedra session. }
+  - { name: Account, description: "Who am I, which experience to show, invitations, push." }
+  - { name: Waiting list, description: Apply to sell on Sedra (own store or marketplace vendor). }
+  - { name: Operations, description: Run governed business operations and decide approvals. }
+paths:
+  /auth/apple:
+    post:
+      operationId: app_auth_apple
+      tags: [Authentication]
+      summary: Sign in with Apple
+      description: Send the identity token and the **raw** nonce (Apple receives SHA-256(nonce)). Returns a 30-minute access token and a rotating refresh token. Links accounts only by provider-verified email.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identity_token, nonce]
+              properties:
+                identity_token: { type: string, minLength: 20, maxLength: 8000 }
+                nonce: { type: string, minLength: 16, maxLength: 200, description: Raw nonce }
+                full_name: { type: string, maxLength: 120, description: Only available on first Apple sign-in }
+                device_name: { type: string, maxLength: 80 }
+      responses:
+        "200": { $ref: "#/components/responses/Tokens" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "409": { description: Sign in with Apple not configured on the server, content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+  /auth/google:
+    post:
+      operationId: app_auth_google
+      tags: [Authentication]
+      summary: Sign in with Google
+      description: Send the Google ID token (GoogleSignIn-iOS `user.idToken.tokenString`).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id_token]
+              properties:
+                id_token: { type: string, minLength: 20, maxLength: 8000 }
+                nonce: { type: string, maxLength: 200 }
+                device_name: { type: string, maxLength: 80 }
+      responses:
+        "200": { $ref: "#/components/responses/Tokens" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+  /auth/refresh:
+    post:
+      operationId: app_auth_refresh
+      tags: [Authentication]
+      summary: Rotate the session
+      description: Returns new tokens; the old refresh token stops working. Presenting an already-rotated refresh token revokes the whole session (theft detection), so sign in again.
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [refresh_token], properties: { refresh_token: { type: string } } } } }
+      responses:
+        "200": { $ref: "#/components/responses/Tokens" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /auth/logout:
+    post:
+      operationId: app_auth_logout
+      tags: [Authentication]
+      summary: Sign out this device
+      responses:
+        "200": { description: Session revoked, content: { application/json: { schema: { type: object, properties: { signed_out: { type: boolean } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /me:
+    get:
+      operationId: app_me
+      tags: [Account]
+      summary: Who am I
+      description: "`experience` tells the app which home to show: `super_admin`, `merchant` (own businesses or marketplace vendor seats) or `applicant` (waiting-list flow)."
+      responses:
+        "200": { description: Account, content: { application/json: { schema: { $ref: "#/components/schemas/Me" } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /invitations/redeem:
+    post:
+      operationId: app_redeem_invitation
+      tags: [Account]
+      summary: Join a business with an invite code
+      description: Codes look like `SDR-XXXX-XXXX` (legacy `FOS-…` accepted). Email invitations are accepted automatically on sign-in with a verified matching email.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string, pattern: "^(FOS|SDR)-[A-Z0-9]{4}-[A-Z0-9]{4}$" } } } } }
+      responses:
+        "200": { description: Joined, content: { application/json: { schema: { type: object, properties: { joined: { type: object, properties: { tenant_id: { type: string }, vendor_id: { type: [string, "null"] }, role: { type: string } } }, me: { $ref: "#/components/schemas/Me" } } } } } }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /push/register:
+    post:
+      operationId: app_push_register
+      tags: [Account]
+      summary: Register an APNs device token
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string, pattern: "^[0-9a-fA-F]{32,200}$" }, environment: { type: string, enum: [sandbox, production], default: production }, app_version: { type: string, maxLength: 40 } } } } }
+      responses:
+        "200": { description: Registered, content: { application/json: { schema: { type: object, properties: { registered: { type: boolean }, id: { type: string } } } } } }
+  /push/unregister:
+    post:
+      operationId: app_push_unregister
+      tags: [Account]
+      summary: Stop push to a device token
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } }
+      responses:
+        "200": { description: Done, content: { application/json: { schema: { type: object, properties: { unregistered: { type: boolean } } } } } }
+  /marketplaces:
+    get:
+      operationId: app_marketplaces
+      tags: [Waiting list]
+      summary: Marketplaces accepting vendors
+      responses:
+        "200": { description: Marketplaces, content: { application/json: { schema: { type: object, properties: { marketplaces: { type: array, items: { type: object, properties: { tenant_id: { type: string }, handle: { type: string }, name: { type: string }, description: { type: [object, "null"] }, primary_color: { type: [string, "null"] } } } } } } } } }
+  /applications:
+    get:
+      operationId: app_my_applications
+      tags: [Waiting list]
+      summary: My applications
+      responses:
+        "200": { description: Applications and queue size, content: { application/json: { schema: { type: object, properties: { applications: { type: array, items: { $ref: "#/components/schemas/Application" } }, pending_in_queue: { type: integer } } } } } }
+    post:
+      operationId: app_apply
+      tags: [Waiting list]
+      summary: Apply to sell on Sedra
+      description: "`own_store` = your own brand and storefront (a). `marketplace_vendor` = sell inside a marketplace (b); set `marketplace`. One pending application per person."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [kind, business_name]
+              properties:
+                kind: { type: string, enum: [own_store, marketplace_vendor] }
+                marketplace: { type: string, maxLength: 80, description: Marketplace handle or id (required for marketplace_vendor) }
+                business_name: { type: string, minLength: 2, maxLength: 120 }
+                business_name_ar: { type: string, maxLength: 120 }
+                category: { type: string, maxLength: 80 }
+                description: { type: string, maxLength: 2000 }
+                phone: { type: string, pattern: "^\\+?[0-9 ]{6,20}$" }
+                website: { type: string, format: uri, maxLength: 200 }
+                instagram: { type: string, maxLength: 60 }
+                commercial_registration: { type: string, maxLength: 40, description: Bahrain CR number }
+      responses:
+        "200": { description: Application created, content: { application/json: { schema: { type: object, properties: { application: { $ref: "#/components/schemas/Application" } } } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /applications/{id}/withdraw:
+    post:
+      operationId: app_withdraw_application
+      tags: [Waiting list]
+      summary: Withdraw a pending application
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: Withdrawn, content: { application/json: { schema: { type: object, properties: { id: { type: string }, status: { type: string } } } } } }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /capabilities:
+    get:
+      operationId: app_capabilities
+      tags: [Operations]
+      summary: List operations available through invoke
+      description: Same catalog as the Agent API, including app-only (human-only) team operations.
+      responses:
+        "200": { description: Capabilities, content: { application/json: { schema: { type: object, properties: { capabilities: { type: array, items: { type: object } } } } } } }
+  /invoke/{capability}:
+    post:
+      operationId: app_invoke
+      tags: [Operations]
+      summary: Run a business operation as the signed-in person
+      description: Same envelope and rules as the Agent API (`POST /foulad/agent/invoke/{capability}`), executed as a human. Writes need an `idempotency_key`; sensitive operations return **202** with an `approval_id`.
+      parameters: [{ name: capability, in: path, required: true, schema: { type: string, example: reports.daily_briefing } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tenant: { type: string, description: Business handle or id }
+                input: { type: object }
+                idempotency_key: { type: string, minLength: 8, maxLength: 128 }
+                dry_run: { type: boolean }
+                reason: { type: string }
+            example: { tenant: foulad-store, input: {} }
+      responses:
+        "200": { description: "Success, dry run or replay", content: { application/json: { schema: { $ref: "#/components/schemas/InvokeResult" } } } }
+        "202": { description: Pending human approval, content: { application/json: { schema: { $ref: "#/components/schemas/InvokeResult" } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+        "429": { $ref: "#/components/responses/SedraRateLimited" }
+  /approvals:
+    get:
+      operationId: app_approvals
+      tags: [Operations]
+      summary: Approvals I can see
+      parameters: [{ name: status, in: query, schema: { type: string, enum: [pending, approved, rejected, executed, failed, expired], default: pending } }]
+      responses:
+        "200": { description: Approvals, content: { application/json: { schema: { type: object, properties: { approvals: { type: array, items: { $ref: "#/components/schemas/Approval" } } } } } } }
+  /approvals/{id}/decide:
+    post:
+      operationId: app_decide_approval
+      tags: [Operations]
+      summary: Approve or reject a sensitive operation
+      description: Managers and owners only; vendor seats only for their own vendor's requests. Approving executes the original operation.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [decision], properties: { decision: { type: string, enum: [approve, reject] } } } } }
+      responses:
+        "200": { description: Decision recorded, content: { application/json: { schema: { type: object, properties: { id: { type: string }, status: { type: string, enum: [executed, failed, rejected] }, result: { $ref: "#/components/schemas/InvokeResult" } } } } } }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+components:
+  securitySchemes:
+    app_session: { type: http, scheme: bearer, bearerFormat: JWT, description: "Access token from /auth/apple or /auth/google (30 minutes). Refresh with /auth/refresh." }
+  responses:
+    Tokens:
+      description: Session tokens
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [access_token, token_type, expires_in, refresh_token]
+            properties:
+              access_token: { type: string }
+              token_type: { type: string, const: Bearer }
+              expires_in: { type: integer, example: 1800 }
+              refresh_token: { type: string, description: "Opaque, rotates on every refresh" }
+  schemas:
+    Me:
+      type: object
+      properties:
+        user: { type: object, properties: { id: { type: string }, name: { type: [string, "null"] }, email: { type: [string, "null"] } } }
+        status: { type: string, enum: [active, application_pending, application_rejected, no_access] }
+        experience: { type: string, enum: [super_admin, merchant, applicant] }
+        is_super_admin: { type: boolean }
+        businesses:
+          type: array
+          items:
+            type: object
+            properties:
+              tenant_id: { type: string }
+              handle: { type: string }
+              name: { type: string }
+              mode: { type: string, enum: [single, marketplace] }
+              status: { type: string }
+              currency_code: { type: string }
+              role: { type: string, enum: [viewer, operator, manager, owner] }
+              vendor: { type: [object, "null"], description: "Set for marketplace vendor seats", properties: { id: { type: string }, name: { type: string }, name_ar: { type: [string, "null"] }, status: { type: string } } }
+              primary_color: { type: [string, "null"] }
+        application: { type: [object, "null"] }
+        pending_approvals: { type: integer }
+        pending_applications: { type: integer, description: Super admins only }
+    Application:
+      type: object
+      properties:
+        id: { type: string, example: vapp_01H... }
+        kind: { type: string, enum: [own_store, marketplace_vendor] }
+        business_name: { type: string }
+        status: { type: string, enum: [pending, approved, rejected, withdrawn] }
+        created_at: { type: string, format: date-time }
+        decision_note: { type: [string, "null"] }
+    Approval:
+      type: object
+      properties:
+        id: { type: string }
+        tenant_id: { type: string }
+        vendor_id: { type: [string, "null"] }
+        capability: { type: string }
+        status: { type: string }
+        preview: { description: What will change }
+        reason: { type: [string, "null"] }
+        requested_by: { type: string }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        can_decide: { type: boolean }
+    InvokeResult:
+      type: object
+      required: [ok, status, capability]
+      properties:
+        ok: { type: boolean }
+        status: { type: string, enum: [success, dry_run, pending_approval, replayed, error] }
+        capability: { type: string }
+        tenant_id: { type: [string, "null"] }
+        data: { description: Operation result }
+        approval_id: { type: string }
+        error: { $ref: "#/components/schemas/SedraErrorBody" }
+        meta: { type: object, properties: { audit_id: { type: string }, request_id: { type: string }, untrusted_content: { type: boolean }, notice: { type: string } } }

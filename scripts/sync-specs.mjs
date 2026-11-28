@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+/**
+ * Builds the PUBLIC OpenAPI documents in specs/public from authoritative sources:
+ *  - agent.json      live backend  https://api.sedra.one/foulad/openapi  (allowlisted, human-only removed)
+ *  - storefront.json Medusa 2.23.1 official Store spec (allowlisted endpoints) + Sedra store extensions
+ *  - app.json        specs/source/app.yaml   (first-party app API, contract-tested)
+ *  - device.json     specs/source/device.yaml (preview, contract-tested)
+ * Nothing new is published automatically: operations missing from specs/allowlist.json are
+ * reported in specs/sync-report.json and excluded until a reviewer adds them.
+ *
+ *   node scripts/sync-specs.mjs [--offline]   (offline = reuse specs/source/agent-live.json)
+ */
+import fs from "node:fs"
+import { load as yamlLoad } from "js-yaml"
+
+const OFFLINE = process.argv.includes("--offline")
+const AGENT_URL = process.env.SEDRA_OPENAPI_URL || "https://api.sedra.one/foulad/openapi"
+const read = (p) => (p.endsWith(".json") ? JSON.parse(fs.readFileSync(p, "utf8")) : yamlLoad(fs.readFileSync(p, "utf8")))
+const write = (p, o) => fs.writeFileSync(p, JSON.stringify(sortKeys(o), null, 2) + "\n")
+const allow = read("specs/allowlist.json")
+const common = read("specs/source/common.yaml")
+const report = { generated_at: new Date().toISOString(), held_back: {}, removed: {}, counts: {} }
+
+function sortKeys(v) {
+  if (Array.isArray(v)) return v.map(sortKeys)
+  if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])]))
+  return v
+}
+
+/** Collects every #/components/... reference reachable from `node` in `doc`. */
+function collectRefs(doc, node, acc = new Set()) {
+  if (Array.isArray(node)) node.forEach((n) => collectRefs(doc, n, acc))
+  else if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === "$ref" && typeof v === "string" && v.startsWith("#/components/")) {
+        const [, , type, name] = v.split("/")
+        const key = `${type}/${name}`
+        if (!acc.has(key)) {
+          acc.add(key)
+          collectRefs(doc, doc.components?.[type]?.[name], acc)
+        }
+      } else collectRefs(doc, v, acc)
+    }
+  }
+  return acc
+}
+
+function mergeComponents(target, ...sources) {
+  target.components ??= {}
+  for (const s of sources) for (const [type, items] of Object.entries(s.components ?? {})) target.components[type] = { ...(target.components[type] ?? {}), ...items }
+  return target
+}
+
+const SERVERS = [{ url: "https://api.sedra.one", description: "Development environment (demo data, sandbox payments)" }]
+
+/* ---------------- Agent API ---------------- */
+async function agent() {
+  let live
+  if (OFFLINE) live = read("specs/source/agent-live.json")
+  else {
+    const r = await fetch(AGENT_URL)
+    if (!r.ok) throw new Error(`Agent OpenAPI fetch failed: ${r.status}`)
+    live = await r.json()
+    write("specs/source/agent-live.json", live)
+  }
+  const approved = new Set(allow.agent)
+  const paths = {}
+  const seen = new Set()
+  for (const [p, item] of Object.entries(live.paths)) {
+    const op = item.post
+    if (!op) continue
+    seen.add(op.operationId)
+    if (op["x-sedra-human-only"]) continue // app-only, never public
+    if (!approved.has(op.operationId)) { (report.held_back.agent ??= []).push(op.operationId); continue }
+    op.description = String(op.description ?? "").replace(/\n\nScope: .*$/s, "")
+    op.security = [{ sedra_api_key: [] }]
+    op.responses = {
+      "200": op.responses["200"], "202": op.responses["202"],
+      "400": { $ref: "#/components/responses/SedraBadRequest" }, "401": { $ref: "#/components/responses/SedraUnauthorized" },
+      "403": { $ref: "#/components/responses/SedraForbidden" }, "404": { $ref: "#/components/responses/SedraNotFound" },
+      "409": { $ref: "#/components/responses/SedraConflict" }, "429": { $ref: "#/components/responses/SedraRateLimited" },
+    }
+    if (op["x-sedra-action"] === "read") delete op.responses["202"], delete op.responses["409"]
+    paths[p] = { post: op }
+  }
+  report.removed.agent = allow.agent.filter((id) => !seen.has(id))
+  const tags = [...new Set(Object.values(paths).map((p) => p.post.tags[0]))].sort()
+  const TAG_TEXT = {
+    platform: "Discover your identity and the operations you may use.", tenants: "Businesses this credential may operate.", tenant: "Business configuration.",
+    catalog: "Products, prices and categories.", inventory: "Stock levels and locations.", orders: "Orders, fulfilment and refunds.", customers: "Customers (masked contact details).",
+    promotions: "Discount codes.", reports: "Sales, inventory and daily briefings.", storefront: "Storefront content and theme tokens.", marketplace: "Marketplace vendors, vendor orders and payouts.",
+    devices: "Vending machines and kiosks (read and business configuration only).", approvals: "Sensitive operations awaiting human approval.", operations: "Audit log and failed operations.", jobs: "Background job health.",
+  }
+  const doc = {
+    openapi: "3.1.0",
+    info: {
+      title: "Sedra Agent API",
+      version: live.info?.version ?? "0.1.0",
+      description: "Governed business operations for **merchant integrations and AI assistants** (the same operations power Sedra's MCP server). Every call is authorized by credential scope and business role, validated, rate-limited and audited. Writes need an `idempotency_key`; sensitive operations only create an approval request.",
+      "x-sedra-source": AGENT_URL,
+    },
+    servers: SERVERS,
+    security: [{ sedra_api_key: [] }],
+    tags: tags.map((t) => ({ name: t, description: TAG_TEXT[t] ?? "" })),
+    paths,
+    components: {
+      securitySchemes: { sedra_api_key: { type: "http", scheme: "bearer", description: "Sedra API credential: `sdr_ai_…` (AI assistants) or `sdr_int_…` (integrations). Legacy `fos_` credentials remain valid." } },
+      schemas: { InvokeResult: live.components.schemas.InvokeResult },
+    },
+  }
+  mergeComponents(doc, common)
+  report.counts.agent = Object.keys(paths).length
+  return doc
+}
+
+/* ---------------- Storefront API ---------------- */
+function storefront() {
+  const medusa = read("specs/source/medusa-store-2.23.1.yaml")
+  const ext = read("specs/source/storefront-sedra.yaml")
+  const paths = {}
+  for (const { method, path } of allow.storefront) {
+    const op = medusa.paths?.[path]?.[method]
+    if (!op) { (report.removed.storefront ??= []).push(`${method} ${path}`); continue }
+    const o = structuredClone(op)
+    const needsCustomer = JSON.stringify(o.security ?? []).includes("jwt_token") || JSON.stringify(o.security ?? []).includes("cookie_auth")
+    if (path.startsWith("/store/")) o.security = needsCustomer ? [{ publishable_key: [], customer_bearer: [] }] : [{ publishable_key: [] }]
+    else o.security = []
+    o["x-sedra-upstream"] = "medusa@2.23.1"
+    delete o["x-codeSamples"]
+    paths[path] = { ...(paths[path] ?? {}), [method]: o }
+    if (medusa.paths[path].parameters) paths[path].parameters = medusa.paths[path].parameters
+  }
+  for (const [p, item] of Object.entries(ext.paths)) paths[p] = item
+  const usedTags = new Set(Object.values(paths).flatMap((it) => Object.values(it).flatMap((o) => (o && o.tags) || [])))
+  const tagObjs = (medusa.tags ?? []).filter((t) => usedTags.has(t.name))
+  const refs = collectRefs(medusa, [paths, tagObjs])
+  const components = {}
+  for (const key of refs) {
+    const [type, name] = key.split("/")
+    if (medusa.components?.[type]?.[name]) (components[type] ??= {})[name] = medusa.components[type][name]
+  }
+  const doc = {
+    openapi: "3.1.0",
+    info: {
+      title: "Sedra Storefront API",
+      version: "2.23.1",
+      description: "Everything a custom storefront or shopping app needs: products, carts, checkout, customers and orders. Built on the **official Medusa 2.23.1 Store API** (an allowlisted subset that is safe for multi-business use) plus Sedra store extensions. Every `/store` request needs your storefront's publishable key in `x-publishable-api-key`; it selects the business.",
+      "x-sedra-upstream": "https://github.com/medusajs/medusa/blob/v2.23.1/www/apps/api-reference/specs/store/openapi.full.yaml",
+    },
+    servers: SERVERS,
+    security: [{ publishable_key: [] }],
+    tags: [...tagObjs, { name: "Sedra store", description: "Sedra extensions: tenant-scoped configuration, categories and order history." }],
+    paths,
+    components: {
+      ...components,
+      securitySchemes: {
+        publishable_key: { type: "apiKey", in: "header", name: "x-publishable-api-key", description: "Public storefront key (pk_…). Identifies the business; not a secret." },
+        customer_bearer: { type: "http", scheme: "bearer", description: "Customer JWT from POST /auth/customer/emailpass" },
+      },
+    },
+  }
+  mergeComponents(doc, common, ext)
+  report.counts.storefront = Object.values(paths).reduce((n, it) => n + Object.keys(it).filter((k) => k !== "parameters").length, 0)
+  return doc
+}
+
+function handwritten(file, internalPrefixes = []) {
+  const src = read(file)
+  for (const p of Object.keys(src.paths)) if (internalPrefixes.some((x) => p.startsWith(x))) delete src.paths[p]
+  mergeComponents(src, common)
+  report.counts[file.split("/").pop().replace(".yaml", "")] = Object.values(src.paths).reduce((n, it) => n + Object.keys(it).length, 0)
+  return src
+}
+
+const out = {
+  agent: await agent(),
+  storefront: storefront(),
+  app: handwritten("specs/source/app.yaml", ["/admin", "/auth/dev"]),
+  device: handwritten("specs/source/device.yaml"),
+}
+fs.mkdirSync("specs/public", { recursive: true })
+for (const [k, v] of Object.entries(out)) write(`specs/public/${k}.json`, v)
+write("specs/sync-report.json", report)
+console.log(JSON.stringify(report.counts), report.held_back.agent?.length ? `HELD BACK (not in allowlist): ${report.held_back.agent.join(", ")}` : "nothing held back", report.removed.agent?.length ? `REMOVED upstream: ${report.removed.agent}` : "")

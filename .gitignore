@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+public/openapi/
+public/mcp/
+public/vendor/
+src/content/docs/ai/mcp-tools.mdx

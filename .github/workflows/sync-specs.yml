@@ -1,0 +1,36 @@
+name: sync-specs
+# Pulls the live backend contract daily. Changes arrive as a pull request for human review:
+# new backend operations are held back by specs/allowlist.json and listed in specs/sync-report.json.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run sync:specs
+      - name: Open pull request if contracts changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- specs/public specs/source/agent-live.json && { echo "No contract changes"; exit 0; }
+          BR=sync/specs-$(date -u +%Y%m%d)
+          git config user.name "sedra-docs-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add specs
+          git commit -m "chore(specs): sync contracts from api.sedra.one"
+          git push -f origin "$BR"
+          HELD=$(node -e 'const r=require("./specs/sync-report.json");console.log((r.held_back.agent||[]).join(", ")||"none")')
+          gh pr create --head "$BR" --title "Sync API contracts $(date -u +%F)" --body "Automated contract sync from the live backend.
+
+          Held back (not in allowlist, NOT published): $HELD
+
+          Review specs/sync-report.json. To publish a held-back operation, add it to specs/allowlist.json in this PR and update the guides." || echo "PR already open"

@@ -1,0 +1,36 @@
+{
+  "name": "sedra-developers-by-foulad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sedra Developer Portal (developers.sedra.one): guides, Scalar API reference, MCP docs, llms.txt.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "npm@11.19.1",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "sync:specs": "node scripts/sync-specs.mjs",
+    "generate": "node scripts/generate.mjs",
+    "dev": "npm run generate && astro dev",
+    "build": "npm run generate && astro build && node scripts/postbuild.mjs",
+    "preview": "wrangler dev",
+    "lint:specs": "redocly lint --config redocly.yaml",
+    "test": "node --test tests/*.test.mjs",
+    "test:contracts": "node --test tests/contracts/*.test.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "@scalar/api-reference": "1.85.0",
+    "astro": "7.4.13",
+    "starlight-llms-txt": "0.12.0"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.84.0",
+    "js-yaml": "5.5.0",
+    "typescript": "5.9.3",
+    "wrangler": "4.169.0"
+  }
+}

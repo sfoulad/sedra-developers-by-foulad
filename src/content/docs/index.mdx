@@ -1,0 +1,61 @@
+---
+title: Build on Sedra
+description: APIs, MCP and guides for building storefronts, apps, integrations and AI assistants on Sedra by Foulad.
+template: splash
+hero:
+  title: Build on Sedra
+  tagline: One commerce platform for many businesses. Use public APIs, a native Apple app and an MCP server for AI assistants, all governed by the same rules.
+  image:
+    file: ../../assets/sedra-icon.png
+    alt: Sedra
+  actions:
+    - text: Get started
+      link: /start/getting-started/
+      variant: primary
+    - text: API reference
+      link: /reference/storefront/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Aside } from "@astrojs/starlight/components"
+
+<Aside type="caution" title="Development environment">
+`api.sedra.one` runs demo businesses with **sandbox payments only**. No real money moves. Some APIs are marked **preview**. See [Status and limitations](/platform/status/).
+</Aside>
+
+## Choose your entry point
+
+<CardGrid>
+  <LinkCard title="Storefront API" href="/reference/storefront/" description="Build a website or shopping app for one business: products, carts, checkout, customers, orders. Uses a public publishable key." />
+  <LinkCard title="Merchant Agent API" href="/reference/agent/" description="Operate a business from your server or integration: catalog, stock, orders, promotions, reports. Governed, audited, approval-gated." />
+  <LinkCard title="MCP for AI assistants" href="/ai/mcp/" description="Connect Claude, ChatGPT or any MCP client to run a business with natural language. Same rules as the Agent API." />
+  <LinkCard title="Sedra App API" href="/reference/app/" description="The contract the first-party Sedra Apple app uses: sign in with Apple or Google, seller waiting list, approvals, push." />
+  <LinkCard title="Device API (preview)" href="/reference/device/" description="Vending machines and kiosks: catalog sync, vend, dispense confirmation, telemetry. Simulated only." />
+  <LinkCard title="Docs for AI" href="/ai/llms/" description="llms.txt, full-text export, OpenAPI contracts and MCP tool schemas for coding assistants." />
+</CardGrid>
+
+## How Sedra fits together
+
+<CardGrid>
+  <Card title="Many businesses, one platform" icon="seti:folder">
+    Every business (a **tenant**) has its own catalog, stock, customers' order history, promotions and storefront. Every API call is checked against the business it belongs to. Learn more in [multi-tenancy](/start/multi-tenancy/).
+  </Card>
+  <Card title="Own store or marketplace vendor" icon="seti:shopify">
+    A seller can run its **own store**, or sell as a **vendor** inside a marketplace such as Foulad Market, with commission and payout reporting.
+  </Card>
+  <Card title="Governed operations" icon="approve-check">
+    Integrations and AI assistants call named **capabilities**, never raw database access. Each call is scoped, role-checked, validated, rate-limited and audited. Sensitive actions wait for a person to approve them.
+  </Card>
+  <Card title="Built on Medusa" icon="seti:config">
+    Sedra runs on the open-source [Medusa](https://medusajs.com) 2.23.1 commerce engine. The Storefront API is a reviewed subset of the official Medusa Store API plus Sedra extensions.
+  </Card>
+</CardGrid>
+
+## Base URLs
+
+| Surface | URL |
+| --- | --- |
+| REST APIs | `https://api.sedra.one` |
+| MCP server | `https://mcp.sedra.one/mcp` |
+| OpenAPI contracts | [`/openapi/index.json`](/openapi/index.json) |
+| Developer portal | `https://developers.sedra.one` |

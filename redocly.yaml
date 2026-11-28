@@ -1,0 +1,13 @@
+extends:
+  - recommended
+apis:
+  agent: { root: specs/public/agent.json }
+  storefront: { root: specs/public/storefront.json }
+  app: { root: specs/public/app.json }
+  device: { root: specs/public/device.json }
+rules:
+  info-license: off
+  operation-4xx-response: warn
+  no-unused-components: off
+  security-defined: error
+  no-server-example.com: error

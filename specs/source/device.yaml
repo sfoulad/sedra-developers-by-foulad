@@ -1,0 +1,144 @@
+openapi: 3.1.0
+info:
+  title: Sedra Device API (Preview)
+  version: 0.9.0
+  description: |
+    **Preview.** For vending machines, kiosks and POS devices (e.g. Foulad ATM).
+    Implemented and tested with a software simulator; **no physical hardware has been
+    certified yet**. Each device belongs to one business, has its own sales channel and
+    stock location, and is issued a secret by the business owner.
+
+    Every request needs `Authorization: Bearer sdr_dev_…` (legacy `fos_dev_…`) and
+    `X-Device-Timestamp` (Unix ms, ±5 min). State-changing requests also need a unique
+    `X-Device-Nonce` (16–64 chars); reusing one returns 409.
+
+    Safety: the platform records intents and confirmations only. It never actuates
+    hardware; dispensing and interlocks stay on the device.
+servers:
+  - { url: https://api.sedra.one/foulad/devices, description: "Development (demo data, sandbox payments)" }
+security: [{ device_token: [] }]
+tags:
+  - { name: Catalog, description: "Prices, availability and configuration for this machine." }
+  - { name: Vending, description: "Select → pay → dispense (or fail) lifecycle." }
+  - { name: Operations, description: Telemetry and stock reconciliation. }
+components:
+  securitySchemes:
+    device_token: { type: http, scheme: bearer, description: "Device secret sdr_dev_… issued once at registration" }
+  parameters:
+    Timestamp: { name: X-Device-Timestamp, in: header, required: true, schema: { type: string, example: "1764331200000" }, description: Unix time in ms (±5 minutes) }
+    Nonce: { name: X-Device-Nonce, in: header, required: true, schema: { type: string, minLength: 16, maxLength: 64 }, description: Unique per state-changing request }
+    VendId: { name: id, in: path, required: true, schema: { type: string, example: vend_01H... } }
+  schemas:
+    Vend:
+      type: object
+      properties:
+        vend_id: { type: string }
+        order_id: { type: string }
+        status: { type: string, enum: [created, paid, dispensed, dispense_failed, refunded] }
+        amount: { type: number }
+        currency_code: { type: string, example: bhd }
+        instruction: { type: string, example: dispense }
+        detail: { type: string }
+paths:
+  /catalog:
+    get:
+      operationId: device_catalog
+      tags: [Catalog]
+      summary: Price and availability sync
+      description: Published products with stock available at this machine and BHD prices.
+      parameters: [{ $ref: "#/components/parameters/Timestamp" }]
+      responses:
+        "200":
+          description: Catalog
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  device: { type: string, example: FATM-001 }
+                  currency_code: { type: string }
+                  synced_at: { type: string, format: date-time }
+                  items: { type: array, items: { type: object, properties: { variant_id: { type: string }, sku: { type: string }, title: { type: string }, title_ar: { type: [string, "null"] }, variant: { type: string }, price: { type: number }, currency_code: { type: string }, available: { type: integer } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /config:
+    get:
+      operationId: device_config
+      tags: [Catalog]
+      summary: Remote business configuration
+      description: Display message and maintenance status. Never hardware control.
+      parameters: [{ $ref: "#/components/parameters/Timestamp" }]
+      responses:
+        "200": { description: Config, content: { application/json: { schema: { type: object, properties: { code: { type: string }, status: { type: string, enum: [active, maintenance, disabled] }, display_message: { type: [object, "null"] }, timezone: { type: string } } } } } }
+  /vends:
+    post:
+      operationId: device_vend_start
+      tags: [Vending]
+      summary: Start a vend
+      description: Validates machine stock and opens a cart with a payment session.
+      parameters: [{ $ref: "#/components/parameters/Timestamp" }, { $ref: "#/components/parameters/Nonce" }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, minItems: 1, maxItems: 5, items: { type: object, required: [variant_id, quantity], properties: { variant_id: { type: string }, quantity: { type: integer, minimum: 1, maximum: 10 } } } }, sandbox_scenario: { type: string, enum: [success, decline] } } } } }
+      responses:
+        "200": { description: Vend created, content: { application/json: { schema: { $ref: "#/components/schemas/Vend" } } } }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /vends/{id}/payment:
+    post:
+      operationId: device_vend_payment
+      tags: [Vending]
+      summary: Confirm payment
+      description: The machine's terminal approved; authorizes and creates the order. Payment is **not captured** yet.
+      parameters: [{ $ref: "#/components/parameters/VendId" }, { $ref: "#/components/parameters/Timestamp" }, { $ref: "#/components/parameters/Nonce" }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [payment_reference], properties: { payment_reference: { type: string, maxLength: 128 } } } } }
+      responses:
+        "200": { description: Paid; dispense now, content: { application/json: { schema: { $ref: "#/components/schemas/Vend" } } } }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /vends/{id}/dispensed:
+    post:
+      operationId: device_vend_dispensed
+      tags: [Vending]
+      summary: Confirm dispensing
+      description: Fulfils from the machine's stock location, then captures the payment.
+      parameters: [{ $ref: "#/components/parameters/VendId" }, { $ref: "#/components/parameters/Timestamp" }, { $ref: "#/components/parameters/Nonce" }]
+      responses:
+        "200": { description: Dispensed and captured, content: { application/json: { schema: { $ref: "#/components/schemas/Vend" } } } }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /vends/{id}/failed:
+    post:
+      operationId: device_vend_failed
+      tags: [Vending]
+      summary: Report a failed dispense
+      description: Cancels the order, voiding the uncaptured authorization and releasing the stock reservation. The customer is not charged.
+      parameters: [{ $ref: "#/components/parameters/VendId" }, { $ref: "#/components/parameters/Timestamp" }, { $ref: "#/components/parameters/Nonce" }]
+      requestBody:
+        content: { application/json: { schema: { type: object, properties: { reason: { type: string, maxLength: 200, example: motor_jam } } } } }
+      responses:
+        "200": { description: Voided, content: { application/json: { schema: { $ref: "#/components/schemas/Vend" } } } }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /telemetry:
+    post:
+      operationId: device_telemetry
+      tags: [Operations]
+      summary: Report health and maintenance status
+      parameters: [{ $ref: "#/components/parameters/Timestamp" }, { $ref: "#/components/parameters/Nonce" }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: false, properties: { temperature_c: { type: number, minimum: -40, maximum: 90 }, door_open: { type: boolean }, power: { type: string, enum: [mains, battery] }, error_codes: { type: array, maxItems: 20, items: { type: string, maxLength: 32 } }, firmware: { type: string, maxLength: 40 }, maintenance_requested: { type: boolean } } } } }
+      responses:
+        "200": { description: Accepted, content: { application/json: { schema: { type: object, properties: { accepted: { type: boolean } } } } } }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /reconcile:
+    post:
+      operationId: device_reconcile
+      tags: [Operations]
+      summary: Reconcile physical stock
+      description: Sets platform stock at this machine to the counted values and reports discrepancies.
+      parameters: [{ $ref: "#/components/parameters/Timestamp" }, { $ref: "#/components/parameters/Nonce" }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [counts], properties: { counts: { type: array, minItems: 1, maxItems: 200, items: { type: object, required: [variant_id, quantity], properties: { variant_id: { type: string }, quantity: { type: integer, minimum: 0, maximum: 10000 } } } } } } } }
+      responses:
+        "200": { description: Reconciled, content: { application/json: { schema: { type: object, properties: { reconciled: { type: integer }, discrepancies: { type: array, items: { type: object, properties: { variant_id: { type: string }, recorded: { type: integer }, counted: { type: integer }, delta: { type: integer } } } } } } } } }

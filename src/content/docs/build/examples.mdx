@@ -1,0 +1,57 @@
+---
+title: Code examples
+description: Tested examples in cURL, TypeScript, Python and Swift. No SDK required.
+---
+
+import { Tabs, TabItem, Aside } from "@astrojs/starlight/components"
+import { Code } from "@astrojs/starlight/components"
+import curlStore from "../../../../examples/curl/storefront.sh?raw"
+import curlAgent from "../../../../examples/curl/agent.sh?raw"
+import tsStore from "../../../../examples/typescript/storefront.mjs?raw"
+import tsAgent from "../../../../examples/typescript/agent.mjs?raw"
+import pyStore from "../../../../examples/python/storefront.py?raw"
+import pyAgent from "../../../../examples/python/agent.py?raw"
+import swiftStore from "../../../../examples/swift/Storefront.swift?raw"
+
+Each example is a file in [`examples/`](https://github.com/sfoulad/sedra-developers-by-foulad/tree/main/examples), and CI runs it against the live development API. If the API changes in a way that breaks an example, the docs build fails.
+
+## Storefront: read the business and list products
+
+Uses the public demo publishable key. Safe to run anywhere.
+
+<Tabs syncKey="lang">
+  <TabItem label="cURL"><Code code={curlStore} lang="bash" title="examples/curl/storefront.sh" /></TabItem>
+  <TabItem label="TypeScript"><Code code={tsStore} lang="js" title="examples/typescript/storefront.mjs" /></TabItem>
+  <TabItem label="Python"><Code code={pyStore} lang="python" title="examples/python/storefront.py" /></TabItem>
+  <TabItem label="Swift"><Code code={swiftStore} lang="swift" title="examples/swift/Storefront.swift" /></TabItem>
+</Tabs>
+
+Expected output:
+
+```text
+Foulad Store
+- GaN Charger 65W: 12.500 BHD
+- Power Bank 20,000 mAh: 15.750 BHD
+- USB-C Cable 2 m: 3.250 BHD
+```
+
+## Merchant Agent API: who am I, and search products
+
+<Aside type="danger" title="Server-side only">
+These examples need an `sdr_int_` or `sdr_ai_` credential in `SEDRA_API_KEY`. Run them on a server or your own machine. Never ship the credential in an app or website.
+</Aside>
+
+<Tabs syncKey="lang">
+  <TabItem label="cURL"><Code code={curlAgent} lang="bash" title="examples/curl/agent.sh" /></TabItem>
+  <TabItem label="TypeScript"><Code code={tsAgent} lang="js" title="examples/typescript/agent.mjs" /></TabItem>
+  <TabItem label="Python"><Code code={pyAgent} lang="python" title="examples/python/agent.py" /></TabItem>
+</Tabs>
+
+## Verification
+
+| Example | cURL | TypeScript (Node 22) | Python 3.9 | Swift 6 (macOS) |
+| --- | --- | --- | --- | --- |
+| Storefront | Tested | Tested | Tested | Tested |
+| Agent (read-only credential) | Tested | Tested | Tested | – |
+
+The Swift example targets iOS 15+ and macOS 12+ and uses only Foundation.

@@ -1,0 +1,48 @@
+---
+// Interactive API reference (Scalar, self-hosted). One page per public API; never mixes audiences.
+import fs from "node:fs"
+export function getStaticPaths() {
+  return [
+    { params: { api: "storefront" }, props: { label: "Storefront API", who: "Custom storefronts and shopping apps. Uses a publishable key, which is safe in browsers." } },
+    { params: { api: "agent" }, props: { label: "Merchant Agent API", who: "Merchant integrations and AI assistants. Uses a server-side credential (sdr_int_ / sdr_ai_). Never put it in a browser or a shopping app." } },
+    { params: { api: "app" }, props: { label: "Sedra App API", who: "First-party Sedra Apple app. Documented for transparency and for the app team; it is not a third-party integration surface." } },
+    { params: { api: "device" }, props: { label: "Device API", who: "Preview. For vending machines and kiosks. Simulated only; not tested on hardware." } },
+  ]
+}
+const { api } = Astro.params
+const { label, who } = Astro.props
+const info = JSON.parse(fs.readFileSync(`specs/public/${api}.json`, "utf8")).info
+const tabs = [["storefront", "Storefront"], ["agent", "Merchant Agent"], ["app", "Sedra App"], ["device", "Device (preview)"]]
+const title = `${label} reference · Sedra Developers`
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={`${label} ${info.version}: interactive reference. ${who}`} />
+    <link rel="canonical" href={`https://developers.sedra.one/reference/${api}/`} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/json" href={`/openapi/${api}.json`} title="OpenAPI (JSON)" />
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" />
+    <link rel="stylesheet" href="/reference/reference.css" />
+  </head>
+  <body>
+    <a class="skip" href="#api">Skip to reference</a>
+    <header class="bar">
+      <a class="brand" href="/"><img class="mark" src="/sedra-icon-512.png" alt="" width="28" height="28" />Sedra Developers</a>
+      <nav aria-label="APIs" class="tabs">
+        {tabs.map(([id, t]) => <a href={`/reference/${id}/`} aria-current={id === api ? "page" : undefined}>{t}</a>)}
+      </nav>
+      <span class="dl"><a href="/">Guides</a> · <a href={`/openapi/${api}.json`}>JSON</a> · <a href={`/openapi/${api}.yaml`}>YAML</a></span>
+    </header>
+    <p class="who"><strong>{label}</strong> {info.version} · {who} <a href="/platform/status/">Status</a></p>
+    <main id="api" data-api={api}></main>
+    <noscript><p class="who">The interactive reference needs JavaScript. Download the contract instead: <a href={`/openapi/${api}.json`}>OpenAPI JSON</a>.</p></noscript>
+    <script is:inline src="/vendor/scalar/standalone.js"></script>
+    <script is:inline src="/reference/init.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# Shared components for hand-authored Sedra specs (merged into each public spec).
+components:
+  schemas:
+    SedraError:
+      type: object
+      description: Every Sedra error has this shape.
+      required: [ok, status, error]
+      properties:
+        ok: { type: boolean, const: false }
+        status: { type: string, const: error }
+        error: { $ref: "#/components/schemas/SedraErrorBody" }
+      example: { ok: false, status: error, error: { code: forbidden, message: "Missing scope catalog:write" } }
+    SedraErrorBody:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [unauthenticated, forbidden, tenant_forbidden, tenant_required, invalid_input, not_found, rate_limited, idempotency_key_required, idempotency_conflict, conflict, internal]
+        message: { type: string }
+        details: { description: "Extra context, e.g. field errors for invalid_input or retry_after_ms for rate_limited" }
+  responses:
+    SedraBadRequest: { description: Invalid input, content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
+    SedraUnauthorized: { description: "Missing, invalid, expired or revoked credentials", content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
+    SedraForbidden: { description: Authenticated but not allowed, content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
+    SedraNotFound: { description: Not found (also returned for items that belong to another business), content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
+    SedraConflict: { description: Invalid state or replayed request, content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }
+    SedraRateLimited: { description: Too many requests, content: { application/json: { schema: { $ref: "#/components/schemas/SedraError" } } } }

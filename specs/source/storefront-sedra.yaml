@@ -1,0 +1,98 @@
+openapi: 3.1.0
+info: { title: Sedra storefront extensions, version: 1.0.0 }
+paths:
+  /store/foulad/tenant:
+    get:
+      operationId: sedra_store_tenant
+      tags: [Sedra store]
+      summary: Get this storefront's business configuration
+      description: Resolves the business from the publishable API key and returns its public configuration (name, locales, currency, region, theme tokens, content). Use it to brand a storefront. Cached privately for 60 s and varies by publishable key.
+      security: [{ publishable_key: [] }]
+      responses:
+        "200":
+          description: Business configuration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tenant:
+                    type: object
+                    properties:
+                      handle: { type: string, example: foulad-store }
+                      name: { type: string, example: Foulad Store }
+                      default_locale: { type: string, enum: [en, ar] }
+                      supported_locales: { type: array, items: { type: string } }
+                      currency_code: { type: string, example: bhd }
+                      timezone: { type: string, example: Asia/Bahrain }
+                      region_id: { type: [string, "null"] }
+                      theme: { type: object, description: "Design tokens: colors{primary,accent,background,surface,text,muted}, radius, font_latin, font_arabic, layout, logo_text{en,ar}" }
+                      content: { type: object, description: "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}" }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/foulad/categories:
+    get:
+      operationId: sedra_store_categories
+      tags: [Sedra store]
+      summary: List this storefront's categories
+      description: Returns only the business's own categories. Use this instead of Medusa's /store/product-categories, which is platform-wide.
+      security: [{ publishable_key: [] }]
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  product_categories:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string, example: pcat_01H... }
+                        name: { type: string }
+                        handle: { type: string }
+                        name_ar: { type: [string, "null"] }
+                        parent_category_id: { type: [string, "null"] }
+        "404": { $ref: "#/components/responses/SedraNotFound" }
+  /store/foulad/orders:
+    get:
+      operationId: sedra_store_my_orders
+      tags: [Sedra store]
+      summary: List the signed-in customer's orders at this storefront
+      description: Order history scoped to this storefront's business. Customer accounts are platform-wide, but order visibility is per storefront.
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orders:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        display_id: { type: integer }
+                        status: { type: string }
+                        created_at: { type: string, format: date-time }
+                        currency_code: { type: string }
+                        total: { type: number, description: "Major units (BHD has 3 decimals)" }
+                        payment_status: { type: string }
+                        fulfillment_status: { type: string }
+                        items: { type: array, items: { type: object, properties: { title: { type: string }, quantity: { type: number }, unit_price: { type: number }, thumbnail: { type: [string, "null"] } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
+  /store/foulad/customers/link:
+    post:
+      operationId: sedra_store_link_customer
+      tags: [Sedra store]
+      summary: Record that the signed-in customer shops at this business
+      description: Idempotent. Call after sign-in or registration so the business sees the customer. Orders placed at the storefront link the customer automatically as well.
+      security: [{ publishable_key: [], customer_bearer: [] }]
+      responses:
+        "200": { description: Linked, content: { application/json: { schema: { type: object, properties: { linked: { type: boolean }, tenant: { type: string } } } } } }
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }

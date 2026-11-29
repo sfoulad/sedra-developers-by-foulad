@@ -54,6 +54,7 @@ export default defineConfig({
           { label: "Themes, websites and domains", slug: "build/themes" },
           { label: "Apple apps (Swift)", slug: "build/apple" },
           { label: "Code examples", slug: "build/examples" },
+          { label: "Customer accounts", slug: "build/customer-accounts" },
           { label: "Payments (sandbox)", slug: "build/payments" },
           { label: "Sales reports", slug: "build/reports" },
           { label: "Webhooks and events", slug: "build/webhooks" },

@@ -3,6 +3,20 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (customer accounts and storefront experience)
+
+- **Sedra customer accounts** (`/sedra/customer/*`): one account for shoppers on every Sedra store.
+  - Passwordless email codes are available once Sedra's email provider is set. Apple and Google sign-in are pending provider configuration.
+  - My Account API: profile, Bahrain-format addresses, orders across stores or per store (payment and delivery status, cancellation and return requests, buy again), reservations, wishlist, marketing consent per store, cart recovery, data export and deletion.
+  - Store sign-in from the central account uses a one-time PKCE code bound to the store; no cookies are shared across domains.
+- **Storefront**:
+  - mobile bottom navigation (Home, Browse, Cart, Account) and a search page;
+  - product page with a swipeable gallery, option chips, sticky Add to cart / Buy now and real delivery and pickup details;
+  - one-page progressive checkout (customer, address or pickup point, eligible payment methods, review), with guest checkout kept;
+  - order confirmation and a central account at `sedra.one/account`.
+- **New store endpoint**: `GET /store/sedra/delivery-options` (enabled delivery options and pickup points).
+- All changes are additive.
+
 ## 2026-11-29 (AI-native merchant experience)
 
 - **Connect Claude** without any key: the Sedra app gives a one-time connect code that you enter on Sedra's sign-in page. See [Connect Claude](/ai/claude/) and [Sedra MCP for merchants](/ai/merchant-guide/).

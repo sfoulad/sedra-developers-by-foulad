@@ -3,6 +3,16 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (offline payments)
+
+- **Offline payments**: cash on delivery, cash at pickup, bank transfer, card terminal and cash in store, for orders and reservations.
+  - The website checkout offers the methods a business enabled. `GET /store/sedra/payment-providers` adds `offline_methods`; pay with `pp_offline_sedra` and session data `{ method }`.
+  - Orders placed this way are unpaid until the business records the money.
+- **New (read)**: `payments_records_list` (the offline payment ledger with balance) and `payments_offline_methods_get`.
+- Recording, confirming, refunding and reversing payments are people-only actions in the Sedra app. AI and integration credentials cannot record money.
+- `orders_get` adds `payment_summary`, `payment_records`, and per-payment `source` and `verification` (`provider_verified` or `manually_recorded`). `paid_total` and `refunded_total` now show the real amounts.
+- All changes are additive.
+
 ## 2026-11-29 (delivery options and pickup points)
 
 - **New**: `delivery_options_list`, `delivery_options_create`, `delivery_options_update` and `delivery_options_delete`. A business manages its delivery fees and pickup points (address, hours, phone, map link) and can switch an option off without removing it.

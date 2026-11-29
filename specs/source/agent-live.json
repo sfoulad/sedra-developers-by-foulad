@@ -2239,7 +2239,7 @@
     },
     "/sedra/agent/invoke/bookings.payment.record": {
       "post": {
-        "description": "Records money received at the location (cash or card terminal) against a booking. People only; does not move money.\n\nScope: `bookings:write`. Min role: `operator`.",
+        "description": "Records money received at the location (cash or card terminal) against a booking. People only; does not move money. Kept for compatibility: payments.record is the general version (any offline method, reference, date, note, receipt).\n\nScope: `bookings:write`. Min role: `operator`.",
         "operationId": "bookings_payment_record",
         "requestBody": {
           "content": {
@@ -8133,6 +8133,1590 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/payments.confirm": {
+      "post": {
+        "description": "Marks a recorded payment as checked (against the bank statement, the cash drawer or the terminal report). It does not change amounts.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "operationId": "payments_confirm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "record_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "record_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Confirm a recorded payment",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "payments.confirm",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "payments_confirm",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.offline_methods.get": {
+      "post": {
+        "description": "The business's offline payment methods (cash on delivery, cash at pickup, bank transfer, card terminal, cash in store): enabled, offered at website checkout, labels, customer instructions and bank details for transfers.\n\nScope: `orders:read`. Min role: `viewer`.",
+        "operationId": "payments_offline_methods_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Offline payment methods",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "payments.offline_methods.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "payments_offline_methods_get",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.offline_methods.set": {
+      "post": {
+        "description": "Turns offline payment methods on or off and sets their labels, customer instructions and bank transfer details. Only enabled methods that fit the chosen delivery option are offered at website checkout. Owners only. Supports dry_run.\n\nScope: `orders:write`. Min role: `owner`.",
+        "operationId": "payments_offline_methods_set",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "methods": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "bank_transfer": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bank": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "account_name": {
+                                        "maxLength": 120,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "bank_name": {
+                                        "maxLength": 80,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "iban": {
+                                        "maxLength": 40,
+                                        "minLength": 15,
+                                        "type": "string"
+                                      },
+                                      "reference_instructions_ar": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "reference_instructions_en": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "swift": {
+                                        "anyOf": [
+                                          {
+                                            "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "bank_name",
+                                      "account_name",
+                                      "iban"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "enabled": {
+                                "type": "boolean"
+                              },
+                              "instructions_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "instructions_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offer_at_checkout": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "card_terminal": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bank": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "account_name": {
+                                        "maxLength": 120,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "bank_name": {
+                                        "maxLength": 80,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "iban": {
+                                        "maxLength": 40,
+                                        "minLength": 15,
+                                        "type": "string"
+                                      },
+                                      "reference_instructions_ar": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "reference_instructions_en": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "swift": {
+                                        "anyOf": [
+                                          {
+                                            "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "bank_name",
+                                      "account_name",
+                                      "iban"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "enabled": {
+                                "type": "boolean"
+                              },
+                              "instructions_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "instructions_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offer_at_checkout": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "cash_at_pickup": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bank": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "account_name": {
+                                        "maxLength": 120,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "bank_name": {
+                                        "maxLength": 80,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "iban": {
+                                        "maxLength": 40,
+                                        "minLength": 15,
+                                        "type": "string"
+                                      },
+                                      "reference_instructions_ar": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "reference_instructions_en": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "swift": {
+                                        "anyOf": [
+                                          {
+                                            "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "bank_name",
+                                      "account_name",
+                                      "iban"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "enabled": {
+                                "type": "boolean"
+                              },
+                              "instructions_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "instructions_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offer_at_checkout": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "cash_in_store": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bank": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "account_name": {
+                                        "maxLength": 120,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "bank_name": {
+                                        "maxLength": 80,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "iban": {
+                                        "maxLength": 40,
+                                        "minLength": 15,
+                                        "type": "string"
+                                      },
+                                      "reference_instructions_ar": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "reference_instructions_en": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "swift": {
+                                        "anyOf": [
+                                          {
+                                            "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "bank_name",
+                                      "account_name",
+                                      "iban"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "enabled": {
+                                "type": "boolean"
+                              },
+                              "instructions_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "instructions_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offer_at_checkout": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "cash_on_delivery": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bank": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "account_name": {
+                                        "maxLength": 120,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "bank_name": {
+                                        "maxLength": 80,
+                                        "minLength": 2,
+                                        "type": "string"
+                                      },
+                                      "iban": {
+                                        "maxLength": 40,
+                                        "minLength": 15,
+                                        "type": "string"
+                                      },
+                                      "reference_instructions_ar": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "reference_instructions_en": {
+                                        "anyOf": [
+                                          {
+                                            "maxLength": 300,
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "swift": {
+                                        "anyOf": [
+                                          {
+                                            "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "bank_name",
+                                      "account_name",
+                                      "iban"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "enabled": {
+                                "type": "boolean"
+                              },
+                              "instructions_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "instructions_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_ar": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "label_en": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 60,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offer_at_checkout": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "methods"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change offline payment methods",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "payments.offline_methods.set",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "payments_offline_methods_set",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.record": {
+      "post": {
+        "description": "Records money received outside an online gateway (cash on delivery, cash at pickup, bank transfer, card terminal, cash in store) against an order or reservation. Full or partial, never more than the outstanding balance. Creates a real capture on the order, so paid and outstanding amounts and reports follow the money recorded. Duplicates are refused (same reference, or the same amount and method within 10 minutes unless allow_duplicate). People only.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "operationId": "payments_record",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "allow_duplicate": {
+                        "type": "boolean"
+                      },
+                      "amount": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 10000000,
+                        "type": "number"
+                      },
+                      "attachment": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "data_base64": {
+                            "maxLength": 2900000,
+                            "minLength": 8,
+                            "type": "string"
+                          },
+                          "filename": {
+                            "maxLength": 120,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "data_base64"
+                        ],
+                        "type": "object"
+                      },
+                      "booking_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "method": {
+                        "enum": [
+                          "cash_on_delivery",
+                          "cash_at_pickup",
+                          "bank_transfer",
+                          "card_terminal",
+                          "cash_in_store"
+                        ],
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "received_at": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "reference": {
+                        "maxLength": 120,
+                        "type": "string"
+                      },
+                      "target": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 3,
+                            "type": "string"
+                          },
+                          "type": {
+                            "enum": [
+                              "order",
+                              "booking"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "id"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "amount",
+                      "method"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record an offline payment",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "payments.record",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "payments_record",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.records.attach": {
+      "post": {
+        "description": "Adds a receipt or proof of payment (PNG, JPEG or PDF, at most 2 MB) to a recorded payment. Kept privately with the business's records.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "operationId": "payments_records_attach",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "attachment": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "data_base64": {
+                            "maxLength": 2900000,
+                            "minLength": 8,
+                            "type": "string"
+                          },
+                          "filename": {
+                            "maxLength": 120,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "data_base64"
+                        ],
+                        "type": "object"
+                      },
+                      "record_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "record_id",
+                      "attachment"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Attach a receipt to a recorded payment",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "payments.records.attach",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "payments_records_attach",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.records.list": {
+      "post": {
+        "description": "Lists recorded offline payments, refunds and reversals of the business, newest first, filtered by order or reservation, method, kind, date (received_at) or unconfirmed. With order_id or booking_id it also returns the balance (total, paid, outstanding, payment_state).\n\nScope: `orders:read`. Min role: `viewer`.",
+        "operationId": "payments_records_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "booking_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "payment",
+                          "refund",
+                          "reversal"
+                        ],
+                        "type": "string"
+                      },
+                      "limit": {
+                        "maximum": 500,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "method": {
+                        "enum": [
+                          "cash_on_delivery",
+                          "cash_at_pickup",
+                          "bank_transfer",
+                          "card_terminal",
+                          "cash_in_store"
+                        ],
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "unconfirmed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Offline payment ledger",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "payments.records.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "payments_records_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.refund_record": {
+      "post": {
+        "description": "Records money given back to a customer outside an online gateway (for example cash returned). Only money that was recorded offline for the order can be refunded this way; gateway payments are refunded with orders.refund. A reason (note) is required. People only.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "operationId": "payments_refund_record",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 10000000,
+                        "type": "number"
+                      },
+                      "booking_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "method": {
+                        "enum": [
+                          "cash_on_delivery",
+                          "cash_at_pickup",
+                          "bank_transfer",
+                          "card_terminal",
+                          "cash_in_store"
+                        ],
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 500,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "received_at": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "reference": {
+                        "maxLength": 120,
+                        "type": "string"
+                      },
+                      "target": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 3,
+                            "type": "string"
+                          },
+                          "type": {
+                            "enum": [
+                              "order",
+                              "booking"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "id"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "amount",
+                      "method",
+                      "note"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record an offline refund",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "payments.refund_record",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "payments_refund_record",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.reverse": {
+      "post": {
+        "description": "Reverses a payment that was recorded by mistake. The original entry stays; a reversal entry with the reason is added and the balance is outstanding again. Reports exclude reversals from both paid and refunds. People only (default: owners).\n\nScope: `orders:write`. Min role: `viewer`.",
+        "operationId": "payments_reverse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "reason": {
+                        "maxLength": 500,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "record_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "record_id",
+                      "reason"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reverse a recorded payment",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "payments.reverse",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "payments_reverse",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/payments.summary": {
       "post": {
         "description": "Customer payments this business received in a period, by currency and provider (authorized, captured, refunded, net). Merchant money, not Sedra revenue; sandbox payments are test data. Default: last 30 days.\n\nScope: `reports:read`. Min role: `manager`.",
@@ -9986,6 +11570,207 @@
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": false,
         "x-sedra-vendor-aware": true
+      }
+    },
+    "/sedra/agent/invoke/team.permissions.list": {
+      "post": {
+        "description": "The business permissions (for example recording offline payments), their default role and each team member's effective permissions.\n\nScope: `platform:read`. Min role: `manager`.",
+        "operationId": "team_permissions_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Team permissions",
+        "tags": [
+          "team"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "team.permissions.list",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "team_permissions_list",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/team.permissions.set": {
+      "post": {
+        "description": "Grants a business permission to a team member, withdraws it, or returns it to the role default (allowed: null). Owners always hold every permission. Owners only.\n\nScope: `platform:read`. Min role: `owner`.",
+        "operationId": "team_permissions_set",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "allowed": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "member_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "permission": {
+                        "enum": [
+                          "payments.record",
+                          "payments.confirm",
+                          "payments.refund_record",
+                          "payments.reverse"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "member_id",
+                      "permission",
+                      "allowed"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Grant or withdraw a permission",
+        "tags": [
+          "team"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "team.permissions.set",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "team_permissions_set",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
       }
     },
     "/sedra/agent/invoke/tenant.config.get": {

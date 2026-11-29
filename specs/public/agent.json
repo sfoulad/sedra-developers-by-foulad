@@ -7800,6 +7800,207 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/payments.offline_methods.get": {
+      "post": {
+        "description": "The business's offline payment methods (cash on delivery, cash at pickup, bank transfer, card terminal, cash in store): enabled, offered at website checkout, labels, customer instructions and bank details for transfers.",
+        "operationId": "payments_offline_methods_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "Offline payment methods",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "payments.offline_methods.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "payments_offline_methods_get",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/payments.records.list": {
+      "post": {
+        "description": "Lists recorded offline payments, refunds and reversals of the business, newest first, filtered by order or reservation, method, kind, date (received_at) or unconfirmed. With order_id or booking_id it also returns the balance (total, paid, outstanding, payment_state).",
+        "operationId": "payments_records_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "booking_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "payment",
+                          "refund",
+                          "reversal"
+                        ],
+                        "type": "string"
+                      },
+                      "limit": {
+                        "maximum": 500,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "method": {
+                        "enum": [
+                          "cash_on_delivery",
+                          "cash_at_pickup",
+                          "bank_transfer",
+                          "card_terminal",
+                          "cash_in_store"
+                        ],
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "unconfirmed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "Offline payment ledger",
+        "tags": [
+          "payments"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "payments.records.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "payments_records_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/payments.summary": {
       "post": {
         "description": "Customer payments this business received in a period, by currency and provider (authorized, captured, refunded, net). Merchant money, not Sedra revenue; sandbox payments are test data. Default: last 30 days.",

@@ -67,6 +67,8 @@
     "orders_list",
     "orders_refund",
     "payments_accounts_list",
+    "payments_offline_methods_get",
+    "payments_records_list",
     "payments_summary",
     "platform_capabilities",
     "platform_whoami",

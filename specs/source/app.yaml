@@ -899,6 +899,18 @@ paths:
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "403": { $ref: "#/components/responses/SedraForbidden" }
         "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/payments/reconciliation:
+    get:
+      operationId: app_payments_reconciliation
+      tags: [Payments]
+      summary: "Reconcile gateway payments with the provider"
+      description: "Manager. Compares each gateway payment's captured and refunded amounts with the provider's own records (Tap, CrediMax, BENEFIT). Read-only. Returns summary {checked, matched, mismatched, provider_unavailable, not_checkable} and items[] with result matched | mismatch | provider_unavailable | not_checkable."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time } }, { name: to, in: query, schema: { type: string, format: date-time } }, { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
   /businesses/{tenant}/payments/summary:
     get:
       operationId: app_payment_summary

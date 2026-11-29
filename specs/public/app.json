@@ -3515,6 +3515,67 @@
         ]
       }
     },
+    "/businesses/{tenant}/payments/reconciliation": {
+      "get": {
+        "description": "Manager. Compares each gateway payment's captured and refunded amounts with the provider's own records (Tap, CrediMax, BENEFIT). Read-only. Returns summary {checked, matched, mismatched, provider_unavailable, not_checkable} and items[] with result matched | mismatch | provider_unavailable | not_checkable.",
+        "operationId": "app_payments_reconciliation",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Reconcile gateway payments with the provider",
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
     "/businesses/{tenant}/payments/summary": {
       "get": {
         "description": "Managers. authorized, captured, refunded and net as exact decimal strings. Sandbox payments are test data. Default period 30 days.",

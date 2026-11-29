@@ -3,6 +3,17 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (payment gateways)
+
+- **CrediMax, BENEFIT and Tap** are implemented as merchant payment gateways. They are pending credentials and provider verification. Businesses connect their own accounts; credentials are write-only.
+  - `GET /sedra/app/payment-providers` and payment accounts add `implementation` (`implemented_pending_verification`) and `pending_requirements` (`en`, `ar`).
+  - `…/verify` now really checks the credentials with the provider; no money moves.
+  - Only sandbox accounts can be enabled. Live payment collection is not active.
+- **Hosted checkout**: the shopper pays on the provider's page, and Sedra confirms the payment with the provider before an order is created. A redirect alone never completes an order.
+- **New**: `GET /sedra/app/businesses/{tenant}/payments/reconciliation` compares gateway payments with the provider's records.
+- CrediMax accounts accept an optional `webhook_secret`. Their `gateway_host` must be a Mastercard Gateway host.
+- All changes are additive.
+
 ## 2026-11-29 (merchant experience and free website address)
 
 - **Free website address**: every business gets `https://sedra.one/{address}` automatically, with HTTPS and no DNS setup (for example [sedra.one/fouladstore](https://sedra.one/fouladstore)). New: `GET`/`POST /sedra/app/businesses/{tenant}/website/address` and `GET /sedra/app/website-address`. Older addresses redirect. `GET /store/sedra/tenant` adds `website_url`, and `GET …/website` adds `address`, `address_url` and `url`.

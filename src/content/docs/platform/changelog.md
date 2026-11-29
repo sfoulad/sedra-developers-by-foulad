@@ -3,6 +3,20 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (merchant experience and free website address)
+
+- **Free website address**: every business gets `https://sedra.one/{address}` automatically, with HTTPS and no DNS setup (for example [sedra.one/fouladstore](https://sedra.one/fouladstore)). New: `GET`/`POST /sedra/app/businesses/{tenant}/website/address` and `GET /sedra/app/website-address`. Older addresses redirect. `GET /store/sedra/tenant` adds `website_url`, and `GET …/website` adds `address`, `address_url` and `url`.
+- **Merchant View**: send `X-Sedra-Context: merchant` to act only with your membership in a business. A caller without one gets `403 not_a_member`. `/experience` adds `context`.
+- **Sedra App API**: new `GET /businesses/{tenant}/dashboard` (sales per currency, counts and attention items) and `POST /businesses/{tenant}/media` (logos and product photos).
+- **Agent API and MCP**:
+  - `orders_list` adds filters (`q`, `payment_status`, `fulfillment_status`, `channel`, `from`, `to`, `environment`).
+  - `orders_get` adds the order timeline, payments, refunds, taxes, discounts and shipping methods.
+  - `catalog_products_search` adds `category_id`, `stock` and `channel` filters, and per-product stock and marketplace listing status.
+  - `catalog_products_update` accepts `images`.
+  - New: `catalog_variants_create`, `catalog_variants_update` and `catalog_variants_delete` (delete needs approval).
+- **Storefront**: the published website (sections, pages, navigation, contact, social links, SEO) is rendered by the shared engine. Real merchants accept no public checkout until a live payment gateway is enabled.
+- All changes are additive.
+
 ## 2026-11-29 (test businesses)
 
 - `GET /store/sedra/tenant`, the `businesses` list in `GET /sedra/app/me` and `business_roles` add `is_test_business`. It is `true` for internal businesses used by automated tests. Label them as tests and never present them as real merchants.

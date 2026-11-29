@@ -4586,6 +4586,17 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "category_id": {
+                        "type": "string"
+                      },
+                      "channel": {
+                        "description": "marketplace = products published in a marketplace",
+                        "enum": [
+                          "website",
+                          "marketplace"
+                        ],
+                        "type": "string"
+                      },
                       "limit": {
                         "default": 20,
                         "maximum": 100,
@@ -4608,6 +4619,15 @@
                           "proposed",
                           "published",
                           "rejected"
+                        ],
+                        "type": "string"
+                      },
+                      "stock": {
+                        "description": "low_stock = 1 to 5 left in some variant, or any variant out",
+                        "enum": [
+                          "in_stock",
+                          "low_stock",
+                          "out_of_stock"
                         ],
                         "type": "string"
                       }
@@ -4721,6 +4741,15 @@
                       "id": {
                         "type": "string"
                       },
+                      "images": {
+                        "description": "Full ordered image list (replaces the current images); upload with POST /businesses/{t}/media",
+                        "items": {
+                          "format": "uri",
+                          "type": "string"
+                        },
+                        "maxItems": 20,
+                        "type": "array"
+                      },
                       "status": {
                         "enum": [
                           "draft",
@@ -4807,6 +4836,370 @@
         "x-sedra-capability": "catalog.products.update",
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "catalog_products_update",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "catalog:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": true
+      }
+    },
+    "/sedra/agent/invoke/catalog.variants.create": {
+      "post": {
+        "description": "Adds a variant (for example size M, colour red) to a product of the selected business, with its price in the business currency, optional SKU and initial stock at the first location. Supports dry_run.\n\nScope: `catalog:write`. Min role: `operator`.",
+        "operationId": "catalog_variants_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "initial_stock": {
+                        "default": 0,
+                        "maximum": 1000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "manage_inventory": {
+                        "default": true,
+                        "type": "boolean"
+                      },
+                      "options": {
+                        "additionalProperties": {
+                          "maxLength": 60,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "description": "e.g. {\"Size\":\"M\"}. Omit for single-option products (the title becomes the value)",
+                        "propertyNames": {
+                          "maxLength": 40,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "price": {
+                        "maximum": 1000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "product_id": {
+                        "type": "string"
+                      },
+                      "sku": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "product_id",
+                      "title",
+                      "price"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a product variation",
+        "tags": [
+          "catalog"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "catalog.variants.create",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "catalog_variants_create",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "catalog:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": true
+      }
+    },
+    "/sedra/agent/invoke/catalog.variants.delete": {
+      "post": {
+        "description": "Deletes one variant of a product. Sensitive: creates an approval request. The last variant of a product cannot be deleted (delete or unpublish the product instead). Past orders keep their lines.\n\nScope: `catalog:write`. Min role: `manager`. Requires human approval.",
+        "operationId": "catalog_variants_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a product variation (approval required)",
+        "tags": [
+          "catalog"
+        ],
+        "x-sedra-action": "sensitive",
+        "x-sedra-capability": "catalog.variants.delete",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "catalog_variants_delete",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": true,
+        "x-sedra-scope": "catalog:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": true
+      }
+    },
+    "/sedra/agent/invoke/catalog.variants.update": {
+      "post": {
+        "description": "Changes a variant's title, SKU, price (business currency) or whether stock is tracked. Stock levels are changed with inventory.levels.set. Supports dry_run.\n\nScope: `catalog:write`. Min role: `operator`.",
+        "operationId": "catalog_variants_update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "manage_inventory": {
+                        "type": "boolean"
+                      },
+                      "price": {
+                        "maximum": 1000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "sku": {
+                        "anyOf": [
+                          {
+                            "maxLength": 64,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "title": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a product variation",
+        "tags": [
+          "catalog"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "catalog.variants.update",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "catalog_variants_update",
         "x-sedra-min-role": "operator",
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
@@ -6358,6 +6751,296 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/orders.cancel": {
+      "post": {
+        "description": "Cancels an order that has no active fulfilments, releasing reserved stock and voiding uncaptured payments. A reason is required. Orders with a captured payment must be refunded first (orders.refund needs approval); this operation never moves money. Supports dry_run.\n\nScope: `orders:write`. Min role: `manager`.",
+        "operationId": "orders_cancel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "order_id": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "maxLength": 500,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "reason"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel an order",
+        "tags": [
+          "orders"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "orders.cancel",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "orders_cancel",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/orders.create": {
+      "post": {
+        "description": "Creates an order for a customer or a guest (phone, walk-in, WhatsApp). It is created pending and NOT PAID, with stock reserved. Payment is never recorded by this operation. Supports dry_run.\n\nScope: `orders:write`. Min role: `operator`.",
+        "operationId": "orders_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "customer_id": {
+                        "type": "string"
+                      },
+                      "guest": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "email": {
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 120,
+                            "type": "string"
+                          },
+                          "phone": {
+                            "maxLength": 40,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "items": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "quantity": {
+                              "maximum": 999,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "variant_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "variant_id",
+                            "quantity"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 50,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "note": {
+                        "maxLength": 1000,
+                        "type": "string"
+                      },
+                      "shipping_address": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "address_1": {
+                            "maxLength": 200,
+                            "type": "string"
+                          },
+                          "address_2": {
+                            "maxLength": 200,
+                            "type": "string"
+                          },
+                          "city": {
+                            "maxLength": 80,
+                            "type": "string"
+                          },
+                          "country_code": {
+                            "default": "bh",
+                            "maxLength": 2,
+                            "minLength": 2,
+                            "type": "string"
+                          },
+                          "first_name": {
+                            "maxLength": 80,
+                            "type": "string"
+                          },
+                          "last_name": {
+                            "maxLength": 80,
+                            "type": "string"
+                          },
+                          "phone": {
+                            "maxLength": 40,
+                            "type": "string"
+                          },
+                          "postal_code": {
+                            "maxLength": 20,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a manual order",
+        "tags": [
+          "orders"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "orders.create",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "orders_create",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/orders.fulfillment.create": {
       "post": {
         "description": "Creates a fulfillment for all (or the listed) unfulfilled items of an order in the selected business, from one of its stock locations. Supports dry_run.\n\nScope: `orders:write`. Min role: `operator`.",
@@ -6582,6 +7265,41 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "channel": {
+                        "enum": [
+                          "website",
+                          "marketplace",
+                          "vending",
+                          "manual"
+                        ],
+                        "type": "string"
+                      },
+                      "environment": {
+                        "description": "Omit for all orders",
+                        "enum": [
+                          "production",
+                          "sandbox"
+                        ],
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "type": "string"
+                      },
+                      "fulfillment_status": {
+                        "enum": [
+                          "not_fulfilled",
+                          "partially_fulfilled",
+                          "fulfilled",
+                          "partially_shipped",
+                          "shipped",
+                          "partially_delivered",
+                          "delivered",
+                          "canceled"
+                        ],
+                        "type": "string"
+                      },
                       "limit": {
                         "default": 20,
                         "maximum": 100,
@@ -6593,6 +7311,26 @@
                         "maximum": 9007199254740991,
                         "minimum": 0,
                         "type": "integer"
+                      },
+                      "payment_status": {
+                        "enum": [
+                          "not_paid",
+                          "awaiting",
+                          "authorized",
+                          "partially_authorized",
+                          "captured",
+                          "partially_captured",
+                          "partially_refunded",
+                          "refunded",
+                          "canceled",
+                          "requires_action"
+                        ],
+                        "type": "string"
+                      },
+                      "q": {
+                        "description": "Order number (#1042), customer name or email",
+                        "maxLength": 100,
+                        "type": "string"
                       },
                       "since": {
                         "format": "date-time",
@@ -6608,6 +7346,11 @@
                           "canceled",
                           "requires_action"
                         ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "type": "string"
                       }
                     },
@@ -8611,6 +9354,115 @@
         "x-sedra-capability": "team.members.remove",
         "x-sedra-human-only": true,
         "x-sedra-mcp-tool": "team_members_remove",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": true
+      }
+    },
+    "/sedra/agent/invoke/team.members.set_role": {
+      "post": {
+        "description": "Changes a person's role in this business (or in your vendor seat): viewer, operator, manager or owner. Owners only. You cannot change your own role, and the last owner cannot be demoted.\n\nScope: `platform:read`. Min role: `owner`.",
+        "operationId": "team_members_set_role",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "member_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "enum": [
+                          "viewer",
+                          "operator",
+                          "manager",
+                          "owner"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "member_id",
+                      "role"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change a team member's role",
+        "tags": [
+          "team"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "team.members.set_role",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "team_members_set_role",
         "x-sedra-min-role": "owner",
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,

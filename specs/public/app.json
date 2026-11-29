@@ -977,7 +977,7 @@
     }
   },
   "info": {
-    "description": "**First-party API for Sedra's own apps** (the native Apple app). Third-party\nintegrations should use the Agent API. Covers Sign in with Apple/Google, the\nseller waiting list, invitations, approvals and push registration. Business\noperations go through `POST /invoke/{capability}`, which runs the same governed\noperations documented in the Agent API.\n",
+    "description": "**First-party API for Sedra's own apps** (the native Apple app). Third-party\nintegrations should use the Agent API. Covers Sign in with Apple/Google, the\nseller waiting list, invitations, approvals and push registration. Business\noperations go through `POST /invoke/{capability}`, which runs the same governed\noperations documented in the Agent API.\n\n**Merchant View.** Send `X-Sedra-Context: merchant` (or `?context=merchant`) to act only\nwith your membership in the business: platform-administrator powers are dropped, a\ncaller without a membership gets 403 `not_a_member`, and `/businesses/{tenant}/experience`\nreturns the membership role with `context: \"merchant\"`.\n",
     "title": "Sedra App API",
     "version": "1.0.0"
   },
@@ -1944,6 +1944,77 @@
         ]
       }
     },
+    "/businesses/{tenant}/dashboard": {
+      "get": {
+        "description": "Members. Today and period sales per currency (never summed across currencies) with average_order_value, counts (customers, products, open_orders, upcoming_bookings) and attention[] items {kind, count, severity, target}. kind: unfulfilled_orders, pending_payments, low_stock, out_of_stock, upcoming_bookings, marketplace_application, domain_issue, subscription_issue. Merchant sales only, never Sedra revenue; production unless environment=sandbox.",
+        "operationId": "app_business_dashboard",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "environment",
+            "schema": {
+              "default": "production",
+              "enum": [
+                "production",
+                "sandbox"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Merchant dashboard summary",
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
     "/businesses/{tenant}/domains": {
       "get": {
         "description": "Members. Status: pending_verification, verified, provisioning, active, failed, removed. The check response reports provisioning not_configured until Sedra serves custom domains.",
@@ -2817,6 +2888,79 @@
         "summary": "Leave a marketplace",
         "tags": [
           "Marketplace"
+        ]
+      }
+    },
+    "/businesses/{tenant}/media": {
+      "post": {
+        "description": "Operator. PNG, JPEG or WebP, checked by content, at most 5 MB (convert HEIC to JPEG first). Returns { url, bytes, content_type } on media.sedra.one for product thumbnail/images and website branding or sections. Audited.",
+        "operationId": "app_business_media_upload",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "content_type": {
+                    "enum": [
+                      "image/png",
+                      "image/jpeg",
+                      "image/webp"
+                    ],
+                    "type": "string"
+                  },
+                  "image_base64": {
+                    "type": "string"
+                  },
+                  "purpose": {
+                    "enum": [
+                      "product",
+                      "logo",
+                      "favicon",
+                      "banner",
+                      "other"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "image_base64"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Upload a logo, banner or product photo",
+        "tags": [
+          "Website"
         ]
       }
     },
@@ -4088,6 +4232,96 @@
         ]
       }
     },
+    "/businesses/{tenant}/website/address": {
+      "get": {
+        "description": "Members. Every business gets https://sedra.one/{address} automatically, with HTTPS and no DNS setup. Returns address, url and previous (older addresses that redirect).",
+        "operationId": "app_website_address_get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "The free sedra.one website address",
+        "tags": [
+          "Website"
+        ]
+      },
+      "post": {
+        "description": "Owner. 3 to 40 characters: a-z, 0-9 and single hyphens; reserved names are refused (400 with a reason); a taken address is 400 or 409. The previous address keeps redirecting (301). Audited.",
+        "operationId": "app_website_address_set",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "maxLength": 60,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "address"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Choose another sedra.one address",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
     "/businesses/{tenant}/website/draft": {
       "post": {
         "description": "Manager. Partial update of theme_id, branding, home, pages, navigation, footer, seo, contact, social, announcement. Validated section by section (hero, announcement, product_collection, service_list, booking_cta, text, image_banner, locations, contact, faq). Never publishes; returns warnings, for example a booking section while reservations is off.",
@@ -5254,6 +5488,54 @@
           }
         },
         "summary": "Website themes",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/website-address": {
+      "get": {
+        "description": "Signed-in users. Returns { address, available, url?, reason? }. Pass tenant to treat that business's own address as available.",
+        "operationId": "app_website_address_check",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tenant",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Check a sedra.one address",
         "tags": [
           "Website"
         ]

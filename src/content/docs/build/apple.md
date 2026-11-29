@@ -24,6 +24,14 @@ The Sedra app signs in with **Sign in with Apple** or **Google Sign-In**. It sen
 
 Store both in the Keychain. `GET /sedra/app/me` tells the app which experience to show: `super_admin`, `merchant` or `applicant`.
 
+## Merchant View
+
+A person can be a platform administrator and a member of a business. In Merchant View, send `X-Sedra-Context: merchant` on every request. Authorization then uses only the person's membership role (owner, manager, operator, viewer) and vendor seat. A business they are not a member of returns `403` with `error.code: "not_a_member"`. `/businesses/{tenant}/experience` returns `context: "merchant"` and the membership role. Without the header, platform administrators keep their platform role (`context: "platform"`).
+
+## Website address
+
+Every business has a free address `https://sedra.one/{address}` (`GET /businesses/{tenant}/website/address`). Owners can choose another one: check it with `GET /website-address?address=…&tenant=…`, then `POST …/website/address`. The old address redirects. Use `url` from `GET …/website` as the public link: it is the primary custom domain when one is active, otherwise the address.
+
 ## Test businesses
 
 Each business in `GET /sedra/app/me` has `is_test_business`. When it is `true`, the business exists only for automated testing. Show a clear "Test" label, keep it out of merchant counts and summaries, and never present it as a real merchant. Real businesses always return `false`.

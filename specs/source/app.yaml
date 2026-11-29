@@ -8,6 +8,11 @@ info:
     seller waiting list, invitations, approvals and push registration. Business
     operations go through `POST /invoke/{capability}`, which runs the same governed
     operations documented in the Agent API.
+
+    **Merchant View.** Send `X-Sedra-Context: merchant` (or `?context=merchant`) to act only
+    with your membership in the business: platform-administrator powers are dropped, a
+    caller without a membership gets 403 `not_a_member`, and `/businesses/{tenant}/experience`
+    returns the membership role with `context: "merchant"`.
 servers:
   - { url: https://api.sedra.one/sedra/app, description: "Development (demo data, sandbox payments)" }
 security: [{ app_session: [] }]
@@ -647,6 +652,67 @@ paths:
       description: "Owner. Creates a new version with the earlier content. Audited."
       parameters: [{ $ref: "#/components/parameters/TenantPath" }]
       requestBody: { required: true, content: { application/json: { schema: { type: object, required: [version], additionalProperties: false, properties: { version: { type: integer, minimum: 1 } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/address:
+    get:
+      operationId: app_website_address_get
+      tags: [Website]
+      summary: "The free sedra.one website address"
+      description: "Members. Every business gets https://sedra.one/{address} automatically, with HTTPS and no DNS setup. Returns address, url and previous (older addresses that redirect)."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+    post:
+      operationId: app_website_address_set
+      tags: [Website]
+      summary: "Choose another sedra.one address"
+      description: "Owner. 3 to 40 characters: a-z, 0-9 and single hyphens; reserved names are refused (400 with a reason); a taken address is 400 or 409. The previous address keeps redirecting (301). Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [address], additionalProperties: false, properties: { address: { type: string, maxLength: 60 } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /website-address:
+    get:
+      operationId: app_website_address_check
+      tags: [Website]
+      summary: "Check a sedra.one address"
+      description: "Signed-in users. Returns { address, available, url?, reason? }. Pass tenant to treat that business's own address as available."
+      parameters: [{ name: address, in: query, required: true, schema: { type: string } }, { name: tenant, in: query, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/dashboard:
+    get:
+      operationId: app_business_dashboard
+      tags: [Reports]
+      summary: "Merchant dashboard summary"
+      description: "Members. Today and period sales per currency (never summed across currencies) with average_order_value, counts (customers, products, open_orders, upcoming_bookings) and attention[] items {kind, count, severity, target}. kind: unfulfilled_orders, pending_payments, low_stock, out_of_stock, upcoming_bookings, marketplace_application, domain_issue, subscription_issue. Merchant sales only, never Sedra revenue; production unless environment=sandbox."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: from, in: query, schema: { type: string, format: date-time } }, { name: to, in: query, schema: { type: string, format: date-time } }, { name: timezone, in: query, schema: { type: string } }, { name: environment, in: query, schema: { type: string, enum: [production, sandbox], default: production } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/media:
+    post:
+      operationId: app_business_media_upload
+      tags: [Website]
+      summary: "Upload a logo, banner or product photo"
+      description: "Operator. PNG, JPEG or WebP, checked by content, at most 5 MB (convert HEIC to JPEG first). Returns { url, bytes, content_type } on media.sedra.one for product thumbnail/images and website branding or sections. Audited."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [image_base64], additionalProperties: false, properties: { image_base64: { type: string }, content_type: { type: string, enum: [image/png, image/jpeg, image/webp] }, purpose: { type: string, enum: [product, logo, favicon, banner, other] } } } } } }
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: object } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }

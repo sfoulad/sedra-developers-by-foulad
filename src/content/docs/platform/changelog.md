@@ -3,6 +3,12 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (delivery options and pickup points)
+
+- **New**: `delivery_options_list`, `delivery_options_create`, `delivery_options_update` and `delivery_options_delete`. A business manages its delivery fees and pickup points (address, hours, phone, map link) and can switch an option off without removing it.
+- The website checkout shows pickup addresses and Arabic option names.
+- All changes are additive.
+
 ## 2026-11-29 (payment gateways)
 
 - **CrediMax, BENEFIT and Tap** are implemented as merchant payment gateways. They are pending credentials and provider verification. Businesses connect their own accounts; credentials are write-only.

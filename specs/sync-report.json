@@ -1,11 +1,11 @@
 {
   "counts": {
-    "agent": 80,
+    "agent": 84,
     "app": 78,
     "device": 8,
     "storefront": 48
   },
-  "generated_at": "2026-11-29T08:27:46.141Z",
+  "generated_at": "2026-11-29T10:25:49.548Z",
   "held_back": {},
   "overlay": {
     "storefront.manual.overlay.json": 6,

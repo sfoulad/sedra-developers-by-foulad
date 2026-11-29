@@ -1361,6 +1361,123 @@
         ]
       }
     },
+    "/auth/email/start": {
+      "post": {
+        "description": "6-digit code, valid 10 minutes, 5 attempts.",
+        "operationId": "app_auth_email_start",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "format": "email",
+                    "type": "string"
+                  },
+                  "locale": {
+                    "enum": [
+                      "en",
+                      "ar"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [],
+        "summary": "Send an email sign-in code",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/auth/email/verify": {
+      "post": {
+        "description": "Signs in to the account with this verified email, or creates one.",
+        "operationId": "app_auth_email_verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "code": {
+                    "pattern": "^[0-9]{6}$",
+                    "type": "string"
+                  },
+                  "device_name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "format": "email",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "code"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [],
+        "summary": "Sign in with the email code",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
     "/auth/google": {
       "post": {
         "description": "Send the Google ID token (GoogleSignIn-iOS `user.idToken.tokenString`).",
@@ -1435,6 +1552,70 @@
           }
         },
         "summary": "Sign out this device",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/auth/phone": {
+      "post": {
+        "description": "Exchange a Firebase phone ID token for a Sedra session. The account that owns this verified number signs in; otherwise a new account is created with the number verified. Reasons: provider_not_configured, invalid_token, verification_too_old, token_reused, too_many_attempts.",
+        "operationId": "app_auth_phone",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "device_name": {
+                    "type": "string"
+                  },
+                  "id_token": {
+                    "description": "Firebase Authentication ID token from a phone (SMS code) sign-in",
+                    "type": "string"
+                  },
+                  "provider": {
+                    "default": "firebase",
+                    "enum": [
+                      "firebase"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id_token"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [],
+        "summary": "Sign in with a verified mobile number",
         "tags": [
           "Authentication"
         ]
@@ -4389,6 +4570,311 @@
         ]
       }
     },
+    "/businesses/{tenant}/setup": {
+      "get": {
+        "description": "Derived from the business's real configuration: items[] {key, state: done|todo|not_applicable|blocked, required, target}, ready_to_transact, commercial {can_transact, reason}, next_actions[]. No stored percentages.",
+        "operationId": "app_business_setup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Setup checklist and launch readiness",
+        "tags": [
+          "Businesses"
+        ]
+      }
+    },
+    "/businesses/{tenant}/verification": {
+      "get": {
+        "description": "status (not_started, in_progress, submitted, under_review, info_required, verified, rejected, expiring_soon, expired, suspended, revoked), checks, dynamic document requirements, history, licence expiry and grace, commercial state. Free of charge.",
+        "operationId": "app_business_verification",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          }
+        },
+        "summary": "Business verification",
+        "tags": [
+          "Verification"
+        ]
+      },
+      "post": {
+        "description": "licence_type, registration_number, branch_number, legal names, authority_role (owner_or_partner, authorized_signatory, authorized_representative), accept_declaration.",
+        "operationId": "app_business_verification_update",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "accept_declaration": {
+                    "const": true,
+                    "type": "boolean"
+                  },
+                  "authority_role": {
+                    "enum": [
+                      "owner_or_partner",
+                      "authorized_signatory",
+                      "authorized_representative"
+                    ],
+                    "type": "string"
+                  },
+                  "branch_number": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "legal_name_ar": {
+                    "type": "string"
+                  },
+                  "legal_name_en": {
+                    "type": "string"
+                  },
+                  "licence_type": {
+                    "type": "string"
+                  },
+                  "registration_number": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Licence details and declaration (owner)",
+        "tags": [
+          "Verification"
+        ]
+      }
+    },
+    "/businesses/{tenant}/verification/documents": {
+      "post": {
+        "description": "Private, encrypted; PDF, JPEG or PNG up to 5 MB. Never shown publicly or to AI.",
+        "operationId": "app_business_verification_document",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data_base64": {
+                    "contentEncoding": "base64",
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  },
+                  "requirement_key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "requirement_key",
+                  "data_base64"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Upload a supporting document (owner)",
+        "tags": [
+          "Verification"
+        ]
+      }
+    },
+    "/businesses/{tenant}/verification/documents/{id}/link": {
+      "post": {
+        "description": "",
+        "operationId": "app_business_verification_document_link",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Private 5-minute document link (owner)",
+        "tags": [
+          "Verification"
+        ]
+      }
+    },
+    "/businesses/{tenant}/verification/submit": {
+      "post": {
+        "description": "Approved automatically only when every check passes on authorized registry data; otherwise free manual review. Reason verification_incomplete lists blocking_checks and missing_documents.",
+        "operationId": "app_business_verification_submit",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Submit for verification (owner)",
+        "tags": [
+          "Verification"
+        ]
+      }
+    },
     "/businesses/{tenant}/website": {
       "get": {
         "description": "Members. has_unpublished_changes is true when the draft differs from the live version.",
@@ -5205,6 +5691,92 @@
         ]
       }
     },
+    "/me/phone": {
+      "get": {
+        "description": "Masked number, verification history, and what requires it (required.create_business, required.merchant_access).",
+        "operationId": "app_me_phone",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "My verified mobile number",
+        "tags": [
+          "Account"
+        ]
+      },
+      "post": {
+        "description": "Verifies a number for the signed-in account. Changing verifies only the NEW number, signs out other sessions and sends a security notification. Reasons: phone_in_use (409), too_many_changes, verification_too_old, token_reused, too_many_attempts.",
+        "operationId": "app_me_phone_verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "id_token": {
+                    "description": "Firebase Authentication ID token from a phone (SMS code) sign-in",
+                    "type": "string"
+                  },
+                  "provider": {
+                    "default": "firebase",
+                    "enum": [
+                      "firebase"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id_token"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Verify or change my mobile number",
+        "tags": [
+          "Account"
+        ]
+      }
+    },
     "/me/profile": {
       "get": {
         "operationId": "app_me_profile",
@@ -5578,6 +6150,352 @@
         ]
       }
     },
+    "/onboarding": {
+      "get": {
+        "description": "eligibility {eligible, reasons[], registration_mode, phone, free_businesses {used, limit}, free_plan, countries, terms_version} and application (draft, status, retryable, error). Reasons: phone_verification_required, registration_invitation_required, free_business_limit_reached, free_plan_not_configured, free_plan_not_free, registration_unavailable.",
+        "operationId": "app_onboarding",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          }
+        },
+        "summary": "Registration state",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/onboarding/countries": {
+      "get": {
+        "description": "Countries, licence types (CR, Sijili, other) and business activities; registration_mode.",
+        "operationId": "app_onboarding_countries",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [],
+        "summary": "Supported registration countries",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/onboarding/draft": {
+      "post": {
+        "description": "Merges personal {first_name, last_name}, business {name, name_ar, industry, country, currency_code, timezone, default_locale, activities[], licence_type, registration_number, branch_number} and step. Reasons: country_not_supported, activity_not_supported.",
+        "operationId": "app_onboarding_draft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "business": {
+                    "type": "object"
+                  },
+                  "personal": {
+                    "type": "object"
+                  },
+                  "step": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Save the registration draft",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/onboarding/draft/abandon": {
+      "post": {
+        "description": "",
+        "operationId": "app_onboarding_abandon",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Discard the registration draft",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/onboarding/invitation": {
+      "post": {
+        "description": "For invitation-only registration (codes SDR-R-…). Reasons: invalid_code, invitation_used, invitation_already_redeemed, invitation_expired, invitation_revoked, wrong_account.",
+        "operationId": "app_onboarding_invitation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Redeem a registration invitation",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/onboarding/provision": {
+      "post": {
+        "description": "From the saved draft, on the free plan (no card). Requires Idempotency-Key. Returns status provisioned (business with tenant_id, handle, website_url, publishable_key) or provisioning (poll GET /onboarding; after 2 minutes it becomes retryable). Errors: idempotency_key_required, idempotency_conflict, terms_not_accepted, draft_incomplete, and every eligibility reason.",
+        "operationId": "app_onboarding_provision",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 8,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "accept_terms": {
+                    "properties": {
+                      "accepted": {
+                        "const": true,
+                        "type": "boolean"
+                      },
+                      "version": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "application_id": {
+                    "type": "string"
+                  },
+                  "declarations": {
+                    "properties": {
+                      "information_accurate": {
+                        "const": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "accept_terms"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Create the business",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/onboarding/registry-lookup": {
+      "post": {
+        "description": "Through Sedra Core only; prefill, never proof of ownership. outcome: found | not_found | unavailable | manual_only. Several records when a registration has branches. Bahrain (Sijilat) is manual_only until authorized access exists.",
+        "operationId": "app_onboarding_registry_lookup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "branch_number": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "licence_type": {
+                    "type": "string"
+                  },
+                  "registration_number": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "country",
+                  "licence_type",
+                  "registration_number"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "summary": "Look up a business registration",
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
     "/payment-providers": {
       "get": {
         "description": "Any signed-in user. integration is available or planned; split_payments is always false. Secret fields are write-only. Planned gateways can store credentials but cannot be enabled yet.",
@@ -5912,6 +6830,14 @@
     {
       "description": "Run governed business operations and decide approvals.",
       "name": "Operations"
+    },
+    {
+      "description": "Self-service merchant registration: eligibility, resumable draft, registry lookup and idempotent provisioning on the free plan",
+      "name": "Onboarding"
+    },
+    {
+      "description": "Business verification (free): licence details, private documents, submission, status and commercial readiness",
+      "name": "Verification"
     }
   ]
 }

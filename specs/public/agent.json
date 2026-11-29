@@ -4067,6 +4067,84 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/business.setup.status": {
+      "post": {
+        "description": "The business's setup checklist derived from its actual configuration (products or services, website, locations, payment methods, verification, publishing), whether it can accept orders, payments and reservations now, and the next recommended steps.",
+        "operationId": "business_setup_status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "Setup checklist and launch readiness",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.setup.status",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_setup_status",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "operations:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/business.usage": {
       "post": {
         "description": "The business's plan, enabled features, limits and current usage (products, team, media storage).",
@@ -4139,6 +4217,84 @@
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/business.verification.status": {
+      "post": {
+        "description": "The business's verification status, which checks passed, which document TYPES are still needed (never document contents or links), and whether new sales are allowed. Completing verification is done by the owner in the Sedra app.",
+        "operationId": "business_verification_status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/SedraNotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/SedraRateLimited"
+          }
+        },
+        "security": [
+          {
+            "sedra_api_key": []
+          }
+        ],
+        "summary": "Business verification status",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.verification.status",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_verification_status",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "operations:read",
         "x-sedra-supports-dry-run": false,
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": false,

@@ -4076,6 +4076,89 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/business.setup.status": {
+      "post": {
+        "description": "The business's setup checklist derived from its actual configuration (products or services, website, locations, payment methods, verification, publishing), whether it can accept orders, payments and reservations now, and the next recommended steps.\n\nScope: `operations:read`. Min role: `viewer`.",
+        "operationId": "business_setup_status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Setup checklist and launch readiness",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.setup.status",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_setup_status",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "operations:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/business.usage": {
       "post": {
         "description": "The business's plan, enabled features, limits and current usage (products, team, media storage).\n\nScope: `platform:read`. Min role: `viewer`.",
@@ -4153,6 +4236,89 @@
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/business.verification.status": {
+      "post": {
+        "description": "The business's verification status, which checks passed, which document TYPES are still needed (never document contents or links), and whether new sales are allowed. Completing verification is done by the owner in the Sedra app.\n\nScope: `operations:read`. Min role: `viewer`.",
+        "operationId": "business_verification_status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Business verification status",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.verification.status",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_verification_status",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "operations:read",
         "x-sedra-supports-dry-run": false,
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": false,

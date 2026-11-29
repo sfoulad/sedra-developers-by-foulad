@@ -38,7 +38,7 @@ test("storefront spec contains only allowlisted commerce operations plus Sedra e
 })
 
 test("every operation declares security (or is an explicit public sign-in)", () => {
-  const publicOk = new Set(["/auth/customer/{auth_provider}", "/auth/customer/{auth_provider}/register", "/auth/apple", "/auth/google", "/auth/refresh", "/auth/providers"])
+  const publicOk = new Set(["/auth/customer/{auth_provider}", "/auth/customer/{auth_provider}/register", "/auth/apple", "/auth/google", "/auth/refresh", "/auth/providers", "/auth/phone", "/auth/email/start", "/auth/email/verify", "/onboarding/countries"])
   for (const [k, d] of Object.entries(specs)) for (const { p, o } of ops(d)) {
     const sec = o.security ?? d.security
     if (publicOk.has(p)) continue

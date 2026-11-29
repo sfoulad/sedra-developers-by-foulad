@@ -3,6 +3,31 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-29 (AI-native merchant experience)
+
+- **Connect Claude** without any key: the Sedra app gives a one-time connect code that you enter on Sedra's sign-in page. See [Connect Claude](/ai/claude/) and [Sedra MCP for merchants](/ai/merchant-guide/).
+- **New Agent API and MCP tools**:
+  - business performance and product performance;
+  - finance: sales report, transactions, offline payments summary, reconciliation and marketplace;
+  - customer search and profiles, with masked contact details for AI;
+  - order shipping, delivery and notes;
+  - marketplace participation and listings;
+  - promotion performance, business usage, sales channels and domains;
+  - website schema, template, diff, discard, preview link, versions and rollback;
+  - a media library (import from a link, single-use upload link, alt text, usage, unused images).
+- **Money actions are proposals for AI.** Recording, confirming, refunding or reversing a payment creates an approval. When a person approves it, it is recorded under their name. Cancelling an order is also an approval for AI.
+- **Website engine**:
+  - new sections: gallery, features, split, category grid, testimonials and call-to-action band;
+  - per-section style options (background, alignment, spacing, width, animation);
+  - design tokens (gradient, heading font, button style, type scale, motion level, header);
+  - three new themes: Boutique, Cafe and food, Noir;
+  - CSS-only animations that respect reduced motion;
+  - responsive WebP images.
+- **Website drafts** have a `draft_revision` (send it as `if_revision`; `409 revision_conflict`), stable section ids, JSON-pointer validation errors and `draft_changed_by`.
+- New app routes: `GET /website/schema`, `GET …/website/diff`, `POST …/website/draft/discard`, `GET/PATCH/DELETE …/media`, `POST …/media/cleanup/preview`.
+- MCP adds resources and prompts, and returns compact results.
+- All changes are additive.
+
 ## 2026-11-29 (offline payments)
 
 - **Offline payments**: cash on delivery, cash at pickup, bank transfer, card terminal and cash in store, for orders and reservations.

@@ -681,6 +681,78 @@ paths:
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "403": { $ref: "#/components/responses/SedraForbidden" }
         "409": { $ref: "#/components/responses/SedraConflict" }
+  /website/schema:
+    get:
+      operationId: app_website_schema
+      tags: [Website]
+      summary: "Website design schema"
+      description: "Signed-in users. The website configuration JSON schema, every section type and field, themes with default design tokens, fonts, animations and feature icons (part=all|config|sections|themes). The app editor and AI assistants use the same schema."
+      parameters: [{ name: part, in: query, schema: { type: string, enum: [all, config, sections, themes] } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/diff:
+    get:
+      operationId: app_website_diff
+      tags: [Website]
+      summary: "What changed in the draft"
+      description: "Members. Draft versus published: settings changed, home sections added/removed/changed/reordered (by stable section id), pages added/removed/changed, and draft_changed_by {type: user|ai_assistant, id, name, at, channel}."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/website/draft/discard:
+    post:
+      operationId: app_website_draft_discard
+      tags: [Website]
+      summary: "Discard draft changes"
+      description: "Managers. Reverts the draft to the published website. 409 never_published."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/media/{id}:
+    patch:
+      operationId: app_media_update
+      tags: [Website]
+      summary: "Update image alt text and tags"
+      description: "Operators. { alt?: {en, ar}, title?, tags? }."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+    delete:
+      operationId: app_media_delete
+      tags: [Website]
+      summary: "Delete an unused image"
+      description: "Managers. 409 in_use while the website (draft, published or a recent version) or a product uses it."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
+  /businesses/{tenant}/media/cleanup/preview:
+    post:
+      operationId: app_media_cleanup_preview
+      tags: [Website]
+      summary: "Unused images"
+      description: "Members. Unused images and the space they take; nothing is deleted."
+      parameters: [{ $ref: "#/components/parameters/TenantPath" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+        "400": { $ref: "#/components/responses/SedraBadRequest" }
+        "403": { $ref: "#/components/responses/SedraForbidden" }
+        "409": { $ref: "#/components/responses/SedraConflict" }
   /website-address:
     get:
       operationId: app_website_address_check

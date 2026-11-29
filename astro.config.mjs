@@ -60,6 +60,8 @@ export default defineConfig({
           { label: "Vending and POS (preview)", slug: "build/devices" },
         ] },
         { label: "AI", items: [
+          { label: "Connect Claude", slug: "ai/claude" },
+          { label: "Sedra MCP for merchants", slug: "ai/merchant-guide" },
           { label: "Sedra MCP", slug: "ai/mcp" },
           { label: "MCP tool catalog", slug: "ai/mcp-tools" },
           { label: "Agentic commerce", slug: "ai/agentic-commerce" },

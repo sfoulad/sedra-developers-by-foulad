@@ -14,9 +14,10 @@ Sedra has no built-in AI and needs no AI vendor account. Merchants connect the a
 
 ## Before you connect
 
-1. A business owner issues an **AI assistant credential** (`sdr_ai_…`) with a role and read-only or operator permissions. See [Authentication](/start/authentication/).
-2. Your client sees **only the tools that credential can use**. A read-only credential gets read tools; team-management and platform tools are never listed for AI credentials.
-3. Keep the credential out of chats, prompts, screenshots and shell history. With OAuth clients you paste it once on Sedra's own authorization page; the client then holds only an OAuth token.
+1. **Merchants**: in the Sedra app, **AI & Integrations > Connect an AI assistant** gives a one-time **connect code** (10 minutes). Enter it on Sedra's sign-in page when your assistant connects. No key is shown to anyone. See [Connect Claude](/ai/claude/).
+2. **Developers**: a business owner can instead issue an **AI assistant credential** (`sdr_ai_…`) for clients that send headers. See [Authentication](/start/authentication/).
+3. Your client sees **only the tools that connection can use**. A read-only connection gets read tools; team-management and platform tools are never listed for AI.
+4. The server offers **resources** (`sedra://business`, `sedra://website/schema`, `sedra://capabilities`, `sedra://guide`) and **prompts** for common workflows (business check, weekly report, website redesign, catalogue clean-up, payments to collect).
 
 ## Client setup
 

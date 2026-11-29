@@ -2964,6 +2964,138 @@
         ]
       }
     },
+    "/businesses/{tenant}/media/cleanup/preview": {
+      "post": {
+        "description": "Members. Unused images and the space they take; nothing is deleted.",
+        "operationId": "app_media_cleanup_preview",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Unused images",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/media/{id}": {
+      "delete": {
+        "description": "Managers. 409 in_use while the website (draft, published or a recent version) or a product uses it.",
+        "operationId": "app_media_delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Delete an unused image",
+        "tags": [
+          "Website"
+        ]
+      },
+      "patch": {
+        "description": "Operators. { alt?: {en, ar}, title?, tags? }.",
+        "operationId": "app_media_update",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Update image alt text and tags",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
     "/businesses/{tenant}/modules": {
       "get": {
         "operationId": "app_business_modules",
@@ -4383,6 +4515,42 @@
         ]
       }
     },
+    "/businesses/{tenant}/website/diff": {
+      "get": {
+        "description": "Members. Draft versus published: settings changed, home sections added/removed/changed/reordered (by stable section id), pages added/removed/changed, and draft_changed_by {type: user|ai_assistant, id, name, at, channel}.",
+        "operationId": "app_website_diff",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "What changed in the draft",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
     "/businesses/{tenant}/website/draft": {
       "post": {
         "description": "Manager. Partial update of theme_id, branding, home, pages, navigation, footer, seo, contact, social, announcement. Validated section by section (hero, announcement, product_collection, service_list, booking_cta, text, image_banner, locations, contact, faq). Never publishes; returns warnings, for example a booking section while reservations is off.",
@@ -4436,6 +4604,42 @@
           }
         },
         "summary": "Edit the website draft",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/businesses/{tenant}/website/draft/discard": {
+      "post": {
+        "description": "Managers. Reverts the draft to the published website. 409 never_published.",
+        "operationId": "app_website_draft_discard",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Discard draft changes",
         "tags": [
           "Website"
         ]
@@ -5597,6 +5801,52 @@
           }
         },
         "summary": "Check a sedra.one address",
+        "tags": [
+          "Website"
+        ]
+      }
+    },
+    "/website/schema": {
+      "get": {
+        "description": "Signed-in users. The website configuration JSON schema, every section type and field, themes with default design tokens, fonts, animations and feature icons (part=all|config|sections|themes). The app editor and AI assistants use the same schema.",
+        "operationId": "app_website_schema",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "part",
+            "schema": {
+              "enum": [
+                "all",
+                "config",
+                "sections",
+                "themes"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/SedraBadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SedraConflict"
+          }
+        },
+        "summary": "Website design schema",
         "tags": [
           "Website"
         ]

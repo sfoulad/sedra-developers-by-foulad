@@ -3867,6 +3867,298 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/business.profile.update": {
+      "post": {
+        "description": "Sets the business's industry (descriptive; never changes features). Name, logo, contact details and opening hours are part of the website (website.update_draft). Owners only.\n\nScope: `storefront:write`. Min role: `owner`.",
+        "operationId": "business_profile_update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "industry": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "electronics",
+                              "fashion",
+                              "beauty_salon",
+                              "barber",
+                              "spa_wellness",
+                              "fitness",
+                              "personal_training",
+                              "consulting",
+                              "clinic",
+                              "education",
+                              "restaurant",
+                              "cafe",
+                              "bookstore",
+                              "grocery",
+                              "home_garden",
+                              "arts_crafts",
+                              "general_retail",
+                              "services_other"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "industry"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update business profile",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "business.profile.update",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_profile_update",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/business.sales_channels": {
+      "post": {
+        "description": "Every channel the business sells through (own website, marketplaces, vending machines, …) with status, and whether it operates a marketplace.\n\nScope: `platform:read`. Min role: `viewer`.",
+        "operationId": "business_sales_channels",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sales channels",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.sales_channels",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_sales_channels",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/business.usage": {
+      "post": {
+        "description": "The business's plan, enabled features, limits and current usage (products, team, media storage).\n\nScope: `platform:read`. Min role: `viewer`.",
+        "operationId": "business_usage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Plan, features and usage",
+        "tags": [
+          "business"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "business.usage",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "business_usage",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/catalog.categories.create": {
       "post": {
         "description": "Creates a product category in the selected business (optionally under a parent category of the same business).\n\nScope: `catalog:write`. Min role: `operator`.",
@@ -5210,6 +5502,98 @@
         "x-sedra-vendor-aware": true
       }
     },
+    "/sedra/agent/invoke/customers.get": {
+      "post": {
+        "description": "A customer of this business: profile, order and reservation history with this business only, spending, notes and communication preferences. Never shows activity with other businesses. Contact details are masked for AI assistants.\n\nScope: `customers:read`. Min role: `viewer`.",
+        "operationId": "customers_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "customer_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "customer_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Customer profile",
+        "tags": [
+          "customers"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "customers.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "customers_get",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "customers:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/customers.list": {
       "post": {
         "description": "Lists customers of the selected business. Emails and phone numbers are masked; addresses and payment data are never returned.\n\nScope: `customers:read`. Min role: `viewer`.",
@@ -5300,6 +5684,221 @@
         "x-sedra-capability": "customers.list",
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "customers_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "customers:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/customers.notes.update": {
+      "post": {
+        "description": "Replaces the business's private notes about a customer (visible to this business's team only). Marketing consent can only be given by the customer and is not changed here.\n\nScope: `customers:read`. Min role: `operator`.",
+        "operationId": "customers_notes_update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "customer_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "notes": {
+                        "anyOf": [
+                          {
+                            "maxLength": 2000,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "customer_id",
+                      "notes"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update customer notes",
+        "tags": [
+          "customers"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "customers.notes.update",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "customers_notes_update",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "customers:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/customers.search": {
+      "post": {
+        "description": "Searches this business's customers (name or email) with spending and activity, for segmentation (for example repeat buyers or customers who have not ordered for a while). Contact details are masked for AI assistants.\n\nScope: `customers:read`. Min role: `viewer`.",
+        "operationId": "customers_search",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "cursor": {
+                        "maxLength": 200,
+                        "type": "string"
+                      },
+                      "limit": {
+                        "default": 25,
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "q": {
+                        "maxLength": 100,
+                        "type": "string"
+                      },
+                      "sort": {
+                        "maxLength": 30,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Search customers",
+        "tags": [
+          "customers"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "customers.search",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "customers_search",
         "x-sedra-min-role": "viewer",
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
@@ -6126,6 +6725,206 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/domains.add": {
+      "post": {
+        "description": "Adds a hostname for the website (a sedra.one subdomain, or a custom domain the business owns) and returns the DNS records to create. Custom domains need the custom_domains plan feature and ownership proof (TXT record). Owners only. Supports dry_run.\n\nScope: `storefront:write`. Min role: `owner`.",
+        "operationId": "domains_add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "hostname": {
+                        "maxLength": 253,
+                        "minLength": 4,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "hostname"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a website domain",
+        "tags": [
+          "domains"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "domains.add",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "domains_add",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/domains.check": {
+      "post": {
+        "description": "Checks a domain's DNS ownership record and HTTPS and reports its status (pending_verification, verified, provisioning, active, failed).\n\nScope: `storefront:read`. Min role: `manager`.",
+        "operationId": "domains_check",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "domain_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Check a website domain",
+        "tags": [
+          "domains"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "domains.check",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "domains_check",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/domains.list": {
       "post": {
         "description": "The business's hostnames with status and the DNS records needed (verification secrets are never returned).\n\nScope: `storefront:read`. Min role: `viewer`.",
@@ -6203,6 +7002,666 @@
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/finance.marketplace": {
+      "post": {
+        "description": "Marketplace figures for a period: as a participating merchant (sales through marketplaces, commission charged, net earnings) and, for marketplace operators, commissions and vendor payables by settlement status. Payouts are not enabled; nothing here moves money.\n\nScope: `reports:read`. Min role: `manager`.",
+        "operationId": "finance_marketplace",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "environment": {
+                        "default": "production",
+                        "enum": [
+                          "production",
+                          "sandbox"
+                        ],
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Marketplace earnings and commissions",
+        "tags": [
+          "finance"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "finance.marketplace",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "finance_marketplace",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/finance.offline_summary": {
+      "post": {
+        "description": "Money recorded offline in a period (by received date), per method and currency: payments, refunds and reversals, net received, how many records are not yet confirmed, and how many orders still wait for an offline payment. Answers questions like 'how much cash did we receive this week' or 'compare cash with bank transfers'.\n\nScope: `reports:read`. Min role: `viewer`.",
+        "operationId": "finance_offline_summary",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Offline payments summary",
+        "tags": [
+          "finance"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "finance.offline_summary",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "finance_offline_summary",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/finance.reconciliation": {
+      "post": {
+        "description": "Compares online gateway payments with the provider's own records for a period and lists differences that need attention. Offline payments are not part of this check (use finance.offline_summary and payments.records.list).\n\nScope: `reports:read`. Min role: `manager`.",
+        "operationId": "finance_reconciliation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "limit": {
+                        "default": 50,
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Gateway reconciliation",
+        "tags": [
+          "finance"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "finance.reconciliation",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "finance_reconciliation",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/finance.sales_report": {
+      "post": {
+        "description": "Merchant sales for a period: gross, discounts, refunds, net, shipping, taxes, total, paid and outstanding per currency, a time series (interval), and breakdowns by category, channel, payment method (cash_on_delivery, bank_transfer, tap, …) and payment status. Filters: currency, channel, payment_method, payment_status, category, environment. Same definitions as the Sedra app; merchant money, not Sedra revenue.\n\nScope: `reports:read`. Min role: `viewer`.",
+        "operationId": "finance_sales_report",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "category": {
+                        "enum": [
+                          "product",
+                          "reservation"
+                        ],
+                        "type": "string"
+                      },
+                      "channel": {
+                        "enum": [
+                          "website",
+                          "marketplace",
+                          "vending"
+                        ],
+                        "type": "string"
+                      },
+                      "currency": {
+                        "maxLength": 3,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "environment": {
+                        "default": "production",
+                        "enum": [
+                          "production",
+                          "sandbox"
+                        ],
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "interval": {
+                        "enum": [
+                          "day",
+                          "week",
+                          "month"
+                        ],
+                        "type": "string"
+                      },
+                      "payment_method": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "payment_status": {
+                        "enum": [
+                          "not_paid",
+                          "partially_paid",
+                          "paid",
+                          "partially_refunded",
+                          "refunded"
+                        ],
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sales report",
+        "tags": [
+          "finance"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "finance.sales_report",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "finance_sales_report",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/finance.transactions": {
+      "post": {
+        "description": "The orders and reservations behind the sales report (same filters), newest first, each with totals, paid amount, payment method and payment status. Use it to list unpaid orders (payment_status=not_paid) or to check a figure.\n\nScope: `reports:read`. Min role: `viewer`.",
+        "operationId": "finance_transactions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "category": {
+                        "enum": [
+                          "product",
+                          "reservation"
+                        ],
+                        "type": "string"
+                      },
+                      "channel": {
+                        "enum": [
+                          "website",
+                          "marketplace",
+                          "vending"
+                        ],
+                        "type": "string"
+                      },
+                      "currency": {
+                        "maxLength": 3,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "cursor": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "environment": {
+                        "default": "production",
+                        "enum": [
+                          "production",
+                          "sandbox"
+                        ],
+                        "type": "string"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "interval": {
+                        "enum": [
+                          "day",
+                          "week",
+                          "month"
+                        ],
+                        "type": "string"
+                      },
+                      "limit": {
+                        "default": 50,
+                        "maximum": 200,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "payment_method": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "payment_status": {
+                        "enum": [
+                          "not_paid",
+                          "partially_paid",
+                          "paid",
+                          "partially_refunded",
+                          "refunded"
+                        ],
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "sort": {
+                        "default": "-created_at",
+                        "enum": [
+                          "created_at",
+                          "-created_at",
+                          "total",
+                          "-total"
+                        ],
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sales transactions",
+        "tags": [
+          "finance"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "finance.transactions",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "finance_transactions",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
         "x-sedra-supports-dry-run": false,
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": false,
@@ -7083,6 +8542,946 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/media.delete": {
+      "post": {
+        "description": "Deletes an image that nothing uses any more (refused while the website, a recent version or a product still uses it). Supports dry_run.\n\nScope: `storefront:write`. Min role: `manager`.",
+        "operationId": "media_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an unused image",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "media.delete",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_delete",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.get": {
+      "post": {
+        "description": "One image from the media library with its variants and metadata.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "media_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Image details",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "media.get",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_get",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.import_url": {
+      "post": {
+        "description": "Downloads an image from a public https link (for example one generated by your AI assistant) into this business's media library, optimised and deduplicated. Only import images the business is allowed to use. Supports dry_run.\n\nScope: `storefront:write`. Min role: `operator`.",
+        "operationId": "media_import_url",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ai_generated": {
+                        "type": "boolean"
+                      },
+                      "alt": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "ar": {
+                            "maxLength": 200,
+                            "type": "string"
+                          },
+                          "en": {
+                            "maxLength": 200,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "tags": {
+                        "items": {
+                          "maxLength": 40,
+                          "type": "string"
+                        },
+                        "maxItems": 10,
+                        "type": "array"
+                      },
+                      "title": {
+                        "maxLength": 120,
+                        "type": "string"
+                      },
+                      "url": {
+                        "format": "uri",
+                        "maxLength": 2000,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Import an image from a link",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "media.import_url",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_import_url",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.replace_in_draft": {
+      "post": {
+        "description": "Replaces every use of one image URL in the website DRAFT with another image from the library (the live website changes only after publishing).\n\nScope: `storefront:write`. Min role: `operator`.",
+        "operationId": "media_replace_in_draft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from_url": {
+                        "format": "uri",
+                        "maxLength": 2000,
+                        "type": "string"
+                      },
+                      "to_asset_id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "from_url",
+                      "to_asset_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Replace an image in the website draft",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "media.replace_in_draft",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_replace_in_draft",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.search": {
+      "post": {
+        "description": "Lists this business's images (newest first) with URL, size, responsive variants and alt text. Filter by text (title, alt, tag), source (upload, import, ai) or only images missing alt text.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "media_search",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "limit": {
+                        "default": 30,
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "missing_alt": {
+                        "type": "boolean"
+                      },
+                      "offset": {
+                        "default": 0,
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "q": {
+                        "maxLength": 80,
+                        "type": "string"
+                      },
+                      "source": {
+                        "enum": [
+                          "upload",
+                          "import",
+                          "ai"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Search the media library",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "media.search",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_search",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.unused": {
+      "post": {
+        "description": "Images in the library that the website (draft, published and recent versions) and products no longer use, with the space they take.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "media_unused",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "limit": {
+                        "default": 50,
+                        "maximum": 200,
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Unused images",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "media.unused",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_unused",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.update": {
+      "post": {
+        "description": "Sets an image's alternative text (English and Arabic, for accessibility and SEO), title and tags.\n\nScope: `storefront:write`. Min role: `operator`.",
+        "operationId": "media_update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "alt": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "ar": {
+                            "maxLength": 200,
+                            "type": "string"
+                          },
+                          "en": {
+                            "maxLength": 200,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 3,
+                        "type": "string"
+                      },
+                      "tags": {
+                        "items": {
+                          "maxLength": 40,
+                          "type": "string"
+                        },
+                        "maxItems": 10,
+                        "type": "array"
+                      },
+                      "title": {
+                        "anyOf": [
+                          {
+                            "maxLength": 120,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update image alt text and tags",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "media.update",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_update",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.upload_url.create": {
+      "post": {
+        "description": "Returns a single-use HTTPS link (valid 15 minutes) to upload one image file for this business with PUT (raw bytes, Content-Type image/png, image/jpeg, image/webp or image/avif, at most 15 MB). Use it when your assistant can send files (for example a generated hero image). The response of the upload is the stored asset with its URL.\n\nScope: `storefront:write`. Min role: `operator`.",
+        "operationId": "media_upload_url_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a short-lived image upload link",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "media.upload_url.create",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_upload_url_create",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/media.usage": {
+      "post": {
+        "description": "How much of the business's media storage allowance is used (bytes, number of images).\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "media_usage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Media storage usage",
+        "tags": [
+          "media"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "media.usage",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "media_usage",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/operations.audit_log": {
       "post": {
         "description": "Returns recent audited operations for a business, newest first.\n\nScope: `operations:read`. Min role: `manager`.",
@@ -7268,7 +9667,7 @@
     },
     "/sedra/agent/invoke/orders.cancel": {
       "post": {
-        "description": "Cancels an order that has no active fulfilments, releasing reserved stock and voiding uncaptured payments. A reason is required. Orders with a captured payment must be refunded first (orders.refund needs approval); this operation never moves money. Supports dry_run.\n\nScope: `orders:write`. Min role: `manager`.",
+        "description": "Cancels an order that has no active fulfilments, releasing reserved stock and voiding uncaptured payments. A reason is required. Orders with a captured payment must be refunded first (orders.refund needs approval); this operation never moves money. Supports dry_run.\n\nScope: `orders:write`. Min role: `manager`. Requires human approval.",
         "operationId": "orders_cancel",
         "requestBody": {
           "content": {
@@ -7300,6 +9699,9 @@
                       "reason"
                     ],
                     "type": "object"
+                  },
+                  "reason": {
+                    "type": "string"
                   },
                   "tenant": {
                     "description": "Business id (ten_...) or handle",
@@ -7359,11 +9761,11 @@
         ],
         "x-sedra-action": "write",
         "x-sedra-capability": "orders.cancel",
-        "x-sedra-human-only": true,
+        "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "orders_cancel",
         "x-sedra-min-role": "manager",
         "x-sedra-platform-only": false,
-        "x-sedra-requires-approval": false,
+        "x-sedra-requires-approval": true,
         "x-sedra-scope": "orders:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
@@ -7544,8 +9946,111 @@
         ],
         "x-sedra-action": "write",
         "x-sedra-capability": "orders.create",
-        "x-sedra-human-only": true,
+        "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "orders_create",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/orders.delivery.mark_delivered": {
+      "post": {
+        "description": "Marks an order's fulfillment as delivered to the customer (or collected at pickup). Payment status is separate: record cash on delivery with payments.record. Supports dry_run.\n\nScope: `orders:write`. Min role: `operator`.",
+        "operationId": "orders_delivery_mark_delivered",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "fulfillment_id": {
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "fulfillment_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a fulfillment as delivered",
+        "tags": [
+          "orders"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "orders.delivery.mark_delivered",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "orders_delivery_mark_delivered",
         "x-sedra-min-role": "operator",
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
@@ -7940,6 +10445,117 @@
         "x-sedra-vendor-aware": true
       }
     },
+    "/sedra/agent/invoke/orders.note.update": {
+      "post": {
+        "description": "Sets the team's internal note on an order (for example delivery instructions agreed by phone). Not shown to the customer.\n\nScope: `orders:write`. Min role: `operator`.",
+        "operationId": "orders_note_update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "note": {
+                        "anyOf": [
+                          {
+                            "maxLength": 1000,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "order_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "note"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update the internal order note",
+        "tags": [
+          "orders"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "orders.note.update",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "orders_note_update",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/orders.refund": {
       "post": {
         "description": "Refunds all or part of an order's captured payment. Sensitive: creates an approval request; nothing is refunded until a human manager approves.\n\nScope: `payments:sensitive`. Min role: `manager`. Requires human approval.",
@@ -8050,6 +10666,780 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/orders.shipment.create": {
+      "post": {
+        "description": "Marks an order's fulfillment as shipped (out for delivery), optionally with a tracking number and link. Supports dry_run.\n\nScope: `orders:write`. Min role: `operator`.",
+        "operationId": "orders_shipment_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "fulfillment_id": {
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "type": "string"
+                      },
+                      "tracking_number": {
+                        "maxLength": 80,
+                        "type": "string"
+                      },
+                      "tracking_url": {
+                        "format": "uri",
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "fulfillment_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a fulfillment as shipped",
+        "tags": [
+          "orders"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "orders.shipment.create",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "orders_shipment_create",
+        "x-sedra-min-role": "operator",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "orders:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.apply": {
+      "post": {
+        "description": "Applies for this business to sell in a marketplace. The marketplace operator reviews it and sets the commission. Owners only; people only.\n\nScope: `platform:read`. Min role: `owner`.",
+        "operationId": "participation_apply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "marketplace": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "note": {
+                        "maxLength": 1000,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "marketplace"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Apply to join a marketplace",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "participation.apply",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "participation_apply",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.leave": {
+      "post": {
+        "description": "Withdraws this business from a marketplace; its listings there are unpublished. Owners only; people only.\n\nScope: `platform:read`. Min role: `owner`.",
+        "operationId": "participation_leave",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "participation_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "participation_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Leave a marketplace",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "participation.leave",
+        "x-sedra-human-only": true,
+        "x-sedra-mcp-tool": "participation_leave",
+        "x-sedra-min-role": "owner",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.list": {
+      "post": {
+        "description": "This business's marketplace applications and memberships with status and commission rate.\n\nScope: `platform:read`. Min role: `viewer`.",
+        "operationId": "participation_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Marketplace participation status",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "participation.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "participation_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.listings.list": {
+      "post": {
+        "description": "This business's products and services listed in marketplaces, with moderation status.\n\nScope: `catalog:read`. Min role: `viewer`.",
+        "operationId": "participation_listings_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "maxLength": 30,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Marketplace listings",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "participation.listings.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "participation_listings_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "catalog:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.listings.submit": {
+      "post": {
+        "description": "Submits one of this business's products or services to a marketplace it participates in. The same product and stock are shared; the operator may moderate it. Supports dry_run.\n\nScope: `catalog:write`. Min role: `manager`.",
+        "operationId": "participation_listings_submit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "item_id": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "product",
+                          "service"
+                        ],
+                        "type": "string"
+                      },
+                      "participation_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "participation_id",
+                      "kind",
+                      "item_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List a product or service in a marketplace",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "participation.listings.submit",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "participation_listings_submit",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "catalog:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.listings.unpublish": {
+      "post": {
+        "description": "Removes one of this business's listings from a marketplace (the product itself is not changed). Supports dry_run.\n\nScope: `catalog:write`. Min role: `manager`.",
+        "operationId": "participation_listings_unpublish",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "listing_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "listing_id"
+                    ],
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a marketplace listing",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "participation.listings.unpublish",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "participation_listings_unpublish",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "catalog:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/participation.marketplaces.list": {
+      "post": {
+        "description": "Marketplaces on Sedra that accept independent businesses, with their description.\n\nScope: `platform:read`. Min role: `viewer`.",
+        "operationId": "participation_marketplaces_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Marketplaces you can join",
+        "tags": [
+          "participation"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "participation.marketplaces.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "participation_marketplaces_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "platform:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": false,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/payments.accounts.list": {
       "post": {
         "description": "The business's connected payment gateways with mode (sandbox/live), status and which credential fields are set. Credential values are never returned.\n\nScope: `orders:read`. Min role: `manager`.",
@@ -8135,7 +11525,7 @@
     },
     "/sedra/agent/invoke/payments.confirm": {
       "post": {
-        "description": "Marks a recorded payment as checked (against the bank statement, the cash drawer or the terminal report). It does not change amounts.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "description": "Marks a recorded payment as checked (against the bank statement, the cash drawer or the terminal report). It does not change amounts.\n\nScope: `orders:write`. Min role: `viewer`. Requires human approval.",
         "operationId": "payments_confirm",
         "requestBody": {
           "content": {
@@ -8163,6 +11553,9 @@
                       "record_id"
                     ],
                     "type": "object"
+                  },
+                  "reason": {
+                    "type": "string"
                   },
                   "tenant": {
                     "description": "Business id (ten_...) or handle",
@@ -8222,11 +11615,11 @@
         ],
         "x-sedra-action": "write",
         "x-sedra-capability": "payments.confirm",
-        "x-sedra-human-only": true,
+        "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "payments_confirm",
         "x-sedra-min-role": "viewer",
         "x-sedra-platform-only": false,
-        "x-sedra-requires-approval": false,
+        "x-sedra-requires-approval": true,
         "x-sedra-scope": "orders:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
@@ -9031,7 +12424,7 @@
     },
     "/sedra/agent/invoke/payments.record": {
       "post": {
-        "description": "Records money received outside an online gateway (cash on delivery, cash at pickup, bank transfer, card terminal, cash in store) against an order or reservation. Full or partial, never more than the outstanding balance. Creates a real capture on the order, so paid and outstanding amounts and reports follow the money recorded. Duplicates are refused (same reference, or the same amount and method within 10 minutes unless allow_duplicate). People only.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "description": "Records money received outside an online gateway (cash on delivery, cash at pickup, bank transfer, card terminal, cash in store) against an order or reservation. Full or partial, never more than the outstanding balance. Creates a real capture on the order, so paid and outstanding amounts and reports follow the money recorded. Duplicates are refused (same reference, or the same amount and method within 10 minutes unless allow_duplicate). AI assistants can only PROPOSE it: the call creates an approval request and nothing is recorded until an authorized person approves it in the Sedra app (recorded under that person's name).\n\nScope: `orders:write`. Min role: `viewer`. Requires human approval.",
         "operationId": "payments_record",
         "requestBody": {
           "content": {
@@ -9135,6 +12528,9 @@
                     ],
                     "type": "object"
                   },
+                  "reason": {
+                    "type": "string"
+                  },
                   "tenant": {
                     "description": "Business id (ten_...) or handle",
                     "type": "string"
@@ -9193,11 +12589,11 @@
         ],
         "x-sedra-action": "write",
         "x-sedra-capability": "payments.record",
-        "x-sedra-human-only": true,
+        "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "payments_record",
         "x-sedra-min-role": "viewer",
         "x-sedra-platform-only": false,
-        "x-sedra-requires-approval": false,
+        "x-sedra-requires-approval": true,
         "x-sedra-scope": "orders:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
@@ -9455,7 +12851,7 @@
     },
     "/sedra/agent/invoke/payments.refund_record": {
       "post": {
-        "description": "Records money given back to a customer outside an online gateway (for example cash returned). Only money that was recorded offline for the order can be refunded this way; gateway payments are refunded with orders.refund. A reason (note) is required. People only.\n\nScope: `orders:write`. Min role: `viewer`.",
+        "description": "Records money given back to a customer outside an online gateway (for example cash returned). Only money that was recorded offline for the order can be refunded this way; gateway payments are refunded with orders.refund. A reason (note) is required. People only.\n\nScope: `orders:write`. Min role: `viewer`. Requires human approval.",
         "operationId": "payments_refund_record",
         "requestBody": {
           "content": {
@@ -9540,6 +12936,9 @@
                     ],
                     "type": "object"
                   },
+                  "reason": {
+                    "type": "string"
+                  },
                   "tenant": {
                     "description": "Business id (ten_...) or handle",
                     "type": "string"
@@ -9598,11 +12997,11 @@
         ],
         "x-sedra-action": "write",
         "x-sedra-capability": "payments.refund_record",
-        "x-sedra-human-only": true,
+        "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "payments_refund_record",
         "x-sedra-min-role": "viewer",
         "x-sedra-platform-only": false,
-        "x-sedra-requires-approval": false,
+        "x-sedra-requires-approval": true,
         "x-sedra-scope": "orders:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
@@ -9612,7 +13011,7 @@
     },
     "/sedra/agent/invoke/payments.reverse": {
       "post": {
-        "description": "Reverses a payment that was recorded by mistake. The original entry stays; a reversal entry with the reason is added and the balance is outstanding again. Reports exclude reversals from both paid and refunds. People only (default: owners).\n\nScope: `orders:write`. Min role: `viewer`.",
+        "description": "Reverses a payment that was recorded by mistake. The original entry stays; a reversal entry with the reason is added and the balance is outstanding again. Reports exclude reversals from both paid and refunds. People only (default: owners).\n\nScope: `orders:write`. Min role: `viewer`. Requires human approval.",
         "operationId": "payments_reverse",
         "requestBody": {
           "content": {
@@ -9646,6 +13045,9 @@
                       "reason"
                     ],
                     "type": "object"
+                  },
+                  "reason": {
+                    "type": "string"
                   },
                   "tenant": {
                     "description": "Business id (ten_...) or handle",
@@ -9705,11 +13107,11 @@
         ],
         "x-sedra-action": "write",
         "x-sedra-capability": "payments.reverse",
-        "x-sedra-human-only": true,
+        "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "payments_reverse",
         "x-sedra-min-role": "viewer",
         "x-sedra-platform-only": false,
-        "x-sedra-requires-approval": false,
+        "x-sedra-requires-approval": true,
         "x-sedra-scope": "orders:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
@@ -10167,6 +13569,112 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/promotions.performance": {
+      "post": {
+        "description": "How each discount code performed in a period: orders that used it and the discount given, per currency, from real orders.\n\nScope: `promotions:read`. Min role: `viewer`.",
+        "operationId": "promotions_performance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Promotion performance",
+        "tags": [
+          "promotions"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "promotions.performance",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "promotions_performance",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "promotions:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/promotions.set_status": {
       "post": {
         "description": "Changes a promotion's status (active / inactive / draft) in the selected business.\n\nScope: `promotions:write`. Min role: `manager`.",
@@ -10273,6 +13781,120 @@
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": false,
         "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/reports.business_overview": {
+      "post": {
+        "description": "How the business is doing: sales per currency (gross, net, paid, outstanding, average order value) for a period with the change against the previous period of the same length, what needs attention today (unfulfilled orders, pending and offline payments, low and out-of-stock products, upcoming bookings, marketplace applications, domain or subscription issues), top products, sales channels and website status. Production data only; currencies are never added together.\n\nScope: `reports:read`. Min role: `viewer`.",
+        "operationId": "reports_business_overview",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "compare": {
+                        "default": true,
+                        "type": "boolean"
+                      },
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Business overview",
+        "tags": [
+          "reports"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "reports.business_overview",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "reports_business_overview",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": true
       }
     },
     "/sedra/agent/invoke/reports.compare_businesses": {
@@ -10543,6 +14165,126 @@
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": true,
         "x-sedra-vendor-aware": true
+      }
+    },
+    "/sedra/agent/invoke/reports.product_performance": {
+      "post": {
+        "description": "Best-selling products for a period by revenue or units, per currency, from real orders (cancelled and sandbox orders excluded).\n\nScope: `reports:read`. Min role: `viewer`.",
+        "operationId": "reports_product_performance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      },
+                      "limit": {
+                        "default": 20,
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "period": {
+                        "enum": [
+                          "today",
+                          "this_week",
+                          "this_month",
+                          "last_7_days",
+                          "last_30_days",
+                          "last_month",
+                          "this_year"
+                        ],
+                        "type": "string"
+                      },
+                      "sort": {
+                        "default": "revenue",
+                        "enum": [
+                          "revenue",
+                          "units"
+                        ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Product performance",
+        "tags": [
+          "reports"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "reports.product_performance",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "reports_product_performance",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "reports:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
       }
     },
     "/sedra/agent/invoke/reports.sales_by_channel": {
@@ -11933,9 +15675,297 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/website.apply_template": {
+      "post": {
+        "description": "Builds a professional website DRAFT for a theme from the business's real data (name, categories, products, delivery options, pickup points, enabled payment methods). Nothing is invented. Use dry_run to see the proposed draft first; then refine it with website.update_draft. Nothing is published.\n\nScope: `storefront:write`. Min role: `manager`.",
+        "operationId": "website_apply_template",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "if_revision": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "keep_colors": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "motion": {
+                        "enum": [
+                          "none",
+                          "subtle",
+                          "expressive"
+                        ],
+                        "type": "string"
+                      },
+                      "theme_id": {
+                        "maxLength": 40,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start from a professional design",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "website.apply_template",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_apply_template",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/website.diff": {
+      "post": {
+        "description": "Differences between the website draft and the published website: settings changed (branding, navigation, SEO, …), home sections added, removed, changed or reordered, and pages added, removed or changed. Includes who last changed the draft.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "website_diff",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What changed in the draft",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "website.diff",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_diff",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/website.discard_draft": {
+      "post": {
+        "description": "Throws away unpublished draft changes and goes back to the published website. Supports dry_run.\n\nScope: `storefront:write`. Min role: `manager`.",
+        "operationId": "website_discard_draft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Discard draft changes",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "website.discard_draft",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_discard_draft",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/website.get": {
       "post": {
-        "description": "Theme, draft configuration (branding, sections, pages, navigation, SEO) and published version.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "description": "Theme, draft configuration (branding, sections, pages, navigation, SEO) with its draft_revision, and the published version. Send draft_revision back as if_revision when editing.\n\nScope: `storefront:read`. Min role: `viewer`.",
         "operationId": "website_get",
         "requestBody": {
           "content": {
@@ -12013,6 +16043,98 @@
         "x-sedra-supports-dry-run": false,
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/website.preview_link": {
+      "post": {
+        "description": "Creates a private 24-hour link that shows the unpublished draft exactly as customers would see it. Share it with the owner to review before publishing.\n\nScope: `storefront:read`. Min role: `manager`.",
+        "operationId": "website_preview_link",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Preview the website draft",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "write",
+        "x-sedra-capability": "website.preview_link",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_preview_link",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
         "x-sedra-vendor-aware": false
       }
     },
@@ -12116,9 +16238,284 @@
         "x-sedra-vendor-aware": false
       }
     },
+    "/sedra/agent/invoke/website.rollback": {
+      "post": {
+        "description": "Publishes an earlier version again (as a new version; history is kept). AI assistants only create an approval request.\n\nScope: `storefront:write`. Min role: `manager`. Requires human approval.",
+        "operationId": "website_rollback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "idempotency_key": {
+                    "maxLength": 128,
+                    "minLength": 8,
+                    "type": "string"
+                  },
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "version": {
+                        "maximum": 9007199254740991,
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "version"
+                    ],
+                    "type": "object"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "idempotency_key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Restore a previous website version",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "sensitive",
+        "x-sedra-capability": "website.rollback",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_rollback",
+        "x-sedra-min-role": "manager",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": true,
+        "x-sedra-scope": "storefront:write",
+        "x-sedra-supports-dry-run": true,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/website.schema": {
+      "post": {
+        "description": "Everything needed to design a website without guessing: the JSON schema of the website configuration, every section type with its fields, themes with default design tokens and supported sections, fonts, animations (CSS only, respecting reduced motion) and feature icons. Read this before a redesign.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "website_schema",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "part": {
+                        "default": "all",
+                        "enum": [
+                          "all",
+                          "config",
+                          "sections",
+                          "themes"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Website design schema",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "website.schema",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_schema",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": false,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/website.status": {
+      "post": {
+        "description": "Whether the website is published, its address, theme, last publication and whether the draft has unpublished changes.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "website_status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Website status",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "website.status",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_status",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
+        "x-sedra-vendor-aware": false
+      }
+    },
     "/sedra/agent/invoke/website.update_draft": {
       "post": {
-        "description": "Updates the website DRAFT (top-level keys: branding, announcement, seo, contact, social, navigation, footer, home, pages; optional theme_id). Validated; only https links; nothing is published. Supports dry_run.\n\nScope: `storefront:write`. Min role: `manager`.",
+        "description": "Updates the website DRAFT in one validated step (top-level keys replace: branding, announcement, seo, contact, social, navigation, footer, home, pages; optional theme_id). A complete redesign is one call with several keys. Read website.schema for every section, field and animation. Pass if_revision (from website.get) so a concurrent edit in the Sedra app is never overwritten (409 revision_conflict). Only https links; nothing is published. Supports dry_run.\n\nScope: `storefront:write`. Min role: `manager`.",
         "operationId": "website_update_draft",
         "requestBody": {
           "content": {
@@ -12136,6 +16533,10 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "if_revision": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
                       "patch": {
                         "additionalProperties": {},
                         "propertyNames": {
@@ -12219,6 +16620,96 @@
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
         "x-sedra-untrusted-content": true,
+        "x-sedra-vendor-aware": false
+      }
+    },
+    "/sedra/agent/invoke/website.versions.list": {
+      "post": {
+        "description": "Published versions of the website (newest first) with who published them and when.\n\nScope: `storefront:read`. Min role: `viewer`.",
+        "operationId": "website_versions_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "limit": {
+                        "default": 20,
+                        "maximum": 50,
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tenant": {
+                    "description": "Business id (ten_...) or handle",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Success or dry-run"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Pending human approval"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvokeResult"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Website version history",
+        "tags": [
+          "website"
+        ],
+        "x-sedra-action": "read",
+        "x-sedra-capability": "website.versions.list",
+        "x-sedra-human-only": false,
+        "x-sedra-mcp-tool": "website_versions_list",
+        "x-sedra-min-role": "viewer",
+        "x-sedra-platform-only": false,
+        "x-sedra-requires-approval": false,
+        "x-sedra-scope": "storefront:read",
+        "x-sedra-supports-dry-run": false,
+        "x-sedra-tenant-scoped": true,
+        "x-sedra-untrusted-content": false,
         "x-sedra-vendor-aware": false
       }
     }

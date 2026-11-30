@@ -35,14 +35,20 @@ await check("GET /store/products (expanded fields)") {
   let r = try await store.getProducts(query: .init(fields: "*variants.calculated_price,*categories,*images,*options,*collection,*type,*tags", limit: 10, regionId: regionId), headers: h()).ok.body.json
   return "\(r.value2.products.count) products"
 }
-await check("GET /store/products/{id}") {
-  let r = try await store.getProductsId(path: .init(id: productId), query: .init(regionId: regionId), headers: .init(xPublishableApiKey: pk)).ok.body.json
-  return r.product.title ?? "(no title)"
-}
-await check("POST /store/carts + line item") {
-  let c = try await store.postCarts(headers: .init(xPublishableApiKey: pk), body: .json(.init(value1: .init(regionId: regionId), value2: .init()))).ok.body.json
-  let withItem = try await store.postCartsIdLineItems(path: .init(id: c.cart.id ?? ""), headers: .init(xPublishableApiKey: pk), body: .json(.init(value1: .init(quantity: 1, variantId: variantId), value2: .init()))).ok.body.json
-  return "cart with \((withItem.cart.items ?? nil)?.count ?? 0) item(s)"
+// The live store may have no purchasable product (a real catalogue can be empty): skip the product
+// detail and cart checks then, and say so, instead of failing on an empty id.
+if productId.isEmpty || variantId.isEmpty {
+  print("skip GET /store/products/{id} and POST /store/carts + line item: no product with variants in this store")
+} else {
+  await check("GET /store/products/{id}") {
+    let r = try await store.getProductsId(path: .init(id: productId), query: .init(regionId: regionId), headers: .init(xPublishableApiKey: pk)).ok.body.json
+    return r.product.title ?? "(no title)"
+  }
+  await check("POST /store/carts + line item") {
+    let c = try await store.postCarts(headers: .init(xPublishableApiKey: pk), body: .json(.init(value1: .init(regionId: regionId), value2: .init()))).ok.body.json
+    let withItem = try await store.postCartsIdLineItems(path: .init(id: c.cart.id ?? ""), headers: .init(xPublishableApiKey: pk), body: .json(.init(value1: .init(quantity: 1, variantId: variantId), value2: .init()))).ok.body.json
+    return "cart with \((withItem.cart.items ?? nil)?.count ?? 0) item(s)"
+  }
 }
 await check("GET /sedra/app/auth/providers") {
   let r = try await app.appAuthProviders().ok.body.json

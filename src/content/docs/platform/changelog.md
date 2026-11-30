@@ -3,6 +3,19 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2026-11-30 (customer privacy for AI assistants and integrations)
+
+- **AI assistants and integrations no longer receive customer names or contact details.** For every Agent API and MCP caller (`sdr_ai_`, `sdr_int_` and MCP OAuth tokens):
+  - `customers_get`, `customers_list` and `customers_search` withhold names, emails and phone numbers and return `has_email` / `has_phone` instead;
+  - `orders_get` withholds names and contact details (`has_*` flags) and `ship_to` keeps only city, province and country;
+  - `orders_list` withholds the customer email (`has_customer_email`);
+  - `bookings_list` withholds the guest's name, email, phone and notes (`has_*` flags);
+  - `customers_search` and `orders_list` (`q`) cannot search by name, email or phone; search orders by order number or id.
+  - Addresses keep city, area, block, province and country only, and free text written by or about the customer (customer and internal notes) is withheld. People signed in to the Sedra app see the full view.
+- **Branch addresses**: `bookings_locations_upsert` accepts an optional `structured_address` (validated Sedra address; Bahrain: building, road, block and a map point), and `inventory_stock_locations_list` returns each branch's saved `sedra_address` with `address_ready` and `address_missing`.
+- `catalog_products_get`: give either `id` or `handle`; one of them is required.
+- The privacy change narrows what Agent API and MCP callers receive (fields become `null`, with `has_*` flags); every other change is additive.
+
 ## 2026-11-29 (customer accounts and storefront experience)
 
 - **Sedra customer accounts** (`/sedra/customer/*`): one account for shoppers on every Sedra store.

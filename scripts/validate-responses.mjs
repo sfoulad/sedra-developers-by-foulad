@@ -54,7 +54,8 @@ const p = list.products.find((x) => x.variants?.length)
 // detail and cart flow then, and say so, instead of crashing.
 const skipped = []
 if (p) await call("GET", `/store/products/${p.id}?region_id=${region}`, "/store/products/{id}")
-else skipped.push("GET /store/products/{id} and the cart and payment flow: no product with variants in this store")
+else if ((list.products ?? []).length) results.push({ op: "GET /store/products (variants)", status: 200, ok: false, errors: [{ message: "products returned without variants" }] })
+else skipped.push("GET /store/products/{id} and the cart and payment flow: the store has no products")
 await call("GET", `/store/payment-providers?region_id=${region}`, "/store/payment-providers")
 if (p) {
   const cart = (await call("POST", "/store/carts", "/store/carts", { region_id: region })).cart
@@ -82,6 +83,6 @@ const bad = results.filter((r) => !r.ok)
 const i = process.argv.indexOf("--json")
 if (i > 0) fs.writeFileSync(process.argv[i + 1], JSON.stringify({ api: API, at: new Date().toISOString(), results }, null, 2))
 for (const r of results) console.log(`${r.ok ? "ok  " : "FAIL"} ${r.status} ${r.op}${r.ok ? "" : `  (${r.errors.length} errors)`}`)
-for (const k of skipped) console.log(`skip ${k}`)
+for (const k of skipped) console.log(`::warning::skip ${k}`)
 console.log(`\n${results.length - bad.length}/${results.length} responses match the contract${skipped.length ? `, ${skipped.length} skipped` : ""}`)
 process.exit(bad.length ? 1 : 0)

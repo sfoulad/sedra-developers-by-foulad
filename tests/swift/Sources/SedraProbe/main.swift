@@ -19,6 +19,7 @@ let h = { StoreClient.Operations.GetProducts.Input.Headers(xPublishableApiKey: p
 var regionId = ""
 var variantId = ""
 var productId = ""
+var productCount = 0
 await check("GET /store/regions") {
   let r = try await store.getRegions(headers: .init(xPublishableApiKey: pk)).ok.body.json
   regionId = r.value2.regions.first?.id ?? ""
@@ -28,6 +29,7 @@ await check("GET /store/products (default fields)") {
   let r = try await store.getProducts(query: .init(limit: 20, regionId: regionId), headers: h()).ok.body.json
   let p = r.value2.products.first { ($0.variants ?? nil)?.isEmpty == false }
   productId = p?.id ?? ""
+  productCount = r.value2.products.count
   variantId = (p?.variants ?? nil)?.first?.id ?? ""
   return "\(r.value2.products.count) products"
 }
@@ -37,8 +39,11 @@ await check("GET /store/products (expanded fields)") {
 }
 // The live store may have no purchasable product (a real catalogue can be empty): skip the product
 // detail and cart checks then, and say so, instead of failing on an empty id.
-if productId.isEmpty || variantId.isEmpty {
-  print("skip GET /store/products/{id} and POST /store/carts + line item: no product with variants in this store")
+if productCount == 0 {
+  print("::warning::skip GET /store/products/{id} and POST /store/carts + line item: the store has no products")
+} else if productId.isEmpty || variantId.isEmpty {
+  failures += 1
+  print("FAIL GET /store/products: products returned without variants")
 } else {
   await check("GET /store/products/{id}") {
     let r = try await store.getProductsId(path: .init(id: productId), query: .init(regionId: regionId), headers: .init(xPublishableApiKey: pk)).ok.body.json

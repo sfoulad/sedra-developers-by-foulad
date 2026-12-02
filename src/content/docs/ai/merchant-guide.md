@@ -16,7 +16,7 @@ An AI assistant connected to Sedra uses the **same business rules as the Sedra a
 | Media | Import an image from a link or upload one through a single-use link; the image is optimised automatically (WebP sizes for every screen) and stored once; alt text in English and Arabic; storage usage and unused images. |
 | Orders | Search and review orders; manual orders (created unpaid); fulfilment, shipping and delivery status; internal notes. |
 | Reservations | Services, staff, resources, locations, opening hours and exceptions; real availability; holds, rescheduling and check-in. Times always come from Sedra's availability engine. |
-| Customers | Your business's customers only, with their orders, reservations and spending with you, and your own notes. Contact details are masked for assistants. |
+| Customers | Your business's customers only, with their orders, reservations and spending with you, and your own notes. Assistants and integrations never see customer names, emails or phone numbers (they get `has_email` / `has_phone` flags instead) and cannot search customers or orders by name, email or phone; people in the Sedra app see the full details. |
 | Delivery and pickup | Delivery fees, pickup points (address, hours, phone, map link), switching options on or off. |
 | Promotions | Create and switch discount codes; see how each code performed. |
 | Marketplace | Discover marketplaces, see your participation and listings, list or remove products. |

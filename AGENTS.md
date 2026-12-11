@@ -2,6 +2,10 @@
 
 Scope: this repository only. The backend lives in `sfoulad/sedra` (folder `foulad/`), the iOS app in `sfoulad/sedra-ios` (owned by the Sedra-App agent; do not edit it from here).
 
+**Before work: load `sedra-quality-gates` (sfoulad/sedra-agent-skills); check PR ownership and existing evidence
+(its scripts); routine gate decisions come from the scripts.** Risk levels, reviews and release gates are defined
+there, not here.
+
 ## Golden rules
 
 1. **Describe only what exists.** Use the status words Available, Preview, Sandbox only, Planned, Not implemented. Never present planned work as available.

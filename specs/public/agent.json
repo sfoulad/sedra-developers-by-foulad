@@ -1148,7 +1148,7 @@
     },
     "/sedra/agent/invoke/bookings.confirm": {
       "post": {
-        "description": "Confirms a hold. Free and pay-at-location bookings confirm directly; deposit/prepaid bookings confirm only after the payment provider authorizes the payment server-side. accept_policy records the customer's acceptance of the cancellation policy when it has fees.",
+        "description": "Confirms a hold. Free and pay-at-location bookings confirm directly; deposit/prepaid bookings confirm only after the payment provider authorizes the payment server-side. accept_policy records the customer's acceptance of the cancellation policy when it has fees. Interim rules (owner decision 2026-12-04): the booking must belong to a customer already linked to this business, or be a staff_recorded booking confirmed by a signed-in staff member; API credentials and AI connections confirm only bookings of a linked customer. Anything else is refused with 409 customer_identification_required, and nothing is ever attached to a customer here. A staff_recorded booking is confirmed without an online payment (record any payment offline with payments.record).",
         "operationId": "bookings_confirm",
         "requestBody": {
           "content": {
@@ -1595,7 +1595,7 @@
     },
     "/sedra/agent/invoke/bookings.hold": {
       "post": {
-        "description": "Temporarily reserves a real available slot (default 10 minutes) for a customer or guest. Prevents double booking. Confirm it with bookings.confirm. Requires idempotency_key.",
+        "description": "Temporarily reserves a real available slot (default 10 minutes) for a customer. Prevents double booking. Confirm it with bookings.confirm. Requires idempotency_key. Staff-assisted bookings are not a way round the prohibition of online guest checkout (owner decision 2026-12-04, interim rules until the next Apple build adds a customer picker and a controlled walk-in process). API credentials, AI connections and devices send customer_id only, and that customer must already be linked to the business (409 customer_identification_required otherwise); contact and guest are refused with 403 staff_only. Signed-in staff in the Sedra app (operator or higher) send customer_id, or contact (guest is its deprecated alias; the shipped app sends it) with a phone and/or an email (staff_identification_required otherwise), resolved exactly like orders.create: the booking is linked only when the contact is a verified contact of a customer this business already has; in every other case (no match, unverified, a customer of another business) it is recorded with identity staff_recorded and the typed contact, with an identical response. No customer and no business-customer link is created. A staff_recorded booking can never take an online payment (staff_recorded_no_online_payment), is invisible to shopper routes and is never attached to a customer account; record payment offline with payments.record.",
         "operationId": "bookings_hold",
         "requestBody": {
           "content": {
@@ -1613,6 +1613,25 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "contact": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "email": {
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 120,
+                            "type": "string"
+                          },
+                          "phone": {
+                            "maxLength": 40,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
                       "customer_id": {
                         "maxLength": 60,
                         "type": "string"
@@ -1754,7 +1773,7 @@
     },
     "/sedra/agent/invoke/bookings.list": {
       "post": {
-        "description": "Bookings in a period (default next 7 days), filterable by status, staff, location or customer (appointment history). Contact details are masked.",
+        "description": "Bookings in a period (default next 7 days), filterable by status, staff, location or customer (appointment history). Contact details are masked; for AI assistants the guest's name, email, phone and notes are withheld (has_* flags).",
         "operationId": "bookings_list",
         "requestBody": {
           "content": {
@@ -2015,6 +2034,217 @@
                           "inactive"
                         ],
                         "type": "string"
+                      },
+                      "structured_address": {
+                        "additionalProperties": false,
+                        "description": "Sedra structured address (validated like every Sedra address; Bahrain: building, road, block and a map point)",
+                        "properties": {
+                          "address_1": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "address_2": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "area": {
+                            "anyOf": [
+                              {
+                                "maxLength": 80,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "block": {
+                            "anyOf": [
+                              {
+                                "maxLength": 10,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "building": {
+                            "anyOf": [
+                              {
+                                "maxLength": 10,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "city": {
+                            "anyOf": [
+                              {
+                                "maxLength": 80,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "country_code": {
+                            "pattern": "^[A-Za-z]{2}$",
+                            "type": "string"
+                          },
+                          "flat": {
+                            "anyOf": [
+                              {
+                                "maxLength": 20,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "floor": {
+                            "anyOf": [
+                              {
+                                "maxLength": 10,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "instructions": {
+                            "anyOf": [
+                              {
+                                "maxLength": 300,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "location": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "confirmed": {
+                                    "default": false,
+                                    "description": "The person confirmed this point on the map",
+                                    "type": "boolean"
+                                  },
+                                  "lat": {
+                                    "maximum": 90,
+                                    "minimum": -90,
+                                    "type": "number"
+                                  },
+                                  "lng": {
+                                    "maximum": 180,
+                                    "minimum": -180,
+                                    "type": "number"
+                                  },
+                                  "source": {
+                                    "default": "pin",
+                                    "enum": [
+                                      "pin",
+                                      "device_gps",
+                                      "official_locator",
+                                      "building_cache",
+                                      "block_centre"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "lat",
+                                  "lng"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "phone": {
+                            "anyOf": [
+                              {
+                                "maxLength": 30,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "postal_code": {
+                            "anyOf": [
+                              {
+                                "maxLength": 20,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "province": {
+                            "anyOf": [
+                              {
+                                "maxLength": 80,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "recipient_name": {
+                            "anyOf": [
+                              {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "road": {
+                            "anyOf": [
+                              {
+                                "maxLength": 10,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "country_code"
+                        ],
+                        "type": "object"
                       },
                       "timezone": {
                         "default": "Asia/Bahrain",
@@ -3096,7 +3326,7 @@
     },
     "/sedra/agent/invoke/bookings.services.upsert": {
       "post": {
-        "description": "Creates or updates a bookable service: bilingual name/description, category, images, price (exact decimal), duration, preparation/cleanup/buffer minutes, slot interval, notice and advance limits, locations, eligible staff, required resources, deposit, cancellation and rescheduling policies, online and marketplace visibility. Supports dry_run.",
+        "description": "Creates or updates a bookable service: bilingual name/description, category, images, price (exact decimal), duration, preparation/cleanup/buffer minutes, slot interval, notice and advance limits, locations, eligible staff, required resources, deposit, cancellation and rescheduling policies, online and marketplace visibility. By an AI assistant or integration, changing an existing service's price, currency, tax-inclusive setting, deposit or cancellation fee, creating a service customers can book at once, making a hidden service bookable, or hiding a paid service only creates an approval request for a manager or owner; hidden services can be prepared freely. Supports dry_run.",
         "operationId": "bookings_services_upsert",
         "requestBody": {
           "content": {
@@ -3155,7 +3385,7 @@
                         "type": "integer"
                       },
                       "currency_code": {
-                        "default": "bhd",
+                        "description": "Defaults to bhd when creating; an update keeps the stored currency unless this is sent",
                         "enum": [
                           "bhd",
                           "usd",
@@ -3857,7 +4087,7 @@
     },
     "/sedra/agent/invoke/business.profile.update": {
       "post": {
-        "description": "Sets the business's industry (descriptive; never changes features). Name, logo, contact details and opening hours are part of the website (website.update_draft). Owners only.",
+        "description": "Changes the business profile (business.profile.get); only the fields given change and null clears one. Public identity (trading_name, contact {phone, whatsapp, email, address}, opening_hours, logo and favicon as media library asset ids, social links): managers and owners. Legal identity (legal_name, legal_entity_type, cr_number, cr_branch, registered_address) and industry: owners only. Values entered here are always unverified; legal identity is verified only by completing business verification in the Sedra app. Profile values appear on the live website at once (they take precedence over the website's own contact details, logo, favicon and social links), so an assistant's change to public or legal fields needs approval: it is only a proposal that a person approves in the Sedra app (legal identity: the owner). Supports dry_run.",
         "operationId": "business_profile_update",
         "requestBody": {
           "content": {
@@ -3875,6 +4105,112 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "contact": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "address": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "ar": {
+                                    "maxLength": 300,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "en": {
+                                    "maxLength": 300,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "email": {
+                            "anyOf": [
+                              {
+                                "format": "email",
+                                "maxLength": 254,
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "phone": {
+                            "anyOf": [
+                              {
+                                "pattern": "^\\+?[0-9][0-9 ()-]{5,24}$",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "whatsapp": {
+                            "anyOf": [
+                              {
+                                "pattern": "^\\+?[0-9][0-9 ()-]{5,24}$",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "cr_branch": {
+                        "anyOf": [
+                          {
+                            "pattern": "^[A-Za-z0-9-]{1,10}$",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "cr_number": {
+                        "anyOf": [
+                          {
+                            "pattern": "^[A-Za-z0-9-]{1,30}$",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "favicon": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "asset_id": {
+                                "pattern": "^med_[A-Za-z0-9]{1,60}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "asset_id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "industry": {
                         "anyOf": [
                           {
@@ -3904,11 +4240,186 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "legal_entity_type": {
+                        "anyOf": [
+                          {
+                            "maxLength": 80,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "legal_name": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ar": {
+                                "maxLength": 200,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "en": {
+                                "maxLength": 200,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "logo": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "asset_id": {
+                                "pattern": "^med_[A-Za-z0-9]{1,60}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "asset_id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "numerals": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "latin",
+                              "arab"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Digits on Arabic pages: latin (0-9, the default) or arab (Arabic-Indic)"
+                      },
+                      "opening_hours": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ar": {
+                                "maxLength": 500,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "en": {
+                                "maxLength": 500,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "registered_address": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ar": {
+                                "maxLength": 300,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "en": {
+                                "maxLength": 300,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "social": {
+                        "anyOf": [
+                          {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "network": {
+                                  "enum": [
+                                    "instagram",
+                                    "x",
+                                    "facebook",
+                                    "tiktok",
+                                    "snapchat",
+                                    "youtube",
+                                    "linkedin",
+                                    "whatsapp"
+                                  ],
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "format": "uri",
+                                  "maxLength": 2000,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "network",
+                                "url"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 10,
+                            "type": "array"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "trading_name": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ar": {
+                                "maxLength": 80,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "en": {
+                                "maxLength": 80,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       }
                     },
-                    "required": [
-                      "industry"
-                    ],
                     "type": "object"
                   },
                   "tenant": {
@@ -3979,13 +4490,13 @@
         "x-sedra-capability": "business.profile.update",
         "x-sedra-human-only": false,
         "x-sedra-mcp-tool": "business_profile_update",
-        "x-sedra-min-role": "owner",
+        "x-sedra-min-role": "manager",
         "x-sedra-platform-only": false,
         "x-sedra-requires-approval": false,
         "x-sedra-scope": "storefront:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
-        "x-sedra-untrusted-content": false,
+        "x-sedra-untrusted-content": true,
         "x-sedra-vendor-aware": false
       }
     },
@@ -4147,7 +4658,7 @@
     },
     "/sedra/agent/invoke/business.usage": {
       "post": {
-        "description": "The business's plan, enabled features, limits and current usage (products, team, media storage).",
+        "description": "The business's plan, enabled features, limits and current usage (products, team, media storage). allowances: usage against limits.products, limits.monthly_orders and limits.monthly_reservations (used, limit, percent; null limit = unlimited) and the billing period they count in.",
         "operationId": "business_usage",
         "requestBody": {
           "content": {
@@ -4524,10 +5035,20 @@
                         "items": {
                           "properties": {
                             "amount": {
-                              "description": "Amount in major units, e.g. 12.5 = 12.500 BHD",
-                              "maximum": 1000000,
-                              "minimum": 0,
-                              "type": "number"
+                              "anyOf": [
+                                {
+                                  "description": "Amount in major units, e.g. 12.5 = 12.500 BHD",
+                                  "maximum": 1000000,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "maxLength": 40,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              ],
+                              "description": "Amount in major units: a JSON number or an exact decimal string such as \"12.345\""
                             },
                             "variant_id": {
                               "type": "string"
@@ -4632,7 +5153,7 @@
     },
     "/sedra/agent/invoke/catalog.products.create": {
       "post": {
-        "description": "Creates a product in the selected business with one or more variants priced in the business currency, attaches it to the business's sales channel and seeds stock at the business's stock locations. Supports dry_run. Defaults to draft.",
+        "description": "Creates a product in the selected business with one or more variants priced in the business currency, attaches it to the business's sales channel and seeds stock at the business's stock locations. Supports dry_run. Defaults to draft. Creating it as published by an AI assistant or integration only creates an approval request for a manager or owner.",
         "operationId": "catalog_products_create",
         "requestBody": {
           "content": {
@@ -4711,11 +5232,49 @@
                       "variants": {
                         "items": {
                           "properties": {
+                            "barcode": {
+                              "description": "Your own or the retail barcode; unique within this business (any of barcode, EAN, UPC)",
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[\\x21-\\x7E]+(?: [\\x21-\\x7E]+)*$",
+                              "type": "string"
+                            },
+                            "ean": {
+                              "description": "EAN-8 or EAN-13 with a valid check digit",
+                              "maxLength": 13,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "height": {
+                              "description": "Height in centimetres",
+                              "maximum": 100000,
+                              "minimum": 0,
+                              "type": "number"
+                            },
+                            "hs_code": {
+                              "description": "Customs HS code",
+                              "maxLength": 14,
+                              "pattern": "^\\d{4}(?:[.\\s]?\\d{2}){0,3}$",
+                              "type": "string"
+                            },
                             "initial_stock": {
                               "default": 0,
                               "maximum": 1000000,
                               "minimum": 0,
                               "type": "integer"
+                            },
+                            "length": {
+                              "description": "Length in centimetres",
+                              "maximum": 100000,
+                              "minimum": 0,
+                              "type": "number"
+                            },
+                            "origin_country": {
+                              "description": "Country of origin, ISO 3166-1 alpha-2",
+                              "maxLength": 2,
+                              "minLength": 2,
+                              "pattern": "^[A-Za-z]{2}$",
+                              "type": "string"
                             },
                             "price": {
                               "description": "Amount in major units, e.g. 12.5 = 12.500 BHD",
@@ -4732,6 +5291,24 @@
                               "maxLength": 100,
                               "minLength": 1,
                               "type": "string"
+                            },
+                            "upc": {
+                              "description": "UPC-A (12 digits) with a valid check digit",
+                              "maxLength": 12,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "weight": {
+                              "description": "Weight in grams",
+                              "maximum": 10000000,
+                              "minimum": 0,
+                              "type": "number"
+                            },
+                            "width": {
+                              "description": "Width in centimetres",
+                              "maximum": 100000,
+                              "minimum": 0,
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -4945,7 +5522,7 @@
     },
     "/sedra/agent/invoke/catalog.products.get": {
       "post": {
-        "description": "Returns one product of the selected business by id or handle.",
+        "description": "Returns one product of the selected business. Give either id or handle (one of them is required).",
         "operationId": "catalog_products_get",
         "requestBody": {
           "content": {
@@ -5042,6 +5619,12 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "barcode": {
+                        "description": "Find the product and variant with this scanned code (barcode, EAN or UPC, exact match, this business only)",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      },
                       "category_id": {
                         "type": "string"
                       },
@@ -5156,7 +5739,7 @@
     },
     "/sedra/agent/invoke/catalog.products.update": {
       "post": {
-        "description": "Updates title, description, Arabic texts, status (draft/published), thumbnail or categories of a product in the selected business. Prices are changed with catalog.prices.bulk_update.",
+        "description": "Updates title, description, Arabic texts, status (draft/published), thumbnail or categories of a product in the selected business. Prices are changed with catalog.prices.bulk_update. Publishing a draft by an AI assistant or integration only creates an approval request for a manager or owner.",
         "operationId": "catalog_products_update",
         "requestBody": {
           "content": {
@@ -5209,8 +5792,16 @@
                         "type": "string"
                       },
                       "thumbnail": {
-                        "format": "uri",
-                        "type": "string"
+                        "anyOf": [
+                          {
+                            "format": "uri",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "null removes the thumbnail"
                       },
                       "title": {
                         "maxLength": 200,
@@ -5307,7 +5898,7 @@
     },
     "/sedra/agent/invoke/catalog.variants.create": {
       "post": {
-        "description": "Adds a variant (for example size M, colour red) to a product of the selected business, with its price in the business currency, optional SKU and initial stock at the first location. Supports dry_run.",
+        "description": "Adds a variant (for example size M, colour red) to a product of the selected business, with its price in the business currency, optional SKU and initial stock at the first location. On a published product, a variant added by an AI assistant or integration only creates an approval request for a manager or owner. Supports dry_run.",
         "operationId": "catalog_variants_create",
         "requestBody": {
           "content": {
@@ -5325,11 +5916,42 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "barcode": {
+                        "description": "Your own or the retail barcode; unique within this business (any of barcode, EAN, UPC)",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[\\x21-\\x7E]+(?: [\\x21-\\x7E]+)*$",
+                        "type": "string"
+                      },
+                      "ean": {
+                        "description": "EAN-8 or EAN-13 with a valid check digit",
+                        "maxLength": 13,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "height": {
+                        "description": "Height in centimetres",
+                        "maximum": 100000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "hs_code": {
+                        "description": "Customs HS code",
+                        "maxLength": 14,
+                        "pattern": "^\\d{4}(?:[.\\s]?\\d{2}){0,3}$",
+                        "type": "string"
+                      },
                       "initial_stock": {
                         "default": 0,
                         "maximum": 1000000,
                         "minimum": 0,
                         "type": "integer"
+                      },
+                      "length": {
+                        "description": "Length in centimetres",
+                        "maximum": 100000,
+                        "minimum": 0,
+                        "type": "number"
                       },
                       "manage_inventory": {
                         "default": true,
@@ -5349,6 +5971,13 @@
                         },
                         "type": "object"
                       },
+                      "origin_country": {
+                        "description": "Country of origin, ISO 3166-1 alpha-2",
+                        "maxLength": 2,
+                        "minLength": 2,
+                        "pattern": "^[A-Za-z]{2}$",
+                        "type": "string"
+                      },
                       "price": {
                         "maximum": 1000000,
                         "minimum": 0,
@@ -5365,6 +5994,24 @@
                         "maxLength": 100,
                         "minLength": 1,
                         "type": "string"
+                      },
+                      "upc": {
+                        "description": "UPC-A (12 digits) with a valid check digit",
+                        "maxLength": 12,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "weight": {
+                        "description": "Weight in grams",
+                        "maximum": 10000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "width": {
+                        "description": "Width in centimetres",
+                        "maximum": 100000,
+                        "minimum": 0,
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -5564,7 +6211,7 @@
     },
     "/sedra/agent/invoke/catalog.variants.update": {
       "post": {
-        "description": "Changes a variant's title, SKU, price (business currency) or whether stock is tracked. Stock levels are changed with inventory.levels.set. Supports dry_run.",
+        "description": "Changes a variant's title, SKU, barcode/EAN/UPC (unique within the business; null clears), weight in grams, length/width/height in centimetres, HS code, origin country, price (business currency) or whether stock is tracked. Stock levels are changed with inventory.levels.set. A price change by an AI assistant or integration only creates an approval request: nothing changes until a manager or owner approves it in the Sedra app. Other changes apply directly. Supports dry_run.",
         "operationId": "catalog_variants_update",
         "requestBody": {
           "content": {
@@ -5582,11 +6229,91 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "barcode": {
+                        "anyOf": [
+                          {
+                            "description": "Your own or the retail barcode; unique within this business (any of barcode, EAN, UPC)",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[\\x21-\\x7E]+(?: [\\x21-\\x7E]+)*$",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "ean": {
+                        "anyOf": [
+                          {
+                            "description": "EAN-8 or EAN-13 with a valid check digit",
+                            "maxLength": 13,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "height": {
+                        "anyOf": [
+                          {
+                            "description": "Height in centimetres",
+                            "maximum": 100000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "hs_code": {
+                        "anyOf": [
+                          {
+                            "description": "Customs HS code",
+                            "maxLength": 14,
+                            "pattern": "^\\d{4}(?:[.\\s]?\\d{2}){0,3}$",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "id": {
                         "type": "string"
                       },
+                      "length": {
+                        "anyOf": [
+                          {
+                            "description": "Length in centimetres",
+                            "maximum": 100000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "manage_inventory": {
                         "type": "boolean"
+                      },
+                      "origin_country": {
+                        "anyOf": [
+                          {
+                            "description": "Country of origin, ISO 3166-1 alpha-2",
+                            "maxLength": 2,
+                            "minLength": 2,
+                            "pattern": "^[A-Za-z]{2}$",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       },
                       "price": {
                         "maximum": 1000000,
@@ -5608,6 +6335,45 @@
                         "maxLength": 100,
                         "minLength": 1,
                         "type": "string"
+                      },
+                      "upc": {
+                        "anyOf": [
+                          {
+                            "description": "UPC-A (12 digits) with a valid check digit",
+                            "maxLength": 12,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "weight": {
+                        "anyOf": [
+                          {
+                            "description": "Weight in grams",
+                            "maximum": 10000000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "width": {
+                        "anyOf": [
+                          {
+                            "description": "Width in centimetres",
+                            "maximum": 100000,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -5695,7 +6461,7 @@
     },
     "/sedra/agent/invoke/customers.get": {
       "post": {
-        "description": "A customer of this business: profile, order and reservation history with this business only, spending, notes and communication preferences. Never shows activity with other businesses. Contact details are masked for AI assistants.",
+        "description": "A customer of this business: profile, order and reservation history with this business only, spending, notes and communication preferences. Never shows activity with other businesses. For AI assistants names and contact details are withheld (has_email and has_phone say whether they exist).",
         "operationId": "customers_get",
         "requestBody": {
           "content": {
@@ -5782,7 +6548,7 @@
     },
     "/sedra/agent/invoke/customers.list": {
       "post": {
-        "description": "Lists customers of the selected business. Emails and phone numbers are masked; addresses and payment data are never returned.",
+        "description": "Lists customers of the selected business. Emails and phone numbers are masked; addresses and payment data are never returned. For AI assistants names and contact details are withheld (has_email, has_phone).",
         "operationId": "customers_list",
         "requestBody": {
           "content": {
@@ -5792,6 +6558,18 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "kind": {
+                        "default": "all",
+                        "enum": [
+                          "all",
+                          "business",
+                          "retail",
+                          "business_only",
+                          "retail_only",
+                          "both_only"
+                        ],
+                        "type": "string"
+                      },
                       "limit": {
                         "default": 20,
                         "maximum": 100,
@@ -5998,7 +6776,7 @@
     },
     "/sedra/agent/invoke/customers.search": {
       "post": {
-        "description": "Searches this business's customers (name or email) with spending and activity, for segmentation (for example repeat buyers or customers who have not ordered for a while). Contact details are masked for AI assistants.",
+        "description": "Searches this business's customers (name or email; people only, AI assistants cannot search by name, email or phone) with spending and activity, for segmentation (for example repeat buyers or customers who have not ordered for a while). For AI assistants names and contact details are withheld (has_email and has_phone say whether they exist).",
         "operationId": "customers_search",
         "requestBody": {
           "content": {
@@ -6012,6 +6790,18 @@
                         "maxLength": 200,
                         "type": "string"
                       },
+                      "kind": {
+                        "default": "all",
+                        "enum": [
+                          "all",
+                          "business",
+                          "retail",
+                          "business_only",
+                          "retail_only",
+                          "both_only"
+                        ],
+                        "type": "string"
+                      },
                       "limit": {
                         "default": 25,
                         "maximum": 100,
@@ -6023,7 +6813,12 @@
                         "type": "string"
                       },
                       "sort": {
-                        "maxLength": 30,
+                        "enum": [
+                          "activity",
+                          "name",
+                          "created",
+                          "company"
+                        ],
                         "type": "string"
                       }
                     },
@@ -6095,7 +6890,7 @@
     },
     "/sedra/agent/invoke/delivery.options.create": {
       "post": {
-        "description": "Adds a delivery option (flat fee) or a pickup point (with address, usually free) to the selected business's checkout. Supports dry_run.",
+        "description": "Adds a delivery option (flat fee) or a pickup point (with address, usually free) to the selected business's checkout. Added enabled by an AI assistant or integration, it only creates an approval request for a manager or owner (add it with enabled=false to prepare it). Supports dry_run.",
         "operationId": "delivery_options_create",
         "requestBody": {
           "content": {
@@ -6270,7 +7065,7 @@
     },
     "/sedra/agent/invoke/delivery.options.delete": {
       "post": {
-        "description": "Removes a delivery option or pickup point from the selected business's checkout. Past orders keep their delivery details. To hide it temporarily, set enabled=false instead. Supports dry_run.",
+        "description": "Removes a delivery option or pickup point from the selected business's checkout. Past orders keep their delivery details. To hide it temporarily, set enabled=false instead. Removing a paid option while a cheaper one stays enabled, by an AI assistant or integration, only creates an approval request. Supports dry_run.",
         "operationId": "delivery_options_delete",
         "requestBody": {
           "content": {
@@ -6455,7 +7250,7 @@
     },
     "/sedra/agent/invoke/delivery.options.update": {
       "post": {
-        "description": "Changes the name, description, fee, pickup address or availability (enabled) of a delivery option of the selected business. Supports dry_run.",
+        "description": "Changes the name, description, fee, pickup address or availability (enabled) of a delivery option of the selected business. By an AI assistant or integration, a fee change, enabling an option, or disabling a paid option while a cheaper one stays enabled only creates an approval request: nothing changes until a manager or owner approves it in the Sedra app. Supports dry_run.",
         "operationId": "delivery_options_update",
         "requestBody": {
           "content": {
@@ -6928,7 +7723,7 @@
     },
     "/sedra/agent/invoke/domains.add": {
       "post": {
-        "description": "Adds a hostname for the website (a sedra.one subdomain, or a custom domain the business owns) and returns the DNS records to create. Custom domains need the custom_domains plan feature and ownership proof (TXT record). Owners only. Supports dry_run.",
+        "description": "Adds a custom domain the business owns on top of its free address sedra.one/<address> and returns the DNS instructions (EN and AR, tailored to the DNS provider when it can be detected). The default is www.<domain> (a CNAME to sites.sedra.one plus an ownership TXT record); a root domain is connected as www unless connect_apex is true, and the instructions say how to redirect the root to www at the provider. Verification, SSL and activation then run automatically (every 10 to 15 minutes); domains.check forces a re-check. The response carries step: dns_required, verifying, ssl_pending, active or error, with step_message and readable errors (en, ar). Needs the custom_domains plan feature. name.sedra.one subdomains are no longer offered. Refuses at Sedra's included custom domain capacity (owner approval needed). Owners only. Supports dry_run.",
         "operationId": "domains_add",
         "requestBody": {
           "content": {
@@ -6946,6 +7741,10 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "connect_apex": {
+                        "description": "true connects a root domain directly (best effort, needs ALIAS or CNAME flattening); default connects www.<domain>",
+                        "type": "boolean"
+                      },
                       "hostname": {
                         "maxLength": 253,
                         "minLength": 4,
@@ -7037,7 +7836,7 @@
     },
     "/sedra/agent/invoke/domains.check": {
       "post": {
-        "description": "Checks a domain's DNS ownership record and HTTPS and reports its status (pending_verification, verified, provisioning, active, failed).",
+        "description": "Re-checks a domain now: the DNS ownership record and Cloudflare's hostname and SSL status (this also runs automatically every 10 to 15 minutes). Reports status (pending_verification, verified, provisioning, active, failed) and the merchant step (dns_required, verifying, ssl_pending, active, error) with step_message and readable errors (en, ar).",
         "operationId": "domains_check",
         "requestBody": {
           "content": {
@@ -7144,7 +7943,7 @@
     },
     "/sedra/agent/invoke/domains.list": {
       "post": {
-        "description": "The business's hostnames with status and the DNS records needed (verification secrets are never returned).",
+        "description": "The business's custom domains with status, the merchant step (dns_required, verifying, ssl_pending, active, error), step_message and readable errors (en, ar), and the DNS records needed (verification secrets are never returned). The free address sedra.one/<address> is always on and is not listed here.",
         "operationId": "domains_list",
         "requestBody": {
           "content": {
@@ -7432,7 +8231,7 @@
     },
     "/sedra/agent/invoke/finance.reconciliation": {
       "post": {
-        "description": "Compares online gateway payments with the provider's own records for a period and lists differences that need attention. Offline payments are not part of this check (use finance.offline_summary and payments.records.list).",
+        "description": "Compares online gateway payments with the provider's own records for a period and lists differences that need attention, newest first. Paged: count is every gateway payment in the period; pass next_cursor back as cursor for the next page (null on the last page). Offline payments are not part of this check (use finance.offline_summary and payments.records.list).",
         "operationId": "finance_reconciliation",
         "requestBody": {
           "content": {
@@ -7442,6 +8241,11 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "cursor": {
+                        "description": "next_cursor from the previous page",
+                        "maxLength": 40,
+                        "type": "string"
+                      },
                       "from": {
                         "format": "date-time",
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
@@ -7682,7 +8486,7 @@
     },
     "/sedra/agent/invoke/finance.transactions": {
       "post": {
-        "description": "The orders and reservations behind the sales report (same filters), newest first, each with totals, paid amount, payment method and payment status. Use it to list unpaid orders (payment_status=not_paid) or to check a figure.",
+        "description": "The orders and reservations behind the sales report (same filters), newest first, each with totals, paid amount, payment method and payment status. Use it to list unpaid orders (payment_status=not_paid) or to check a figure. Canceled orders and reservations are left out of unpaid filters (not_paid, partially_paid) unless include_canceled is true.",
         "operationId": "finance_transactions",
         "requestBody": {
           "content": {
@@ -7728,6 +8532,9 @@
                         "format": "date-time",
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
                         "type": "string"
+                      },
+                      "include_canceled": {
+                        "type": "boolean"
                       },
                       "interval": {
                         "enum": [
@@ -8069,7 +8876,7 @@
     },
     "/sedra/agent/invoke/inventory.stock_locations.list": {
       "post": {
-        "description": "Lists the selected business's stock locations (warehouses, shops, vending machines).",
+        "description": "Lists the selected business's stock locations (warehouses, shops, vending machines). Each branch includes its saved structured address (sedra_address, as set with locations.address.set, or null) with address_ready and address_missing.",
         "operationId": "inventory_stock_locations_list",
         "requestBody": {
           "content": {
@@ -9902,7 +10709,7 @@
     },
     "/sedra/agent/invoke/orders.create": {
       "post": {
-        "description": "Creates an order for a customer or a guest (phone, walk-in, WhatsApp). It is created pending and NOT PAID, with stock reserved. Payment is never recorded by this operation. Supports dry_run.",
+        "description": "Records an order that business staff take in person or by phone, WhatsApp or at a point of sale. This is the offline path: guest checkout is prohibited online (owner decision 2026-12-04), but the customer does not have to sign in with Google, Apple or a mobile code here. Identify the customer with customer_id (an existing customer of the business) or with contact (phone and/or email for the receipt; at least one is required, otherwise staff_identification_required). When the contact matches a verified contact of a customer this business already has, the order is linked to that customer (identity customer); in every other case, including a Sedra customer of another business, it is recorded with the unverified contact and flagged identity staff_recorded, with an identical response (never merged into an account on an unproven email or number, and no business-customer link is created). contact needs a signed-in staff member (app session, operator role or higher): API credentials, AI connections and devices can only use customer_id (staff_only otherwise), so an online client cannot record an order without identity. guest is the deprecated name of contact. The order is created pending and NOT PAID, with stock reserved. Payment is never recorded by this operation. Supports dry_run.",
         "operationId": "orders_create",
         "requestBody": {
           "content": {
@@ -9920,6 +10727,32 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "bill_to": {
+                        "enum": [
+                          "personal",
+                          "business"
+                        ],
+                        "type": "string"
+                      },
+                      "contact": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "email": {
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 120,
+                            "type": "string"
+                          },
+                          "phone": {
+                            "maxLength": 40,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
                       "customer_id": {
                         "type": "string"
                       },
@@ -9940,6 +10773,26 @@
                             "type": "string"
                           }
                         },
+                        "type": "object"
+                      },
+                      "installments": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "count": {
+                            "maximum": 12,
+                            "minimum": 2,
+                            "type": "integer"
+                          },
+                          "interval_days": {
+                            "maximum": 92,
+                            "minimum": 7,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "count",
+                          "interval_days"
+                        ],
                         "type": "object"
                       },
                       "items": {
@@ -10075,7 +10928,7 @@
             "sedra_api_key": []
           }
         ],
-        "summary": "Create a manual order",
+        "summary": "Record an assisted or offline order",
         "tags": [
           "orders"
         ],
@@ -10336,7 +11189,7 @@
     },
     "/sedra/agent/invoke/orders.get": {
       "post": {
-        "description": "Returns one order of the selected business including items, totals, payments and fulfillments.",
+        "description": "Returns one order of the selected business including items, totals, payments, fulfillments and the preparation status with its timestamps. For AI assistants names and contact details are withheld (has_* booleans) and ship_to keeps city, province and country only.",
         "operationId": "orders_get",
         "requestBody": {
           "content": {
@@ -10421,7 +11274,7 @@
     },
     "/sedra/agent/invoke/orders.list": {
       "post": {
-        "description": "Lists the selected business's orders, newest first, with payment and fulfillment status. Customer emails are masked.",
+        "description": "Lists the selected business's orders, newest first, with payment, fulfillment and preparation status (preparation_status: placed, accepted, preparing, ready or canceled; an order with a fulfilment reads as ready). Customer emails are masked; for AI assistants they are withheld (has_customer_email).",
         "operationId": "orders_list",
         "requestBody": {
           "content": {
@@ -10493,8 +11346,19 @@
                         ],
                         "type": "string"
                       },
+                      "preparation_status": {
+                        "description": "placed, accepted, preparing, ready (includes orders with a fulfilment) or canceled. Vendor seats filter on their own step",
+                        "enum": [
+                          "placed",
+                          "accepted",
+                          "preparing",
+                          "ready",
+                          "canceled"
+                        ],
+                        "type": "string"
+                      },
                       "q": {
-                        "description": "Order number (#1042), customer name or email",
+                        "description": "Order number (#1042), customer name or email. AI assistants: order number or order id only",
                         "maxLength": 100,
                         "type": "string"
                       },
@@ -10726,8 +11590,18 @@
                     "additionalProperties": false,
                     "properties": {
                       "amount": {
-                        "exclusiveMinimum": 0,
-                        "type": "number"
+                        "anyOf": [
+                          {
+                            "exclusiveMinimum": 0,
+                            "type": "number"
+                          },
+                          {
+                            "maxLength": 40,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        ],
+                        "description": "Amount in major units: a JSON number or an exact decimal string such as \"12.345\" (at most the currency's decimals)"
                       },
                       "note": {
                         "maxLength": 500,
@@ -12357,7 +13231,7 @@
     },
     "/sedra/agent/invoke/platform.capabilities": {
       "post": {
-        "description": "Lists every Sedra capability with its input schema, required scope and whether it needs approval. Only capabilities you hold the scope for are marked usable.",
+        "description": "Lists every Sedra capability with its input schema, required scope and whether it needs approval. Capabilities this identity can call (scope, people-only and role) are marked usable.",
         "operationId": "platform_capabilities",
         "requestBody": {
           "content": {
@@ -12501,7 +13375,7 @@
     },
     "/sedra/agent/invoke/promotions.create": {
       "post": {
-        "description": "Creates an order-level discount code for the selected business (percentage or fixed amount in the business currency). Created as draft unless activate=true. Supports dry_run.",
+        "description": "Creates an order-level discount code for the selected business (percentage or fixed amount in the business currency). Created as draft unless activate=true. Creating it active by an AI assistant or integration only creates an approval request for a manager or owner. Supports dry_run.",
         "operationId": "promotions_create",
         "requestBody": {
           "content": {
@@ -12536,9 +13410,18 @@
                         "type": "string"
                       },
                       "value": {
-                        "exclusiveMinimum": 0,
-                        "maximum": 100000,
-                        "type": "number"
+                        "anyOf": [
+                          {
+                            "exclusiveMinimum": 0,
+                            "maximum": 100000,
+                            "type": "number"
+                          },
+                          {
+                            "pattern": "^\\d{1,6}(\\.\\d+)?$",
+                            "type": "string"
+                          }
+                        ],
+                        "description": "A JSON number or an exact decimal string; a fixed value has at most the currency's decimals"
                       }
                     },
                     "required": [
@@ -12807,7 +13690,7 @@
     },
     "/sedra/agent/invoke/promotions.set_status": {
       "post": {
-        "description": "Changes a promotion's status (active / inactive / draft) in the selected business.",
+        "description": "Changes a promotion's status (active / inactive / draft) in the selected business. Activating by an AI assistant or integration only creates an approval request for a manager or owner. Supports dry_run.",
         "operationId": "promotions_set_status",
         "requestBody": {
           "content": {
@@ -13202,7 +14085,7 @@
     },
     "/sedra/agent/invoke/reports.inventory": {
       "post": {
-        "description": "Stock totals per variant for the selected business plus a list of low-stock items at or below the threshold (default 5).",
+        "description": "Stock totals for the selected business. out_of_stock and summary use the business overview's definition: per variant of a published product that tracks inventory, available quantity summed across the business's locations (out = 0, low = 1 to 5). low_stock_variants lists variants at or below the threshold (default 5) with their per-location rows; low_stock keeps the per-location rows at or below the threshold.",
         "operationId": "reports_inventory",
         "requestBody": {
           "content": {
@@ -13582,7 +14465,7 @@
     },
     "/sedra/agent/invoke/storefront.content.get": {
       "post": {
-        "description": "Returns the selected business's editable storefront content (announcement bar, hero texts, SEO description) and theme tokens.",
+        "description": "Returns the selected business's LIVE (published) storefront content (announcement bar, hero texts, SEO description) and theme tokens. The unpublished draft is website.get.",
         "operationId": "storefront_content_get",
         "requestBody": {
           "content": {
@@ -13660,7 +14543,7 @@
     },
     "/sedra/agent/invoke/storefront.content.update": {
       "post": {
-        "description": "Updates bilingual storefront content (announcement, hero title/subtitle, SEO description) for the selected business. Theme colors are changed with theme_tokens (hex colors only). Supports dry_run.",
+        "description": "DEPRECATED: use website.update_draft. Kept for compatibility, with the same input and response plus draft fields. It no longer writes the live storefront: the announcement, hero title/subtitle, SEO description and theme colours (hex only) go into the website DRAFT through the same validation as website.update_draft (schema, content safety, colour contrast 4.5:1), and go live only when the draft is published (website.publish, a person approves). Supports dry_run.",
         "operationId": "storefront_content_update",
         "requestBody": {
           "content": {
@@ -13815,7 +14698,7 @@
             "sedra_api_key": []
           }
         ],
-        "summary": "Update storefront content",
+        "summary": "Update storefront content (deprecated: use website.update_draft)",
         "tags": [
           "storefront"
         ],
@@ -13829,7 +14712,7 @@
         "x-sedra-scope": "storefront:write",
         "x-sedra-supports-dry-run": true,
         "x-sedra-tenant-scoped": true,
-        "x-sedra-untrusted-content": false,
+        "x-sedra-untrusted-content": true,
         "x-sedra-vendor-aware": false
       }
     },
@@ -13985,7 +14868,7 @@
     },
     "/sedra/agent/invoke/website.apply_template": {
       "post": {
-        "description": "Builds a professional website DRAFT for a theme from the business's real data (name, categories, products, delivery options, pickup points, enabled payment methods). Nothing is invented. Use dry_run to see the proposed draft first; then refine it with website.update_draft. Nothing is published.",
+        "description": "Builds a professional website DRAFT for a theme from the business's real data. New websites use the Sedra theme (ADR 0020); theme_id other than sedra or the website's own current theme is refused with theme_retired (name, categories, products, delivery options, pickup points, enabled payment methods). Nothing is invented. The Sedra theme (the platform default) also applies the industry preset (artwork, accent, section order; pass industry to choose one). mode=switch is a theme switch that keeps all content and changes only the design tokens. Moving a website from a legacy theme to the Sedra theme cannot be reversed except by restoring an earlier published version: tell the merchant this and get their confirmation before switching. Use dry_run to see the proposed draft first; then refine it with website.update_draft. Nothing is published.",
         "operationId": "website_apply_template",
         "requestBody": {
           "content": {
@@ -14007,9 +14890,23 @@
                         "maxLength": 32,
                         "type": "string"
                       },
+                      "industry": {
+                        "description": "Sedra theme: the industry preset to use (default: the business industry)",
+                        "maxLength": 40,
+                        "type": "string"
+                      },
                       "keep_colors": {
                         "default": false,
                         "type": "boolean"
+                      },
+                      "mode": {
+                        "default": "replace",
+                        "description": "switch keeps all content and changes only design tokens (theme switching)",
+                        "enum": [
+                          "replace",
+                          "switch"
+                        ],
+                        "type": "string"
                       },
                       "motion": {
                         "enum": [
@@ -14284,7 +15181,7 @@
     },
     "/sedra/agent/invoke/website.get": {
       "post": {
-        "description": "Theme, draft configuration (branding, sections, pages, navigation, SEO) with its draft_revision, and the published version. Send draft_revision back as if_revision when editing.",
+        "description": "Theme, draft configuration (branding, sections, pages, navigation, SEO) with its draft_revision, the published version, and published_state (live, unpublished = taken offline, never_published). Send draft_revision back as if_revision when editing.",
         "operationId": "website_get",
         "requestBody": {
           "content": {
@@ -14362,7 +15259,7 @@
     },
     "/sedra/agent/invoke/website.preview_link": {
       "post": {
-        "description": "Creates a private 24-hour link that shows the unpublished draft exactly as customers would see it. Share it with the owner to review before publishing.",
+        "description": "Creates a private 24-hour link that shows the unpublished draft exactly as customers would see it. Share it with the owner to review before publishing. With theme_id it shows that theme built from the business's real products and categories, without changing the draft; only the Sedra theme or the website's own theme can be previewed (theme_retired otherwise).",
         "operationId": "website_preview_link",
         "requestBody": {
           "content": {
@@ -14379,7 +15276,17 @@
                   },
                   "input": {
                     "additionalProperties": false,
-                    "properties": {},
+                    "properties": {
+                      "theme_id": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "theme_version": {
+                        "maximum": 9007199254740991,
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
                     "type": "object"
                   },
                   "tenant": {
@@ -14462,7 +15369,7 @@
     },
     "/sedra/agent/invoke/website.publish": {
       "post": {
-        "description": "Publishes the current draft as a new version visible to customers. AI assistants only create an approval request; a person approves it in the Sedra app.",
+        "description": "Publishes the current draft as a new version visible to customers (an offline website comes back online with it). AI assistants only create an approval request; a person approves it in the Sedra app.",
         "operationId": "website_publish",
         "requestBody": {
           "content": {
@@ -14682,7 +15589,7 @@
     },
     "/sedra/agent/invoke/website.schema": {
       "post": {
-        "description": "Everything needed to design a website without guessing: the JSON schema of the website configuration, every section type with its fields, themes with default design tokens and supported sections, fonts, animations (CSS only, respecting reduced motion) and feature icons. Read this before a redesign.",
+        "description": "Everything needed to design a website without guessing: the JSON schema of the website configuration, every section type with its fields, themes with default design tokens and supported sections, fonts, animations (CSS only, respecting reduced motion), feature icons, and the editing contract (which keys AI may change in the draft, the mandatory rules that are errors, the advisory mobile-first recommendations that are warnings, media fields and every validation code). Read this before a redesign.",
         "operationId": "website_schema",
         "requestBody": {
           "content": {
@@ -14698,7 +15605,9 @@
                           "all",
                           "config",
                           "sections",
-                          "themes"
+                          "themes",
+                          "contract",
+                          "studio"
                         ],
                         "type": "string"
                       }
@@ -14765,7 +15674,7 @@
     },
     "/sedra/agent/invoke/website.status": {
       "post": {
-        "description": "Whether the website is published, its address, theme, last publication and whether the draft has unpublished changes.",
+        "description": "Whether the website is published, its address, the theme customers see (published_theme_id) and the draft's theme (theme_id, draft_theme_id; theme_change_unpublished when they differ), last publication, whether the draft has unpublished changes (a theme switch counts), and published_state (live, unpublished = taken offline, never_published).",
         "operationId": "website_status",
         "requestBody": {
           "content": {
@@ -14843,7 +15752,7 @@
     },
     "/sedra/agent/invoke/website.update_draft": {
       "post": {
-        "description": "Updates the website DRAFT in one validated step (top-level keys replace: branding, announcement, seo, contact, social, navigation, footer, home, pages; optional theme_id). A complete redesign is one call with several keys. Read website.schema for every section, field and animation. Pass if_revision (from website.get) so a concurrent edit in the Sedra app is never overwritten (409 revision_conflict). Only https links; nothing is published. Supports dry_run.",
+        "description": "Updates the website DRAFT in one validated step; nothing is live and nothing is published (publishing is website.publish, an approval a person gives once). AI assistants may change content and presentation directly: announcement, seo, home, pages, branding (colours, fonts, radius, header, motion; merged one level deep so send only what changes), navigation and footer; optional theme_id (only sedra, or the theme the website already has: any other theme is refused with theme_retired). A complete redesign is one call with several keys. The business name, logo, favicon, contact details, opening hours and social links belong to the business profile (business.profile.update) and are refused here for AI (profile_owned_key). Read website.schema first: every section, field, media field, animation, the mandatory rules (errors) and the advisory mobile-first recommendations (warnings), and every validation code. Pass if_revision (from website.get) so a concurrent edit is never overwritten (409 revision_conflict). dry_run returns the same outcome as website.validate_draft: valid, issues (errors), warnings, normalized_patch. A change with issues is refused (400 draft_validation_failed); warnings are saved.",
         "operationId": "website_update_draft",
         "requestBody": {
           "content": {
@@ -14861,6 +15770,15 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "assisted_by": {
+                        "enum": [
+                          "on_device",
+                          "cloud",
+                          "template",
+                          "manual"
+                        ],
+                        "type": "string"
+                      },
                       "if_revision": {
                         "maxLength": 32,
                         "type": "string"

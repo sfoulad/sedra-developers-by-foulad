@@ -45,6 +45,15 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: { name: site, path: dist, retention-days: 7 }
 
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      # gitleaks v8.24.0, pinned by digest (the same image sedra-erp pins). Scans every commit, with .gitleaks.toml.
+      - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks@sha256:2bcceac45179b3a91bff11a824d0fb952585b429e54fc928728b1d4d5c3e5176 detect --source /repo --redact -v --config /repo/.gitleaks.toml
   swift-generated-clients:
     # Apple's swift-openapi-generator builds clients from the published contracts and decodes live responses.
     runs-on: macos-latest

@@ -1,0 +1,6 @@
+title = "Sedra developer portal gitleaks"
+[extend]
+useDefault = true
+[allowlist]
+description = "Publishable storefront keys are public by design (CLAUDE.md golden rule 3): they only select a storefront and are shown in the guides and examples."
+regexes = ['''pk_[0-9a-f]{64}''']

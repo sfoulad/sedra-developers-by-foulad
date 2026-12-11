@@ -1,0 +1,12 @@
+# Review ownership. It takes effect as a requirement only where branch protection or a ruleset requires code-owner
+# review; otherwise it only requests reviews (a private repository on a free plan does not enforce it). The author
+# of a pull request cannot approve it, so a single-owner repository needs a bypass or a second reviewer to enforce it.
+*                       @sfoulad
+/.claude/               @sfoulad
+/CLAUDE.md              @sfoulad
+/AGENTS.md              @sfoulad
+/.github/               @sfoulad
+/wrangler.jsonc         @sfoulad
+/specs/allowlist.json   @sfoulad
+/scripts/               @sfoulad
+/NOTICE                 @sfoulad

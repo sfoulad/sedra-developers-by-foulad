@@ -2,6 +2,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
+import { execFileSync } from "node:child_process"
 
 const specs = Object.fromEntries(["agent", "storefront", "app", "device"].map((k) => [k, JSON.parse(fs.readFileSync(`specs/public/${k}.json`, "utf8"))]))
 const allow = JSON.parse(fs.readFileSync("specs/allowlist.json", "utf8"))
@@ -67,4 +68,37 @@ test("public contracts use Sedra names only", () => {
     assert.ok(!/medusa/i.test(blob), `${k} mentions the upstream engine name`)
     assert.ok(!/foulad/i.test(blob), `${k} mentions a legacy name or path`)
   }
+})
+
+// ---- The internal contract and the names of unpublished operations never enter this public repository ----
+const tracked = () => execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean)
+
+test("the internal agent contract and private spec folders are not tracked", () => {
+  for (const f of tracked()) {
+    assert.ok(!/(^|\/)agent-live\.json$/.test(f), `${f} is the internal contract; keep it in the ignored specs/private/ path`)
+    assert.ok(!f.startsWith("specs/private/") && !f.startsWith(".private/"), `${f} is in a private path`)
+    assert.ok(!/held-back/i.test(f), `${f} would list unpublished operations`)
+  }
+  const ignore = fs.readFileSync(".gitignore", "utf8")
+  assert.match(ignore, /^specs\/private\/$/m)
+})
+
+test("the committed sync report carries counts only, never operation names", () => {
+  const r = JSON.parse(fs.readFileSync("specs/sync-report.json", "utf8"))
+  for (const [k, v] of Object.entries(r.held_back ?? {})) assert.equal(typeof v, "number", `held_back.${k} must be a count`)
+  assert.ok(Array.isArray(r.removed?.agent) && r.removed.agent.every((id) => allow.agent.includes(id)), "removed.agent may only name allowlisted (published) operations")
+})
+
+test("no tracked file names an unpublished operation (checked whenever the private held-back list exists locally)", (t) => {
+  if (!fs.existsSync("specs/private/held-back.json")) return t.skip("no private held-back list in this checkout (run npm run sync:specs to create it)")
+  const names = JSON.parse(fs.readFileSync("specs/private/held-back.json", "utf8")).agent ?? []
+  assert.ok(names.length > 0)
+  const published = new Set(allow.agent)
+  const hits = []
+  for (const f of tracked()) {
+    if (!/\.(md|mdx|json|ya?ml|mjs|js|ts|astro|txt|html|swift|sh)$/.test(f) || /^(package-lock\.json|specs\/source\/medusa-)/.test(f)) continue
+    const text = fs.readFileSync(f, "utf8")
+    for (const n of names) if (!published.has(n) && new RegExp(`(^|[^A-Za-z0-9_])${n}([^A-Za-z0-9_]|$)`).test(text)) hits.push(`${f}: ${n}`)
+  }
+  assert.deepEqual(hits, [], "unpublished operation names found in the public repository")
 })

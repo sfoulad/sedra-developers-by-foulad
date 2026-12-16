@@ -31,7 +31,7 @@ upstream file:
 ## Pipeline
 
 1. **Sync** (`npm run sync:specs`): fetch the live agent contract, remove human-only capabilities, keep only operations in [`specs/allowlist.json`](https://github.com/sfoulad/sedra-developers-by-foulad/blob/main/specs/allowlist.json), collect the schemas the allowed operations use, and merge the shared Sedra error model.
-2. **Hold back**: any new backend operation that is not in the allowlist is excluded and listed in `specs/sync-report.json`. A person adds it to the allowlist in a reviewed pull request.
+2. **Hold back**: any new backend operation that is not in the allowlist is excluded and counted in `specs/sync-report.json` (the names stay private). A person adds it to the allowlist in a reviewed pull request.
 3. **Lint**: Redocly validates every contract (OpenAPI 3.1 structure, resolvable references, security defined on every operation).
 4. **Safety tests**: no admin, developer-login, backup or internal paths; no human-only capabilities; no credential-like strings; every operation declares security; every write requires an idempotency key.
 5. **Contract tests** against the live development API: published operations still exist, documented errors and status codes match, tenant-scoped endpoints behave as documented, real responses validate against the schemas, generated Swift clients decode them, and the MCP catalog matches the live `tools/list`.

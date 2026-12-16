@@ -1,6 +1,6 @@
 name: sync-specs
 # Pulls the live backend contract daily. Changes arrive as a pull request for human review:
-# new backend operations are held back by specs/allowlist.json and listed in specs/sync-report.json.
+# new backend operations are held back by specs/allowlist.json and counted in specs/sync-report.json (names stay private).
 on:
   schedule:
     - cron: "17 5 * * *"
@@ -22,20 +22,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet -- specs/public specs/source/agent-live.json && { echo "No contract changes"; exit 0; }
+          git diff --quiet -- specs/public specs/sync-report.json && { echo "No contract changes"; exit 0; }
           BR=sync/specs-$(date -u +%Y%m%d)
           git config user.name "sedra-docs-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BR"
           git add specs
           git commit -m "chore(specs): sync contracts from api.sedra.one"
           git push -f origin "$BR"
-          HELD=$(node -e 'const r=require("./specs/sync-report.json");console.log((r.held_back.agent||[]).join(", ")||"none")')
+          HELD=$(node -e 'const r=require("./specs/sync-report.json");console.log(r.held_back.agent||0)')
           npm run validate:responses || echo "::warning::Live responses do not match the contract; see the PR checks"
           gh pr create --head "$BR" --title "Sync API contracts $(date -u +%F)" --body "Automated contract sync from the live backend.
 
-          Held back (not in allowlist, NOT published): $HELD
+          Held back (not in allowlist, NOT published): $HELD operation(s); names are not listed in this public repository
 
-          Review specs/sync-report.json. To publish a held-back operation, add it to specs/allowlist.json in this PR and update the guides." || echo "PR already open"
+          Review specs/sync-report.json (counts only). To publish a held-back operation, add it to specs/allowlist.json in this PR and update the guides." || echo "PR already open"
           # GITHUB_TOKEN events do not trigger workflows, except workflow_dispatch: start CI on the branch explicitly.
           # Its check runs attach to the branch head commit and appear on the PR.
           gh workflow run ci.yml --ref "$BR"

@@ -8,7 +8,7 @@
  * Nothing new is published automatically: operations missing from specs/allowlist.json are
  * reported in specs/sync-report.json and excluded until a reviewer adds them.
  *
- *   node scripts/sync-specs.mjs [--offline]   (offline = reuse specs/source/agent-live.json)
+ *   node scripts/sync-specs.mjs [--offline]   (offline = reuse the private specs/private/agent-live.json)
  */
 import fs from "node:fs"
 import { load as yamlLoad } from "js-yaml"
@@ -21,6 +21,11 @@ const write = (p, o) => fs.writeFileSync(p, JSON.stringify(sortKeys(o), null, 2)
 const allow = read("specs/allowlist.json")
 const common = read("specs/source/common.yaml")
 const report = { generated_at: new Date().toISOString(), held_back: {}, removed: {}, counts: {} }
+// The live document lists every backend operation, published or not. It stays out of this public repository (specs/private/ is ignored);
+// the names of held-back operations go to the same private folder. Only counts are written to the committed report.
+const PRIVATE_DIR = "specs/private"
+const LIVE_PATH = `${PRIVATE_DIR}/agent-live.json`
+const heldBackNames = { agent: [] }
 
 function sortKeys(v) {
   if (Array.isArray(v)) return v.map(sortKeys)
@@ -84,12 +89,13 @@ function sanitize(v) {
 /* ---------------- Agent API ---------------- */
 async function agent() {
   let live
-  if (OFFLINE) live = read("specs/source/agent-live.json")
+  if (OFFLINE) live = read(LIVE_PATH)
   else {
     const r = await fetch(AGENT_URL)
     if (!r.ok) throw new Error(`Agent OpenAPI fetch failed: ${r.status}`)
     live = await r.json()
-    write("specs/source/agent-live.json", live)
+    fs.mkdirSync(PRIVATE_DIR, { recursive: true })
+    write(LIVE_PATH, live)
   }
   const approved = new Set(allow.agent)
   const paths = {}
@@ -99,7 +105,7 @@ async function agent() {
     if (!op) continue
     seen.add(op.operationId)
     if (op["x-sedra-human-only"] || op["x-sedra-platform-only"]) continue // people-only or platform-admin-only: never public
-    if (!approved.has(op.operationId)) { (report.held_back.agent ??= []).push(op.operationId); continue }
+    if (!approved.has(op.operationId)) { heldBackNames.agent.push(op.operationId); continue }
     op.description = String(op.description ?? "").replace(/\n\nScope: .*$/s, "")
     op.security = [{ sedra_api_key: [] }]
     op.responses = {
@@ -214,5 +220,8 @@ const out = {
 }
 fs.mkdirSync("specs/public", { recursive: true })
 for (const [k, v] of Object.entries(out)) write(`specs/public/${k}.json`, v)
+report.held_back = { agent: heldBackNames.agent.length }
+fs.mkdirSync(PRIVATE_DIR, { recursive: true })
+write(`${PRIVATE_DIR}/held-back.json`, heldBackNames)
 write("specs/sync-report.json", report)
-console.log(JSON.stringify(report.counts), report.held_back.agent?.length ? `HELD BACK (not in allowlist): ${report.held_back.agent.join(", ")}` : "nothing held back", report.removed.agent?.length ? `REMOVED upstream: ${report.removed.agent}` : "")
+console.log(JSON.stringify(report.counts), heldBackNames.agent.length ? `HELD BACK (not in allowlist): ${heldBackNames.agent.length} operation(s); names in ${PRIVATE_DIR}/held-back.json (private, not committed)` : "nothing held back", report.removed.agent?.length ? `REMOVED upstream: ${report.removed.agent}` : "")

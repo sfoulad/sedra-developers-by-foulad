@@ -92,7 +92,7 @@ test("the committed sync report carries counts only, never operation names", () 
 test("no tracked file names an unpublished operation (checked whenever the private held-back list exists locally)", (t) => {
   if (!fs.existsSync("specs/private/held-back.json")) return t.skip("no private held-back list in this checkout (run npm run sync:specs to create it)")
   const names = JSON.parse(fs.readFileSync("specs/private/held-back.json", "utf8")).agent ?? []
-  assert.ok(names.length > 0)
+  if (names.length === 0) return t.skip("the live document lists only published operations (nothing is held back)")
   const published = new Set(allow.agent)
   const hits = []
   for (const f of tracked()) {

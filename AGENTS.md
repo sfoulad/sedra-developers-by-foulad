@@ -7,7 +7,7 @@ Scope: this repository only. The backend lives in `sfoulad/sedra` (folder `foula
 1. **Describe only what exists.** Use the status words Available, Preview, Sandbox only, Planned, Not implemented. Never present planned work as available.
 2. **Never publish internal endpoints.** Public operations come only from `specs/allowlist.json`. Never add `/admin`, `/auth/dev`, backups, jobs, provider webhooks or human-only capabilities.
 3. **Never commit secrets.** Examples read credentials from environment variables. Publishable keys (`pk_…`) are public; `sdr_*`/`fos_*` credentials are not.
-4. **Do not edit generated files**: `specs/public/*`, `specs/source/agent-live.json`, `src/content/docs/ai/mcp-tools.mdx`, `public/openapi`, `public/mcp`, `public/vendor`.
+4. **Do not edit generated files**: `specs/public/*`, `specs/private/agent-live.json` (ignored, never committed), `src/content/docs/ai/mcp-tools.mdx`, `public/openapi`, `public/mcp`, `public/vendor`.
 5. **Keep Scalar unmodified and self-hosted.** No telemetry, no Scalar-hosted MCP/agent/proxy. The CSP only allows `connect-src 'self' https://api.sedra.one`.
 6. **Design family**: Midad style (Figtree/Tajawal, black and white). Do not change the Sedra logo.
 7. **Sedra names only** in anything published (guides, contracts, examples): Sedra, Sedra AI, Sedra MCP. Never name the upstream commerce engine or use legacy `foulad` names or paths; document `/sedra/...` and `/store/sedra/...` paths and `pp_sedra_sandbox`. `npm test` fails if a contract mentions them. Upstream attribution lives only in `NOTICE`.
@@ -17,7 +17,7 @@ Scope: this repository only. The backend lives in `sfoulad/sedra` (folder `foula
 ## When the backend changes
 
 ```bash
-npm run sync:specs           # read specs/sync-report.json: held_back = new ops not yet public
+npm run sync:specs           # specs/sync-report.json has counts only; names of held-back ops are in the ignored specs/private/held-back.json
 # if an op should be public: add its operationId to specs/allowlist.json (reviewed PR)
 npm run lint:specs && npm test && npm run test:contracts
 npm run build && npm run check:links

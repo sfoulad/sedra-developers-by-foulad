@@ -223,5 +223,13 @@ for (const [k, v] of Object.entries(out)) write(`specs/public/${k}.json`, v)
 report.held_back = { agent: heldBackNames.agent.length }
 fs.mkdirSync(PRIVATE_DIR, { recursive: true })
 write(`${PRIVATE_DIR}/held-back.json`, heldBackNames)
+// Deterministic report: keep the previous timestamp when nothing else changed, so an unchanged live contract
+// produces no diff (and therefore no timestamp-only sync PR).
+try {
+  const prev = JSON.parse(fs.readFileSync("specs/sync-report.json", "utf8"))
+  const { generated_at: prevAt, ...prevRest } = prev
+  const { generated_at: _now, ...rest } = report
+  if (prevAt && JSON.stringify(sortKeys(prevRest)) === JSON.stringify(sortKeys(rest))) report.generated_at = prevAt
+} catch {}
 write("specs/sync-report.json", report)
 console.log(JSON.stringify(report.counts), heldBackNames.agent.length ? `HELD BACK (not in allowlist): ${heldBackNames.agent.length} operation(s); names in ${PRIVATE_DIR}/held-back.json (private, not committed)` : "nothing held back", report.removed.agent?.length ? `REMOVED upstream: ${report.removed.agent}` : "")

@@ -5,8 +5,8 @@ description: Changes to Sedra's public APIs and this documentation.
 
 ## 2026-12-25 (ChatGPT connection guide)
 
-- New [Connect ChatGPT](/ai/chatgpt/) guide. ChatGPT (Pro plan) was connected to a Sedra business over OAuth and passed live read-only tests: sign-in, client identity, business discovery and selection, capability discovery, business overview, website status, subscription and module availability.
-- Not yet verified and not claimed: write operations, approvals, cross-tenant isolation, revocation and account deletion through ChatGPT, security acceptance, public directory approval.
+- New [Connect ChatGPT](/ai/chatgpt/) guide. ChatGPT was connected to a Sedra business over OAuth on Sedra's own ChatGPT Pro account on 25 December 2026 and passed live read-only tests: sign-in, client identity, business discovery and selection, capability discovery, business overview, website status, subscription and module availability.
+- Not yet verified and not claimed: write operations, approvals, cross-tenant isolation, removal and revocation, and account deletion through ChatGPT, security acceptance, public directory approval.
 - Documentation only; no API change.
 
 ## 2026-11-29 (customer accounts and storefront experience)

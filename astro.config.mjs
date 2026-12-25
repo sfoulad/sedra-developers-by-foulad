@@ -62,6 +62,7 @@ export default defineConfig({
         ] },
         { label: "AI", items: [
           { label: "Connect Claude", slug: "ai/claude" },
+          { label: "Connect ChatGPT", slug: "ai/chatgpt" },
           { label: "Sedra MCP for merchants", slug: "ai/merchant-guide" },
           { label: "Sedra MCP", slug: "ai/mcp" },
           { label: "MCP tool catalog", slug: "ai/mcp-tools" },

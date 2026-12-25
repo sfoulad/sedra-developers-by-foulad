@@ -36,7 +36,7 @@ Private contracts: sfoulad/sedra-internal-contracts (private) · Backend: sfoula
 
 - Deploy from CI and authenticated CI tests are SKIPPED until GitHub secrets are added (see below). Production is deployed manually and verified.
 - The admin contract still exists in the public repo's git history (commit 6c662f50eb); history was not rewritten.
-- Claude, Claude Code, ChatGPT are documented but not tested end to end here (local Claude Code login expired; no ChatGPT account access). Tested client: official MCP TypeScript SDK.
+- Claude and Claude Code are documented but not tested end to end here (local Claude Code login expired). ChatGPT was connected and read-tested on 2026-12-25 (see the Connect ChatGPT guide). Tested client: official MCP TypeScript SDK.
 - Cloudflare Web Analytics is auto-injected on the sedra.one zone; the portal CSP blocks it. Turning it off is a zone setting (owner decision).
 - Storefront overlay is evidence-based: fields never observed as null in demo data may still be null in rare cases; CI validation detects this.
 - Development environment only; no commercial production yet.

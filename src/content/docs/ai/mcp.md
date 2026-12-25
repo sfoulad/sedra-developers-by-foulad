@@ -56,7 +56,7 @@ Then run `/mcp` inside Claude Code and complete the sign-in in the browser. If y
 { "mcpServers": { "sedra": { "type": "http", "url": "https://mcp.sedra.one/mcp", "headers": { "Authorization": "Bearer ${SEDRA_AI_KEY}" } } } }
 ```
 
-**ChatGPT.** ChatGPT connects to remote MCP servers over OAuth only (it cannot send API keys). Sedra's OAuth server supports what it needs: authorization code with PKCE and dynamic client registration. Add `https://mcp.sedra.one/mcp` as a custom MCP server with OAuth. Availability depends on your ChatGPT plan and workspace settings; see OpenAI's [guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
+**ChatGPT.** Connected at `https://mcp.sedra.one` over OAuth and read-tested against a Sedra business on Sedra's own ChatGPT Pro account on 25 December 2026 (sign-in, client identity, business discovery and selection, capability discovery, business overview, website status, subscription and modules). The `/mcp` path remains supported. Writes, approvals through ChatGPT, isolation, removal and revocation, and account deletion are not yet verified. Availability depends on your ChatGPT plan and workspace settings. See [Connect ChatGPT](/ai/chatgpt/).
 
 **Other clients.** Any client that supports Streamable HTTP and either OAuth 2.1 with PKCE or custom headers should work. We do not claim compatibility with clients we have not tested.
 

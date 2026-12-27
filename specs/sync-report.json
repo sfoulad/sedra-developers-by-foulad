@@ -5,9 +5,9 @@
     "device": 8,
     "storefront": 48
   },
-  "generated_at": "2026-12-21T13:03:44.051Z",
+  "generated_at": "2026-12-26T11:43:44.984Z",
   "held_back": {
-    "agent": 0
+    "agent": 2
   },
   "overlay": {
     "storefront.manual.overlay.json": 6,

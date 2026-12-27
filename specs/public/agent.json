@@ -9658,7 +9658,7 @@
     },
     "/sedra/agent/invoke/media.replace_in_draft": {
       "post": {
-        "description": "Replaces one image URL in every website DRAFT image field that holds exactly that URL with another image from the library (the live website changes only after publishing). Managers and owners.",
+        "description": "Replaces one image URL in every website DRAFT image field that holds exactly that URL with another image from the library (the live website changes only after publishing). Managers and owners. Pass if_revision (from website.get) so a concurrent edit is never overwritten.",
         "operationId": "media_replace_in_draft",
         "requestBody": {
           "content": {
@@ -9679,6 +9679,10 @@
                       "from_url": {
                         "format": "uri",
                         "maxLength": 2000,
+                        "type": "string"
+                      },
+                      "if_revision": {
+                        "maxLength": 32,
                         "type": "string"
                       },
                       "to_asset_id": {
@@ -13978,7 +13982,7 @@
     },
     "/sedra/agent/invoke/reports.product_performance": {
       "post": {
-        "description": "Best-selling products for a period by revenue or units, per currency, from real orders (cancelled and sandbox orders excluded).",
+        "description": "Best-selling products for a period by revenue or units, per currency, from real orders (cancelled and sandbox orders excluded). A revenue ranking is made within each currency (limit bounds the whole list, shared between currencies); amounts in different currencies are never compared.",
         "operationId": "reports_product_performance",
         "requestBody": {
           "content": {
@@ -14178,7 +14182,7 @@
     },
     "/sedra/agent/invoke/reports.sales_summary": {
       "post": {
-        "description": "Revenue, refunds, net revenue, order count, average order value, daily breakdown and top products for the selected business over a period (default last 30 days). Refunds are attributed to the order's date. Amounts are exact decimal strings per currency in `currencies` (BHD has 3 decimals, USD/SAR 2); orders in different currencies are never added together. The legacy single-total fields (revenue, refunded, net_revenue, average_order_value, currency_code, by_day revenue, top_products) are filled only when one currency is present; with several, `mixed_currency` is true and they are null. No exchange-rate conversion is applied. A business is totalled exactly over the whole period in the database (completeness \"complete\"); figures that cannot be exact (a vendor seat past its read cap, orders without totals) come back completeness \"incomplete\" with null money fields and partial_* values: never treat those as totals.",
+        "description": "Revenue, refunds, net revenue, order count, average order value, daily breakdown and top products for the selected business over a period (default last 30 days). Revenue includes goods later returned only up to the amount refunded on the order, so a refund is subtracted once and an unrefunded return is not counted. Refunds are attributed to the order's date. Amounts are exact decimal strings per currency in `currencies` (BHD has 3 decimals, USD/SAR 2); orders in different currencies are never added together. The legacy single-total fields (revenue, refunded, net_revenue, average_order_value, currency_code, by_day revenue, top_products) are filled only when one currency is present; with several, `mixed_currency` is true and they are null. No exchange-rate conversion is applied. A business is totalled exactly over the whole period in the database, returned-and-refunded goods included (completeness \"complete\"); figures that cannot be exact (a vendor seat past its read cap, orders without totals, returned goods that cannot be valued exactly) come back completeness \"incomplete\" with null money fields and partial_* values: never treat those as totals.",
         "operationId": "reports_sales_summary",
         "requestBody": {
           "content": {
@@ -14871,7 +14875,7 @@
     },
     "/sedra/agent/invoke/website.discard_draft": {
       "post": {
-        "description": "Throws away unpublished draft changes and goes back to the published website. Supports dry_run.",
+        "description": "Throws away unpublished draft changes and goes back to the published website. Supports dry_run. From an AI connection this only creates an approval request that a person decides.",
         "operationId": "website_discard_draft",
         "requestBody": {
           "content": {
@@ -14888,7 +14892,12 @@
                   },
                   "input": {
                     "additionalProperties": false,
-                    "properties": {},
+                    "properties": {
+                      "if_revision": {
+                        "maxLength": 32,
+                        "type": "string"
+                      }
+                    },
                     "type": "object"
                   },
                   "tenant": {
@@ -15171,6 +15180,18 @@
                   "input": {
                     "additionalProperties": false,
                     "properties": {
+                      "if_content_sha256": {
+                        "pattern": "^[0-9a-f]{64}$",
+                        "type": "string"
+                      },
+                      "if_revision": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "if_theme_id": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
                       "note": {
                         "maxLength": 200,
                         "type": "string"

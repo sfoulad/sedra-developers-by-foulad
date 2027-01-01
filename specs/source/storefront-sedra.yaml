@@ -85,6 +85,25 @@ paths:
                       currency_code: { type: string, example: bhd }
                       timezone: { type: string, example: Asia/Bahrain }
                       region_id: { type: [string, "null"] }
+                      website_url: { type: [string, "null"] }
+                      numerals: { type: string, enum: [latin, arab] }
+                      vat_registered: { type: boolean }
+                      charges_vat: { type: boolean }
+                      checkout:
+                        type: object
+                        properties:
+                          guest_checkout: { type: boolean }
+                          guest_checkout_prohibited: { type: boolean }
+                          sign_in_required: { type: boolean }
+                          sign_in_available: { type: boolean }
+                          policy: { type: string }
+                          sign_in_methods:
+                            type: object
+                            properties:
+                              phone: { type: boolean }
+                              apple: { type: boolean }
+                              google: { type: boolean }
+                              email: { type: boolean }
                       theme: { type: object, description: "Design tokens: colors{primary,accent,background,surface,text,muted}, radius, font_latin, font_arabic, layout, logo_text{en,ar}" }
                       content: { type: object, description: "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}" }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
@@ -106,10 +125,40 @@ paths:
       operationId: sedra_store_payment_providers
       tags: [Sedra store]
       summary: Payment providers this business offers at checkout
-      description: "Use this instead of the region-wide provider list: several businesses can share a region, and each business offers only its own enabled gateways. Today this is the sandbox provider (pp_sedra_sandbox). Cached privately for 60 s, varying by publishable key."
+      description: "Use this instead of the region-wide provider list: several businesses can share a region, and each business offers only its own enabled gateways. Check offline_methods for eligible offline options. Online testing is sandbox only. Cached privately for 60 s, varying by publishable key."
       security: [{ publishable_key: [] }]
       responses:
-        "200": { description: Providers, content: { application/json: { schema: { type: object, required: [payment_providers], properties: { payment_providers: { type: array, items: { type: object, required: [id, provider, name, mode], properties: { id: { type: string }, provider: { type: string }, name: { type: string }, mode: { type: string, enum: [sandbox, live] } } } } } } } } }
+        "200":
+          description: Providers and eligible offline methods for the store
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [payment_providers]
+                properties:
+                  payment_providers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, provider, name, mode]
+                      properties:
+                        id: { type: string }
+                        provider: { type: string }
+                        name: { type: string }
+                        mode: { type: string, enum: [sandbox, live] }
+                  offline_methods:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        provider_id: { type: string, examples: [pp_offline_sedra] }
+                        method: { type: string, examples: [cash_on_delivery] }
+                        name_en: { type: string }
+                        name_ar: { type: string }
+                        instructions_en: { type: [string, "null"] }
+                        instructions_ar: { type: [string, "null"] }
+                        applies_to: { type: string, enum: [delivery, pickup, any] }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
   /store/sedra/categories:
     get:
@@ -280,10 +329,9 @@ paths:
       tags: [Sedra bookings]
       summary: Hold a time slot (10 minutes)
       description: |
-        Signed-in customers book as themselves (customer bearer token); guests give a name and receive a one-time
-        `access_token`. Send it as `x-booking-token` on later calls. Abuse limits: per-IP rate limit and at most 3
-        unfinished holds per visitor. Then pay (if a deposit applies) and confirm.
-      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+        Sign in before holding a slot, including free bookings. A missing customer session returns 401.
+        At most three unfinished holds per visitor. Pay any required deposit and confirm before expiry.
+      security: [{ publishable_key: [], customer_bearer: [] }]
       requestBody:
         required: true
         content:
@@ -297,10 +345,11 @@ paths:
                 location_id: { type: string }
                 staff_id: { type: string }
                 starts_at: { type: string, format: date-time }
-                guest: { type: object, required: [name], properties: { name: { type: string }, email: { type: string, format: email }, phone: { type: string } } }
+                guest: { deprecated: true, description: "Legacy only. Cannot replace customer sign-in.", type: object, required: [name], properties: { name: { type: string }, email: { type: string, format: email }, phone: { type: string } } }
                 note: { type: string, maxLength: 500 }
                 idempotency_key: { type: string, minLength: 8, maxLength: 128 }
       responses:
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
         "200": { description: Hold, content: { application/json: { schema: { type: object, required: [booking, replayed], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" }, access_token: { type: [string, "null"] }, replayed: { type: boolean } } } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "409": { $ref: "#/components/responses/SedraConflict" }
@@ -329,10 +378,11 @@ paths:
       tags: [Sedra bookings]
       summary: Start paying the deposit or prepayment
       description: Creates a payment session with one of the business's enabled providers (sandbox today). Success is verified on the server at /confirm, never from a browser redirect.
-      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      security: [{ publishable_key: [], customer_bearer: [] }]
       parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
       requestBody: { content: { application/json: { schema: { type: object, properties: { provider_id: { type: string, examples: [pp_sedra_sandbox] }, data: { type: object } } } } } }
       responses:
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
         "200": { description: Payment session, content: { application/json: { schema: { type: object, required: [payment_collection_id, payment_session], properties: { payment_collection_id: { type: string }, payment_session: { type: object, required: [id, provider_id, status, amount], properties: { id: { type: string }, provider_id: { type: string }, status: { type: string }, amount: { $ref: "#/components/schemas/SedraMoney" }, data: { type: object } } } } } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "409": { $ref: "#/components/responses/SedraConflict" }
@@ -342,10 +392,11 @@ paths:
       tags: [Sedra bookings]
       summary: Confirm the hold
       description: "accept_policy: true records acceptance of a cancellation policy with fees (required when one applies). Errors: 409 payment_required, payment_not_authorized, hold_expired; 400 policy_not_accepted (details.reason)."
-      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      security: [{ publishable_key: [], customer_bearer: [] }]
       parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
       requestBody: { content: { application/json: { schema: { type: object, properties: { accept_policy: { type: boolean } } } } } }
       responses:
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
         "200": { description: Confirmed (or pending_confirmation), content: { application/json: { schema: { type: object, required: [booking], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" } } } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "409": { $ref: "#/components/responses/SedraConflict" }
@@ -366,17 +417,18 @@ paths:
       operationId: StoreSedraBookingReschedule
       tags: [Sedra bookings]
       summary: Move to another available time (within the rescheduling window)
-      security: [{ publishable_key: [] }, { publishable_key: [], customer_bearer: [] }]
+      security: [{ publishable_key: [], customer_bearer: [] }]
       parameters: [{ $ref: "#/components/parameters/BookingId" }, { $ref: "#/components/parameters/BookingToken" }]
       requestBody: { required: true, content: { application/json: { schema: { type: object, required: [starts_at], properties: { starts_at: { type: string, format: date-time }, staff_id: { type: string } } } } } }
       responses:
+        "401": { $ref: "#/components/responses/SedraUnauthorized" }
         "200": { description: New booking (the old one becomes rescheduled), content: { application/json: { schema: { type: object, required: [booking, previous_booking_id], properties: { booking: { $ref: "#/components/schemas/SedraCustomerBooking" }, previous_booking_id: { type: string } } } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }
         "409": { $ref: "#/components/responses/SedraConflict" }
 components:
   parameters:
     BookingId: { name: id, in: path, required: true, schema: { type: string } }
-    BookingToken: { name: x-booking-token, in: header, required: false, schema: { type: string }, description: Guest access token returned when the hold was created }
+    BookingToken: { name: x-booking-token, in: header, required: false, schema: { type: string }, deprecated: true, description: Legacy access only. Cannot replace required customer sign-in. }
   schemas:
     SedraMoney: { type: string, pattern: "^-?[0-9]+(\\.[0-9]+)?$", description: "Exact decimal in the currency's precision (BHD: 3 decimals)", examples: ["12.500"] }
     SedraCancellationTerms:

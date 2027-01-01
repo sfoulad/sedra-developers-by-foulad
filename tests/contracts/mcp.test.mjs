@@ -32,24 +32,28 @@ async function listTools(key) {
 test("MCP tools/list matches the published catalog for each test credential", { skip }, async (t) => {
   for (const [i, key] of KEYS.entries()) {
     await t.test(`credential #${i + 1}`, async () => {
-      const scopes = (await (await fetch(`${API}/sedra/agent/invoke/platform.whoami`, { method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" }, body: "{}" })).json()).data?.scopes
-      assert.ok(scopes, "whoami failed for test credential")
+      const response = await fetch(API + "/sedra/agent/invoke/platform.capabilities", {
+        method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" }, body: "{}"
+      })
+      const { data } = await response.json()
+      assert.ok(response.ok && Array.isArray(data), "capability discovery failed for test credential")
+      const usable = new Set(data.filter(c => c.usable === true && !c.human_only && !c.platform_only).map(c => c.name))
       const { tools } = await listTools(key)
       const live = new Map(tools.map((x) => [x.name, x]))
-      // Expected: session helpers + every published tool whose scope the credential holds.
-      const expected = published.filter((p) => p.availability === "always" || scopes === "*" || scopes.includes(p.scope))
+      // Scope alone cannot establish usability. Apply the business role and connection restrictions returned by Core.
+      const expected = published.filter((p) => p.availability === "always" || usable.has(p.capability))
       const expectedNames = new Set(expected.map((p) => p.name))
       const unexpected = [...live.keys()].filter((n) => !expectedNames.has(n))
       const missing = [...expectedNames].filter((n) => !live.has(n))
-      assert.deepEqual(unexpected, [], `live tools not in the published catalog (unpublished or privileged): ${unexpected}`)
+      assert.equal(unexpected.length, 0, "Unexpected tools in discovery. Review privately before publishing.")
       assert.deepEqual(missing, [], `published tools missing from live tools/list: ${missing}`)
       for (const p of expected) {
         const l = live.get(p.name)
         assert.equal(stable(l.inputSchema), stable(p.inputSchema), `inputSchema differs for ${p.name}`)
         for (const k of ["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"]) assert.equal(l.annotations?.[k], p.annotations?.[k], `${p.name} annotation ${k}`)
-        if (p.requires_approval) assert.match(l.description, /approval/i, `${p.name} must say it needs approval`)
+        if (p.requires_approval) assert.match(l.description, /approval|proposal only/i, `${p.name} must say it needs approval`)
       }
-      for (const n of live.keys()) assert.ok(!/^team_|^jobs_status$/.test(n), `${n} must never be listed for AI credentials`)
+      for (const n of live.keys()) assert.ok(!/^team_|^jobs_status$/.test(n), "Restricted tool listed")
     })
   }
 })
@@ -71,4 +75,15 @@ test("MCP rejects unauthenticated requests", async () => {
   const r = await fetch(MCP, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) })
   assert.equal(r.status, 401)
   assert.match(r.headers.get("www-authenticate") ?? "", /resource_metadata/)
+})
+
+test("root and legacy resources advertise distinct OAuth audiences", async () => {
+  const origin = new URL(MCP).origin
+  for (const path of ["", "/mcp"]) {
+    const response = await fetch(origin + "/.well-known/oauth-protected-resource" + path)
+    assert.equal(response.status, 200)
+    const meta = await response.json()
+    assert.equal(meta.resource, origin + path)
+    assert.ok(meta.authorization_servers.some(server => new URL(server).origin === origin))
+  }
 })

@@ -96,7 +96,7 @@
     },
     "schemas": {
       "SedraError": {
-        "description": "Every Sedra error has this shape.",
+        "description": "Standard Sedra error envelope.",
         "example": {
           "error": {
             "code": "forbidden",
@@ -139,7 +139,11 @@
               "idempotency_key_required",
               "idempotency_conflict",
               "conflict",
-              "internal"
+              "not_a_member",
+              "internal",
+              "unavailable",
+              "report_window_too_large",
+              "unprocessable"
             ],
             "type": "string"
           },
@@ -762,7 +766,7 @@
   ],
   "servers": [
     {
-      "description": "Development (demo data, sandbox payments)",
+      "description": "Preview for simulated devices",
       "url": "https://api.sedra.one/sedra/devices"
     }
   ],

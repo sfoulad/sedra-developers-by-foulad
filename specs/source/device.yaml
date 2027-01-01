@@ -15,7 +15,7 @@ info:
     Safety: the platform records intents and confirmations only. It never actuates
     hardware; dispensing and interlocks stay on the device.
 servers:
-  - { url: https://api.sedra.one/sedra/devices, description: "Development (demo data, sandbox payments)" }
+  - { url: https://api.sedra.one/sedra/devices, description: "Preview for simulated devices" }
 security: [{ device_token: [] }]
 tags:
   - { name: Catalog, description: "Prices, availability and configuration for this machine." }

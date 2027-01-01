@@ -25,9 +25,9 @@ Businesses share one database and one platform installation. **Sales channels al
 | API | How the business is chosen |
 | --- | --- |
 | Storefront | The `x-publishable-api-key` header |
-| Merchant Agent API | The required `tenant` field (handle or `ten_…` ID) in the request body |
+| Merchant Agent API | The `tenant` field for business-scoped calls (handle or `ten_…` ID) in the request body |
 | MCP | `select_business` once per session, or `tenant` on each tool call |
-| Sedra App API | `tenant` on `invoke`; the user's memberships come from `GET /me` |
+| Sedra App API | `tenant` on `invoke`; the user's memberships come from `GET /sedra/app/me` |
 
 ## Marketplace vendors
 

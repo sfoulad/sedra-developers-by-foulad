@@ -1,44 +1,36 @@
 ---
 title: Getting started
-description: Make your first Sedra API call in under five minutes.
+description: Identify your store and read its first three products.
 ---
 
-You can call the **Storefront API** right now: it only needs a publishable key, which is public by design.
+## 1. Identify the store
 
-## 1. Read a demo business
-
-The demo business **Midad Store** uses this publishable key:
-
-```text
-pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e
-```
+Use Bash and cURL. Set `SEDRA_PUBLISHABLE_KEY` to the publishable key of an authorized test store. A merchant secret will not work here.
 
 ```bash
-curl https://api.sedra.one/store/sedra/tenant \
-  -H "x-publishable-api-key: pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e"
+set -eu
+: "${SEDRA_PUBLISHABLE_KEY:?Set the store publishable key}"
+curl -fsS https://api.sedra.one/store/sedra/tenant \
+  -H "x-publishable-api-key: $SEDRA_PUBLISHABLE_KEY"
 ```
 
-The response describes the business: name, handle, default locale, theme tokens and storefront content. The key picks the business; you never pass a tenant ID to the Storefront API.
+Check `tenant.handle` and `tenant.currency_code` before continuing. Set `REGION_ID` to `tenant.region_id`. If it is missing, call `GET /store/regions` with the same header and verify the appropriate region with the merchant.
 
-## 2. List products
+## 2. Read products
 
 ```bash
-curl "https://api.sedra.one/store/products?limit=3&fields=id,title,handle,*variants.calculated_price&region_id=$REGION_ID" \
-  -H "x-publishable-api-key: pk_7228499889dc4775b091c98dfcd9703734b05a3dbd98a913745ae95db545c40e"
+: "${REGION_ID:?Set the region ID returned for this store}"
+curl -fsS --get https://api.sedra.one/store/products \
+  -H "x-publishable-api-key: $SEDRA_PUBLISHABLE_KEY" \
+  --data-urlencode "region_id=$REGION_ID" --data-urlencode 'limit=3' \
+  --data-urlencode 'fields=id,title,handle,*variants.calculated_price'
 ```
 
-Get a `region_id` from `GET /store/regions` first (Bahrain uses BHD with three decimals). Without a region the products come back without prices.
+The response has a `products` array. An empty array can be valid. If a variant has no calculated price, check the region and currency. Never show a missing price as zero.
 
-## 3. Continue with the flow you need
+## 3. Choose a next step
 
-| You are building | Next step |
-| --- | --- |
-| A website or shopping app | [Storefronts](/build/storefronts/), then the [Storefront API reference](/reference/storefront/) |
-| A back-office integration (ERP, accounting, warehouse) | [Authentication](/start/authentication/) to get an `sdr_int_` credential, then the [Merchant Agent API](/reference/agent/) |
-| An AI assistant for a merchant | [MCP server](/ai/mcp/) |
-| An iPhone or iPad app | [Apple apps](/build/apple/) |
-| A vending machine or kiosk | [Vending and POS](/build/devices/) (preview) |
-
-## Environments
-
-There is one environment today: **development**, at `https://api.sedra.one`. It holds demo businesses and only accepts **sandbox payments**. Separate staging and production environments with their own base URLs will be announced in the [changelog](/platform/changelog/).
+- [Build a storefront](/build/storefronts/) or [page through a catalog](/start/pagination/).
+- For a server integration, [verify identity and permissions](/start/authentication/) before reading merchant records.
+- [Connect an assistant](/ai/merchant-guide/) or [start as a merchant](/help/).
+- Explore [code examples](/build/examples/) and the [API index](/reference/operations/).

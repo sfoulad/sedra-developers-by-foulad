@@ -1,51 +1,39 @@
 ---
-title: Connect Claude to your business
-description: Connect Claude (or another AI assistant) to your Sedra business in a few minutes, with no technical setup.
+title: Connect Claude to Sedra
+description: Add Sedra as a private remote connector in Claude or Claude Code, authorize one business and verify a report.
 ---
 
-Sedra has no built-in AI and charges nothing for AI. You connect the assistant you already use, and it works through **Sedra MCP**: the same products, orders, website and reports you see in the Sedra app, with the same permissions and approvals.
+**Preview · private setup.** Use a custom connector. This guide describes the supported protocol and client settings. End-to-end acceptance in Claude and public directory approval are unconfirmed.
 
-## Connect Claude (web, desktop and mobile)
+## Add the connector
 
-1. **In the Sedra app**: open your business, go to **AI & Integrations** and choose **Connect an AI assistant**.
-   - Choose what it may do:
-     - **Read only**: reports, products, orders and the website.
-     - **Assistant**: it can also prepare drafts and changes. Publishing, price changes, refunds and payments still need your approval.
-   - The app shows a **connect code** such as `SDR-7KQ2-M9XP`. It works once and expires after 10 minutes.
-2. **In Claude**: open **Settings > Connectors > Add custom connector**. Name it *Sedra* and use the URL `https://mcp.sedra.one/mcp`.
-3. Choose **Connect**. A Sedra page opens. Enter the code and choose **Connect**.
-4. Ask Claude something, for example: *How is my business doing this month?*
+[Anthropic’s connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) covers plan limits and current menus. Free accounts have one custom connector slot. Remote connections run through Anthropic’s cloud even when you use Claude Desktop.
 
-Claude only sees the business you connected and only the tools your chosen access allows. You never copy or paste a password or key.
+1. On an individual account, open **Connectors → + Add → Add custom connector**. In Team or Enterprise, an owner first opens **Organization settings → Connectors → Add → Custom → Web**. Enterprise can delegate this permission. If Sedra is already listed, go straight to **Connect**.
+2. Enter `https://mcp.sedra.one`, continue and check that the name is **Sedra**. Use **OAuth** with Claude’s OAuth client (CIMD) or automatic registration (DCR). Leave shared keys and extra headers empty.
+3. Choose **Add**, then **Connect**. Each user signs in individually and must own the selected Sedra business. An organization role in Claude grants no rights in Sedra.
+4. On `mcp.sedra.one`, verify the requesting app and return address. Sign in, select one test business, choose **Read only**, allow the permissions for discovery and reports, and set an expiry. Review the choices and allow access. If offered, a [one-time connect code](/ai/merchant-guide/) is an alternative.
+5. In a new conversation, open **+ → Connectors**, enable Sedra and ask for a fresh report.
 
-Custom connectors are available on every Claude plan. Free accounts can add one custom connector. On Team and Enterprise plans an owner adds the connector, and each member then connects. See Anthropic's [custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+> Which business can you access? Show its sales for the last seven days, grouped by currency. Do not edit anything.
 
-## Review or disconnect
+Verify the business and dates in Sedra. If the answer includes another business, stop and revoke access. When an assistant asks to perform a change, check what it proposes. Only an authorized person can approve a pending Sedra request in the app.
 
-In **AI & Integrations** you can see:
+## Claude Code
 
-- connected assistants, with when each was last used;
-- what they did (the activity history);
-- approvals waiting for you.
+In your project, use the [remote HTTP configuration](https://code.claude.com/docs/en/mcp).
 
-**Disconnect** stops access immediately.
+```bash
+claude mcp add --transport http sedra https://mcp.sedra.one
+```
 
-## Other assistants
+Run `/mcp` in Claude Code, choose Sedra and authorize in the browser. Test with the same read request. Keep keys out of shell history and project files.
 
-| Client | How to connect |
-| --- | --- |
-| Claude Code | `claude mcp add --transport http sedra https://mcp.sedra.one/mcp`, then `/mcp` to sign in with your connect code. |
-| ChatGPT and other OAuth clients | Add `https://mcp.sedra.one/mcp` as a remote MCP server with OAuth. The Sedra page asks for your connect code. |
-| Automation and scripts | Use an AI assistant credential from **AI & Integrations > Credentials** as a Bearer header, read from an environment variable. |
+## Common problems
 
-## Things to ask
+- **URL already added** — find the existing entry under your connectors or ask the organization owner. Changing an existing `/mcp` connection to the root URL requires a new grant.
+- **No response from Sedra** — enable the connector in this conversation, check the selected business and permissions, then reconnect if expired.
+- **Cannot attach a file** — Anthropic documents file transfer limits for custom connectors. A tool’s appearance in the catalog does not guarantee Claude can transfer a file.
+- **Stop access** — in the Sedra app, open the business’s **AI & Integrations** and disconnect the connection. In Claude, select the personal connector and use **… → Remove**. Organization-wide removal affects other users. For a local Claude Code entry, use `claude mcp remove sedra` in the same project. Verify that a fresh read requires authorization.
 
-- "What needs my attention today?"
-- "Compare my sales with last month."
-- "Which products are running out of stock?"
-- "Find products with missing photos or Arabic descriptions and prepare fixes."
-- "Redesign my homepage in a premium style and send me a preview."
-- "How much cash did we receive this week, and how does it compare with bank transfers?"
-- "Show unpaid orders and prepare payment records for the ones I confirm."
-
-See [Sedra MCP for merchants](/ai/merchant-guide/) for what assistants can and cannot do.
+See [Sedra MCP](/ai/mcp/) for session handling and [merchant permissions](/ai/merchant-guide/) for approval rules.

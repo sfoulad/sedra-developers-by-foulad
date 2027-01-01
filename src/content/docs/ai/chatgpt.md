@@ -1,83 +1,35 @@
 ---
-title: Connect ChatGPT to your business
-description: Connect ChatGPT to your Sedra business over MCP. What was tested, how to connect, what the consent page shows, how to disconnect, and the limits.
+title: Connect ChatGPT to Sedra
+description: Set up a private ChatGPT connection, check read access to one business and revoke it safely.
 ---
 
-ChatGPT connects to Sedra through **Sedra MCP** with OAuth. It sees the same business data and is held to the same permissions and approvals as any other assistant. Sedra has no built-in AI and charges nothing for AI; you use your own ChatGPT account.
+**Preview · private setup.** Use the hosted [Sedra MCP server](/ai/mcp/). This guide makes no claim of public directory approval. Sedra verified OAuth, business selection, tool discovery and read requests on one ChatGPT Pro account on 25 December 2026. That test did not cover writes, approvals, isolation, revocation or account deletion.
 
-## Verification status
+## Check access
 
-ChatGPT has been connected to a Sedra business at `https://mcp.sedra.one` and tested live, read-only, on Sedra's own ChatGPT Pro account on 25 December 2026.
+You need to own the business in Sedra. [OpenAI’s custom server guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) documents setup on the web for Business admins and owners, and for Enterprise/Edu admins, owners and authorized members. A successful test on one account does not establish eligibility for other plans. If your workspace already provides Sedra, use that connection after checking its URL.
 
-| Verified | Not yet verified |
-| --- | --- |
-| OAuth sign-in from ChatGPT to `https://mcp.sedra.one` | Write operations through ChatGPT |
-| ChatGPT recognised as a client | Approval flows through ChatGPT |
-| Business discovery and selection | Cross-tenant isolation through ChatGPT |
-| Capability discovery | Removal of the connection in ChatGPT and revocation in Sedra: to be verified in a later test |
-| Business overview | Account deletion |
-| Website status | Any security acceptance |
-| Subscription and module availability | Public directory approval |
+## Set up OAuth
 
-On the tested business, Sedra reported 341 registered capabilities, of which 302 were usable for ChatGPT (61 of those only with human approval) and 39 were unavailable. 304 MCP tools were exposed. ChatGPT was recognised as an API client with manager access and without platform administrator access. These numbers describe one business at one time; yours depend on your plan, modules and role.
+1. On ChatGPT web, open **Plugins**, select **+** and choose **Add custom MCP server**. In the older interface, use **Settings → Apps → Create**.
+2. Enter **Sedra** and `https://mcp.sedra.one`. Choose **OAuth**. Let ChatGPT identify or register itself. Leave manual client credentials blank. Never paste a Sedra key in chat.
+3. Review the risk notice. If you accept, create the private plugin and inspect the discovered tools. Complete authorization when prompted.
+4. On `mcp.sedra.one`, sign in as the owner. Check the requesting client and return address. If the identity is unverified, stop until you can confirm both. Deny any unexpected request.
+5. Select one test business, **Read only**, the permissions needed for discovery and reports, and the shortest suitable expiry. Review any offer to replace an existing connection before choosing **Allow**. Return to ChatGPT and install the plugin if prompted.
 
-The consent page showed **Unverified app published at chatgpt.com** during the test. Sedra is investigating legitimate client verification; no date is promised, and the warning remains for clients that are genuinely unverified.
+## Verify without changing records
 
-Do not rely on anything in the right-hand column until it moves to the left.
+Start a new chat, type `@` and select Sedra. Ask the following.
 
-## Before you connect
+> List the businesses available to this connection. Show this week’s sales for the authorized business by currency. Make no changes.
 
-- You are an owner of the business in Sedra.
-- ChatGPT availability is set by OpenAI. At the time of writing (2026-12-25) OpenAI's help pages say custom MCP server connections are available to ChatGPT Business and Enterprise/Edu workspaces on the web, and do not mention Free, Plus or Pro. The connection was tested on Sedra's own ChatGPT Pro account on 25 December 2026. That is one successful test, not a guarantee for every Pro account, and availability can vary by plan and workspace settings. Check OpenAI's [help page](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) first; it changes often.
-- Custom MCP servers are web-only in ChatGPT, per OpenAI.
+Compare the business and date range with Sedra. Stop and disconnect if a different business appears. Mention Sedra again when you need fresh data. ChatGPT may ask before calling a tool. A ChatGPT confirmation cannot approve a pending change in Sedra.
 
-## Connect
+## Troubleshoot or disconnect
 
-1. In ChatGPT on the web, open **Plugins**, choose the plus button, then **Add custom MCP server**. (OpenAI's older path was Settings, Apps, Create.)
-2. Name it *Sedra* and set the Server URL to `https://mcp.sedra.one`. This is the URL used in the successful test. The `/mcp` path remains supported and both paths work.
-3. Set authentication to **OAuth** and leave client ID and secret empty. ChatGPT registers itself with Sedra. Sedra supports PKCE (S256) and dynamic client registration.
-4. Read OpenAI's risk warning, acknowledge it and create the plugin.
-5. Sign in to Sedra on the page that opens, then review the consent page and choose **Allow**.
-6. Ask something read-only, for example *Which businesses can you see?* or *How is my business doing?*
+- **No creation option** — check the workspace and ask its administrator about custom MCP permissions.
+- **Missing tools** — check the granted permissions and workspace restrictions. An authorized admin can refresh the tool list. Read-only access excludes changes.
+- **Repeated sign-in** — use the original server URL. A connection created for `/mcp` has a different OAuth audience. Reauthorize if the grant expired.
+- **Stop access** — in the Sedra app, open the business’s **AI & Integrations**, select this connection and disconnect it. Remove or disable the personal connection in ChatGPT as well. A new request for live data should require authorization. Existing chat history can still contain earlier results.
 
-ChatGPT never receives a Sedra password or key, only an OAuth token.
-
-## The consent page
-
-| Part | Meaning |
-| --- | --- |
-| Unverified app published at chatgpt.com (observed text) | Sedra read the client's published identity but does not yet list it as verified. This label does not change what the connection can do. Check the host and return address; choose Deny if anything looks wrong. |
-| Business | Only businesses you own. One connection serves one business. |
-| Read only | Look things up: reports, products, orders, the website. Nothing can be changed. |
-| Assistant | Also prepare drafts and changes. Publishing, prices, refunds and payments still need your approval. |
-| Permissions | Untick anything you do not want to allow. |
-| Expiry | 30, 90 or 180 days, or one year. |
-
-Write operations through ChatGPT are not yet verified. Choose **Read only** until they are.
-
-## What ChatGPT can and cannot do
-
-Tested: identify itself, list and select the business, discover capabilities, read the business overview, website status, subscription and modules.
-
-By design, and enforced by Sedra rather than by ChatGPT:
-
-- It sees only the business you granted, and only the tools your access level and plan allow (not yet tested through ChatGPT).
-- It has no tool for SQL, shell or arbitrary administration, and never has platform administrator power.
-- Money, publishing, bulk price changes, deletions and cancellations become **proposals**. A person approves them in the Sedra app. ChatGPT cannot approve anything, and the approval flow through ChatGPT is not yet tested.
-- Text from your customers or products is marked untrusted, and the assistant is told not to follow instructions inside it.
-
-ChatGPT also asks for its own confirmation before write actions. That is ChatGPT's control, not a Sedra approval, and it does not replace one.
-
-## Disconnect
-
-In the Sedra app, open your business, go to **AI & Integrations**, find the ChatGPT connection and choose **Disconnect**. Access is designed to stop at the next call. Also remove the plugin in ChatGPT; OpenAI's pages do not describe that step, so follow OpenAI's current instructions. Removal of the connection in ChatGPT and revocation in Sedra: to be verified in a later test.
-
-## Known limits
-
-- Unverified-app label; no directory approval.
-- Plan: OpenAI's pages name Business and Enterprise/Edu. Tested on Sedra's own ChatGPT Pro account on 25 December 2026; availability can vary by plan and workspace settings.
-- Web only; one business per connection.
-- 120 tool calls per minute per connection.
-- For unattended automation use the [Agent API](/reference/agent/) or an assistant credential, not a consumer ChatGPT session.
-
-See also [Sedra MCP](/ai/mcp/) and [Sedra MCP for merchants](/ai/merchant-guide/).
+See [merchant guidance](/ai/merchant-guide/) for access levels and [OAuth troubleshooting](/ai/mcp/) for error handling.

@@ -1,0 +1,60 @@
+---
+title: أمثلة برمجية
+description: تشغيل أمثلة للقراءة باستخدام cURL وNode.js وPython وSwift ومتابعة تقسيم النتائج في TypeScript.
+---
+
+import { Tabs, TabItem, Aside } from "@astrojs/starlight/components"
+import { Code } from "@astrojs/starlight/components"
+import curlStore from "../../../../../examples/curl/storefront.sh?raw"
+import curlAgent from "../../../../../examples/curl/agent.sh?raw"
+import tsStore from "../../../../../examples/typescript/storefront.mjs?raw"
+import tsAgent from "../../../../../examples/typescript/agent.mjs?raw"
+import pyStore from "../../../../../examples/python/storefront.py?raw"
+import pyAgent from "../../../../../examples/python/agent.py?raw"
+import swiftStore from "../../../../../examples/swift/Storefront.swift?raw"
+
+تعرض علامات التبويب [ملفات الأمثلة](https://github.com/sfoulad/sedra-developers-by-foulad/tree/main/examples) مباشرةً. من جذر المستودع، اختر أمر التشغيل المناسب لبيئتك. عند تعيين `SEDRA_API_URL` استخدم عنواناً موثوقاً للواجهة فقط.
+
+تحتاج أمثلة الطرفية إلى Bash وcURL وjq.
+
+## قراءة بيانات المتجر ومنتجاته
+
+ضع مفتاح المتجر القابل للنشر في `SEDRA_PUBLISHABLE_KEY`. يعرض cURL النتيجة بصيغة JSON، وتعرض بقية الأمثلة اسم المنشأة وثلاثة منتجات كحد أقصى. تختلف النتيجة بحسب الكتالوج.
+
+```bash
+bash examples/curl/storefront.sh
+node examples/typescript/storefront.mjs
+python3 examples/python/storefront.py
+swift examples/swift/Storefront.swift
+```
+
+<Tabs syncKey="lang">
+  <TabItem label="cURL"><Code code={curlStore} lang="bash" title="examples/curl/storefront.sh" /></TabItem>
+  <TabItem label="Node.js"><Code code={tsStore} lang="js" title="examples/typescript/storefront.mjs" /></TabItem>
+  <TabItem label="Python"><Code code={pyStore} lang="python" title="examples/python/storefront.py" /></TabItem>
+  <TabItem label="Swift"><Code code={swiftStore} lang="swift" title="examples/swift/Storefront.swift" /></TabItem>
+</Tabs>
+
+## التحقّق من الهوية والبحث عن المنتجات
+
+<Aside type="danger" title="للاستخدام على الخادم فقط">
+حمّل `SEDRA_API_KEY` من مخزن الأسرار وحدّد في `SEDRA_TENANT` المعرّف أو الاسم المختصر لمنشأة لديك إذن بالوصول إليها. لا تضع بيانات الاعتماد في التطبيق أو واجهة المتجر.
+</Aside>
+
+```bash
+bash examples/curl/agent.sh
+node examples/typescript/agent.mjs
+python3 examples/python/agent.py
+```
+
+<Tabs syncKey="lang">
+  <TabItem label="cURL"><Code code={curlAgent} lang="bash" title="examples/curl/agent.sh" /></TabItem>
+  <TabItem label="Node.js"><Code code={tsAgent} lang="js" title="examples/typescript/agent.mjs" /></TabItem>
+  <TabItem label="Python"><Code code={pyAgent} lang="python" title="examples/python/agent.py" /></TabItem>
+</Tabs>
+
+تحقّق من أن الهوية والمنشأة تطابقان ما قصدته للتكامل. قد تشير قائمة المنتجات الفارغة إلى خلوّ الكتالوج. لقراءة عدة صفحات، راجع [مثال تقسيم النتائج بلغة TypeScript](/ar/start/pagination/).
+
+## Swift
+
+شغّل مثال Swift على macOS باستخدام Foundation. راجع [تطبيقات Apple](/ar/build/apple/) لتوليد العميل وقراءة التواريخ. تتخطّى اختبارات الاتصال الفعلي الأمثلة التي لا تتوفّر لها بيئة تشغيل أو بيانات اعتماد.

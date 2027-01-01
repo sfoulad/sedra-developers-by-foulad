@@ -1,6 +1,6 @@
 ---
 title: Code examples
-description: Tested examples in cURL, TypeScript, Python and Swift. No SDK required.
+description: Run read-only examples with cURL, Node.js, Python or Swift and follow a TypeScript pagination example.
 ---
 
 import { Tabs, TabItem, Aside } from "@astrojs/starlight/components"
@@ -13,45 +13,48 @@ import pyStore from "../../../../examples/python/storefront.py?raw"
 import pyAgent from "../../../../examples/python/agent.py?raw"
 import swiftStore from "../../../../examples/swift/Storefront.swift?raw"
 
-Each example is a file in [`examples/`](https://github.com/sfoulad/sedra-developers-by-foulad/tree/main/examples), and CI runs it against the live development API. If the API changes in a way that breaks an example, the docs build fails.
+The tabs load the [example files](https://github.com/sfoulad/sedra-developers-by-foulad/tree/main/examples) directly. From the repository root, choose the command for your runtime. Use only a trusted API origin if setting `SEDRA_API_URL`.
 
-## Storefront: read the business and list products
+The shell examples require Bash, cURL and jq.
 
-Uses the public demo publishable key. Safe to run anywhere.
+## Read a store and its products
+
+Set `SEDRA_PUBLISHABLE_KEY` to the store's publishable key. cURL prints JSON. The other clients display the business name and up to three products. Results vary with the catalogue.
+
+```bash
+bash examples/curl/storefront.sh
+node examples/typescript/storefront.mjs
+python3 examples/python/storefront.py
+swift examples/swift/Storefront.swift
+```
 
 <Tabs syncKey="lang">
   <TabItem label="cURL"><Code code={curlStore} lang="bash" title="examples/curl/storefront.sh" /></TabItem>
-  <TabItem label="TypeScript"><Code code={tsStore} lang="js" title="examples/typescript/storefront.mjs" /></TabItem>
+  <TabItem label="Node.js"><Code code={tsStore} lang="js" title="examples/typescript/storefront.mjs" /></TabItem>
   <TabItem label="Python"><Code code={pyStore} lang="python" title="examples/python/storefront.py" /></TabItem>
   <TabItem label="Swift"><Code code={swiftStore} lang="swift" title="examples/swift/Storefront.swift" /></TabItem>
 </Tabs>
 
-Expected output:
-
-```text
-Midad Store
-- Calligraphy Ink, Black 100 ml: 4.500 BHD
-- Bamboo Qalam Set: 8.000 BHD
-- Ahar Paper, 20 sheets: 11.250 BHD
-```
-
-## Merchant Agent API: who am I, and search products
+## Check identity and search products
 
 <Aside type="danger" title="Server-side only">
-These examples need an `sdr_int_` or `sdr_ai_` credential in `SEDRA_API_KEY`. Run them on a server or your own machine. Never ship the credential in an app or website.
+Set `SEDRA_API_KEY` from a secret store and `SEDRA_TENANT` to an authorized business handle or ID. Never put the credential in an app or storefront.
 </Aside>
+
+```bash
+bash examples/curl/agent.sh
+node examples/typescript/agent.mjs
+python3 examples/python/agent.py
+```
 
 <Tabs syncKey="lang">
   <TabItem label="cURL"><Code code={curlAgent} lang="bash" title="examples/curl/agent.sh" /></TabItem>
-  <TabItem label="TypeScript"><Code code={tsAgent} lang="js" title="examples/typescript/agent.mjs" /></TabItem>
+  <TabItem label="Node.js"><Code code={tsAgent} lang="js" title="examples/typescript/agent.mjs" /></TabItem>
   <TabItem label="Python"><Code code={pyAgent} lang="python" title="examples/python/agent.py" /></TabItem>
 </Tabs>
 
-## Verification
+Check that the identity and business match your intended integration. A blank product list can mean the catalogue is empty. For multiple pages, use the [TypeScript pagination example](/start/pagination/).
 
-| Example | cURL | TypeScript (Node 22) | Python 3.9 | Swift 6 (macOS) |
-| --- | --- | --- | --- | --- |
-| Storefront | Tested | Tested | Tested | Tested |
-| Agent (read-only credential) | Tested | Tested | Tested | – |
+## Swift
 
-The Swift example targets iOS 15+ and macOS 12+ and uses only Foundation.
+Run the Swift example on macOS with Foundation. For client generation and timestamp decoding see [Apple apps](/build/apple/). The live example suite skips clients whose runtime or credentials are unavailable.

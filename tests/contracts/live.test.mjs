@@ -1,18 +1,25 @@
-// Contract tests against the live development API (https://api.sedra.one). Read-only, no credentials.
+// Contract tests against the hosted API (https://api.sedra.one). Read-only, no credentials.
 // Verifies the public docs match what the server actually does.
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 
 const API = process.env.SEDRA_API_URL || "https://api.sedra.one"
-const PK = process.env.SEDRA_DEMO_PUBLISHABLE_KEY || "pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241" // public storefront key of Foulad Store (not a secret)
+const PK = process.env.SEDRA_DEMO_PUBLISHABLE_KEY || "pk_ccc8aa9718ae70bac46d4c9172f8cb3a5e8faf0dc521c30248239725d12ca241" // public storefront key (not a secret)
 const spec = (k) => JSON.parse(fs.readFileSync(`specs/public/${k}.json`, "utf8"))
 const get = (p, h = {}) => fetch(API + p, { headers: h })
 
 test("published agent operations still exist on the backend (no drift)", async () => {
   const live = await (await get("/sedra/openapi")).json()
-  const liveIds = new Set(Object.values(live.paths).map((i) => i.post?.operationId))
-  for (const item of Object.values(spec("agent").paths)) assert.ok(liveIds.has(item.post.operationId), `${item.post.operationId} removed from backend`)
+  for (const [path, { post }] of Object.entries(spec("agent").paths)) {
+    const current = live.paths[path]?.post
+    assert.equal(current?.operationId, post.operationId, post.operationId)
+    assert.deepEqual(current.requestBody, post.requestBody, post.operationId + " input drift")
+    for (const key of Object.keys(post).filter(k => k.startsWith("x-sedra-"))) {
+      assert.deepEqual(current[key], post[key], post.operationId + " " + key)
+    }
+    assert.ok(!current["x-sedra-human-only"] && !current["x-sedra-platform-only"], "A public operation became restricted")
+  }
 })
 
 test("agent endpoints reject missing credentials with the documented error model", async () => {

@@ -1,11 +1,11 @@
 ---
 title: Errors, limits and idempotency
-description: Conventions shared by every Sedra API.
+description: Read Merchant Agent responses and retry a change safely.
 ---
 
 ## Error format
 
-Sedra endpoints return errors in one shape:
+The standard Sedra error envelope looks like this. Branch on the code and details.reason. Display `error.user_message.en` or `.ar` where present.
 
 ```json
 {
@@ -26,6 +26,10 @@ Sedra endpoints return errors in one shape:
 | `idempotency_key_required` | 400 | Writes need an `idempotency_key` |
 | `idempotency_conflict` | 409 | The key was reused with different input |
 | `conflict` | 409 | The current state does not allow the change |
+| `not_a_member` | 403 | Check membership before proceeding |
+| `report_window_too_large` | 422 | Reduce the date window |
+| `unprocessable` | 422 | Correct the request before retrying |
+| `unavailable` | 503 | Reconcile first, then back off and retry within a limit |
 | `rate_limited` | 429 | Slow down and retry later |
 | `internal` | 500 | Unexpected error. It is logged; retry with the same idempotency key |
 
@@ -36,24 +40,26 @@ Core Storefront endpoints (products, carts, checkout, customers) use a simpler e
 Every Agent API response is an `InvokeResult` with `ok`, `status`, `capability`, `tenant_id`, `data` and `meta` (`audit_id`, `request_id`). `status` is one of:
 
 - `success`: done; the result is in `data`.
-- `dry_run`: nothing changed; `data.preview` shows what would happen.
+- `dry_run`: nothing changed. Some operations validate only.
 - `pending_approval` (HTTP 202): a person must approve it in the Sedra app. `approval_id` identifies the request.
 - `replayed`: the same idempotency key was already used with the same input; the original result is returned.
 - `error`: see `error` (shape above, plus `capability`, `tenant_id` and `meta`).
 
 ## Idempotency
 
-Every write capability requires `idempotency_key` (8–128 characters). Use a new key for each intended change, and the same key when you retry. Keys are scoped to your credential.
+Every write capability requires `idempotency_key` (8–128 characters). Use a new key for each intended change, and the same key when you retry. Save the key with the intended request before sending it. Supply it alongside `tenant` and `input` in the body. Never reuse it for another operation or business on this credential.
+
+On a timeout or a retryable `409` with `details.reason` equal to `request_in_progress`, wait and retry with the same credential, business, key and input. Use bounded backoff with jitter. If the input changed, reconcile the original outcome first. A replay may return an `approval_id`. Check the decision instead of reporting success. Storefront writes have their own contracts. Do not assume the Agent key works on every endpoint.
 
 ## Dry run
 
-Most write capabilities accept `dry_run: true`. Use it before anything that changes many records.
+Send `dry_run: true` for supported writes with the required key. A dry run does not reserve the key for execution. Check the [catalog](/ai/mcp-tools/) for validation-only operations.
 
 ## Rate limits
 
 - MCP server: 120 tool calls per minute per identity.
-- Backend, per credential and per minute: 120 reads, 30 writes, 10 sensitive operations. `error.details.retry_after_ms` tells you when to retry.
-- When limited, you get HTTP 429 with code `rate_limited`. Back off exponentially.
+- Default backend limits per actor per instance per minute (specific operations can have their own limits): 120 reads, 30 writes, 10 sensitive operations. `error.details.retry_after_ms` tells you when to retry.
+- When limited, you get HTTP 429 with code `rate_limited`. Back off exponentially and use [pagination](/start/pagination/).
 
 ## Untrusted content
 

@@ -1,21 +1,15 @@
 ---
-title: Docs for AI (llms.txt)
-description: Machine-readable versions of these docs for coding assistants and AI agents.
+title: Machine-readable documentation
+description: Find English documentation exports, API schemas and the reviewed MCP catalog for coding assistants.
 ---
 
-| Resource | URL | Use it for |
-| --- | --- | --- |
-| llms.txt | [`/llms.txt`](/llms.txt) | Index of the docs, following the [llms.txt](https://llmstxt.org) convention |
-| Full text | [`/llms-full.txt`](/llms-full.txt) | All guides in one Markdown file |
-| Short text | [`/llms-small.txt`](/llms-small.txt) | A compact version for small context windows |
-| OpenAPI index | [`/openapi/index.json`](/openapi/index.json) | Every public API with JSON and YAML contract links |
-| MCP tools | [`/mcp/tools.json`](/mcp/tools.json) | Tool names, input schemas and governance flags |
-| Changelog | [Changelog](/platform/changelog/) | What changed and when |
+| Resource | What to use it for |
+| --- | --- |
+| [`/llms.txt`](/llms.txt) | Find the relevant English guide. |
+| [`/llms-full.txt`](/llms-full.txt) | Read included English guides in one Markdown export. |
+| [`/llms-small.txt`](/llms-small.txt) | Get a compact version. Check the full guide for warnings and limitations. |
+| [`/openapi/index.json`](/openapi/index.json) | Find public JSON and YAML contracts, versions and reference pages. |
+| [`/mcp/tools.json`](/mcp/tools.json) | Inspect published tool inputs and permission metadata. |
+| [Change history](/platform/changelog/) | Review contract and guide updates. |
 
-Tips for coding assistants:
-
-- Generate code from the OpenAPI contracts, not from memory. Contracts are versioned and validated on every change.
-- The Storefront API is safe for client code. The Merchant Agent API and MCP need a server-side credential.
-- Never place real credentials in prompts, generated code or examples. Read them from environment variables.
-
-The portal itself has no AI chat and sends no data to AI services.
+Generate requests from the matching OpenAPI document. A [merchant tool call](/ai/mcp/) uses direct arguments even when its REST counterpart requires an `input` object. Confirm the live tool schema and permissions before calling it. Never put private credentials or real customer records into prompts, sample data or generated code.

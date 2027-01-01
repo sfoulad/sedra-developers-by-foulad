@@ -11,15 +11,14 @@ export default defineConfig({
   build: { format: "directory" },
   integrations: [
     starlight({
-      title: "Sedra Developers",
+      title: { en: "Sedra Developers", ar: "سيدرا للمطورين" },
       description: "Build storefronts, apps, integrations and AI assistants on Sedra, the multi-business commerce platform.",
       logo: { src: "./src/assets/sedra-icon.png", alt: "Sedra" },
       favicon: "/favicon.png",
       customCss: ["./src/styles/sedra.css"],
-      components: { Footer: "./src/components/Footer.astro" },
-      // English today. The layout is RTL-ready: add `ar: { label: "العربية", lang: "ar", dir: "rtl" }` when Arabic docs exist.
+      components: { Header: "./src/components/Header.astro", Footer: "./src/components/Footer.astro" },
       defaultLocale: "root",
-      locales: { root: { label: "English", lang: "en" } },
+      locales: { root: { label: "English", lang: "en" }, ar: { label: "العربية", lang: "ar", dir: "rtl" } },
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/sfoulad/sedra-developers-by-foulad" }],
       editLink: { baseUrl: "https://github.com/sfoulad/sedra-developers-by-foulad/edit/main/" },
       lastUpdated: true,
@@ -33,54 +32,38 @@ export default defineConfig({
         { tag: "link", attrs: { rel: "alternate", type: "text/plain", title: "llms.txt", href: "/llms.txt" } },
       ],
       sidebar: [
-        { label: "Start here", items: [
-          { label: "Overview", link: "/" },
-          { label: "Getting started", slug: "start/getting-started" },
-          { label: "Authentication", slug: "start/authentication" },
-          { label: "Businesses and multi-tenancy", slug: "start/multi-tenancy" },
-          { label: "Errors, limits and idempotency", slug: "start/conventions" },
-          { label: "Environments", slug: "platform/environments" },
+        { label: "Start here", translations: { ar: "ابدأ هنا" }, items: [
+          { label: "Overview", translations: { ar: "الرئيسية" }, slug: "index" },
+          "start/getting-started", "start/authentication", "start/multi-tenancy", "start/pagination",
+          "start/conventions", "platform/environments", "platform/status",
         ] },
-        { label: "API reference", items: [
-          { label: "Storefront API", link: "/reference/storefront/" },
-          { label: "Merchant Agent API", link: "/reference/agent/" },
-          { label: "Sedra App API", link: "/reference/app/" },
-          { label: "Device API (preview)", link: "/reference/device/" },
-          { label: "Download OpenAPI", slug: "reference/downloads" },
+        { label: "Merchant help", translations: { ar: "مساعدة التاجر" }, items: [
+          "help", "help/products", "help/inventory", "help/customers", "help/orders",
+          "help/bookings", "help/website", "help/accounting",
+        ], collapsed: true },
+        { label: "API reference", translations: { ar: "مرجع الواجهات" }, items: [
+          "reference/operations",
+          { label: "Storefront API", translations: { ar: "واجهة المتجر" }, link: "/reference/storefront/" },
+          { label: "Merchant Agent API", translations: { ar: "واجهة تكاملات التاجر" }, link: "/reference/agent/" },
+          { label: "Sedra App API", translations: { ar: "واجهة تطبيق سيدرا" }, link: "/reference/app/" },
+          { label: "Device API (preview)", translations: { ar: "واجهة الأجهزة (معاينة)" }, link: "/reference/device/" },
+          "reference/downloads",
         ] },
-        { label: "Build", items: [
-          { label: "Storefronts", slug: "build/storefronts" },
-          { label: "Bookings and reservations", slug: "build/bookings" },
-          { label: "Themes, websites and domains", slug: "build/themes" },
-          { label: "Apple apps (Swift)", slug: "build/apple" },
-          { label: "Code examples", slug: "build/examples" },
-          { label: "Customer accounts", slug: "build/customer-accounts" },
-          { label: "Payments (sandbox)", slug: "build/payments" },
-          { label: "Sales reports", slug: "build/reports" },
-          { label: "Webhooks and events", slug: "build/webhooks" },
-          { label: "Vending and POS (preview)", slug: "build/devices" },
+        { label: "Build", translations: { ar: "أدلة التكامل" }, collapsed: true, items: [
+          "build/examples", "build/storefronts", "build/customer-accounts", "build/payments", "build/bookings",
+          "build/themes", "build/reports", "build/webhooks", "build/apple", "build/devices",
         ] },
-        { label: "AI", items: [
-          { label: "Connect Claude", slug: "ai/claude" },
-          { label: "Connect ChatGPT", slug: "ai/chatgpt" },
-          { label: "Sedra MCP for merchants", slug: "ai/merchant-guide" },
-          { label: "Sedra MCP", slug: "ai/mcp" },
-          { label: "MCP tool catalog", slug: "ai/mcp-tools" },
-          { label: "Agentic commerce", slug: "ai/agentic-commerce" },
-          { label: "Docs for AI (llms.txt)", slug: "ai/llms" },
+        { label: "AI and MCP", translations: { ar: "الذكاء الاصطناعي وMCP" }, collapsed: true, items: [
+          "ai/chatgpt", "ai/claude", "ai/merchant-guide", "ai/mcp", "ai/mcp-tools", "ai/agentic-commerce", "ai/llms",
         ] },
-        { label: "Platform", items: [
-          { label: "API contracts", slug: "platform/contracts" },
-          { label: "Security model", slug: "platform/security" },
-          { label: "Status and limitations", slug: "platform/status" },
-          { label: "Changelog", slug: "platform/changelog" },
-          { label: "Documentation standards", slug: "platform/standards" },
+        { label: "Platform", translations: { ar: "المنصة" }, collapsed: true, items: [
+          "platform/changelog", "platform/contracts", "platform/security", "platform/standards",
         ] },
       ],
       plugins: [
         starlightLlmsTxt({
           projectName: "Sedra",
-          description: "Sedra (سيدرا) is a multi-business headless commerce platform, operated through a native Apple app, public APIs and an MCP server for AI assistants. Development environment only: demo data and sandbox payments.",
+          description: "Sedra (سيدرا) is a multi-business headless commerce platform, operated through a native Apple app, public APIs and an MCP server for AI assistants. Use a designated test business. Check permissions and feature availability before making changes.",
           details: "Machine-readable contracts: https://developers.sedra.one/openapi/index.json (OpenAPI 3.1) and https://developers.sedra.one/mcp/tools.json (MCP tools). Never send privileged credentials to shopping agents; they use the Storefront API with a publishable key only.",
           promote: ["index*", "start/**"],
           exclude: ["platform/standards"],

@@ -1,0 +1,31 @@
+---
+import Default from "@astrojs/starlight/components/Header.astro"
+---
+<Default {...Astro.props} />
+<script>
+  // Starlight prints the platform-specific shortcut inside the search button.
+  // Match the visible label for speech input, including the shortcut on desktop.
+  const button = document.querySelector<HTMLButtonElement>("site-search button[data-open-modal]")
+  const text = button?.querySelector("span")
+  if (button && text) {
+    const label = button.getAttribute("aria-label") ?? ""
+    text.removeAttribute("aria-hidden")
+    const nameSearch = () => {
+      if (text.offsetWidth) button.removeAttribute("aria-label")
+      else button.setAttribute("aria-label", label)
+    }
+    nameSearch()
+    new ResizeObserver(nameSearch).observe(button)
+  }
+
+  // Code and tables can overflow at high zoom or on narrow screens. Include only
+  // scrollable regions in the tab order, including examples revealed by a tab.
+  const regions = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      if (target.clientWidth && target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0")
+      else target.removeAttribute("tabindex")
+    }
+  })
+  document.querySelectorAll(".sl-markdown-content :is(pre, table):not([tabindex])")
+    .forEach(region => regions.observe(region))
+</script>

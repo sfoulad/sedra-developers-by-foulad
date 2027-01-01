@@ -1,72 +1,53 @@
 ---
-title: Payments (sandbox)
-description: How payments work on Sedra today, how a business connects its own gateway, and which regional providers are planned.
+title: Offline payments and online sandbox
+description: Discover eligible checkout methods, test a session and reconcile payments without confusing orders with receipts.
 ---
 
-:::caution[Sandbox only]
-The development environment only has the **Sedra sandbox** payment provider. No card data is collected and no real money moves. No live payment gateway is connected yet.
-:::
+## Which methods can I offer?
 
-## Providers
+Read `GET /store/sedra/payment-providers` with the business's publishable key. Use the response for this store and the selected delivery option. A regional provider list cannot answer that question. If there are no eligible methods, pause checkout.
 
-| Provider | Status |
+| Method | Status |
 | --- | --- |
-| Sedra sandbox (`pp_sedra_sandbox`) | **Available** in development: success, decline, pending with signed webhook, capture, partial refunds with over-refund protection, cancellation |
-| Tap Payments | **Planned.** Credentials can be stored; payments cannot be processed yet. |
-| BENEFIT Payment Gateway | **Planned.** Credentials can be stored; payments cannot be processed yet. |
-| CrediMax | **Planned.** Credentials can be stored; payments cannot be processed yet. |
+| Offline collection | **Available when enabled** for this business and delivery option. The merchant collects the money outside the online gateway. |
+| Sedra sandbox | **Sandbox only**. Use `pp_sedra_sandbox` only when it appears in `payment_providers` with `mode: "sandbox"`. No real payment is taken. |
+| Tap Payments, BENEFIT Payment Gateway, CrediMax | **Planned** for general live use. Provider configuration or a sandbox test does not establish permission to process live payments. |
 
-Each business receives its customers' money through **its own** gateway account. Sedra does not hold merchant funds, and no gateway is assumed to support split payments: marketplace payouts are reported, not split. Sedra never stores card data; hosted payment pages and tokens stay with the provider. Live processing is not authorized yet.
+## Offline checkout
 
-## Connecting a gateway (Sedra App API)
+1. Read `offline_methods` and filter by `applies_to` (`delivery`, `pickup`, `any`). Show the appropriate `name_en` or `name_ar` and instructions. Cash in store is for staff recording only.
+2. Follow the [signed-in checkout flow](/build/storefronts/). For cash on delivery, if offered and selected, send this body to `POST /store/payment-collections/{id}/payment-sessions`. Use the collection ID, store key, customer token and checkout confirmation header.
 
-`GET /sedra/app/payment-providers` describes every gateway with its form: field keys, localized labels, which fields are secret, and validation patterns. Render the form from it instead of hard-coding fields.
-
-| Step | Endpoint | Role |
-| --- | --- | --- |
-| List accounts | `GET /sedra/app/businesses/{tenant}/payments/accounts` | Manager |
-| Connect | `POST …/payments/accounts` `{ "provider": "tap", "mode": "sandbox", "config": { … } }` | Owner |
-| Change or rotate credentials | `POST …/payments/accounts/{id}` | Owner |
-| Check credentials | `POST …/payments/accounts/{id}/verify` | Owner |
-| Offer at checkout | `POST …/payments/accounts/{id}/enable`, `/disable` | Owner |
-| Delete credentials | `POST …/payments/accounts/{id}/remove` | Owner |
-| History | `GET …/payments/accounts/{id}/events` | Owner |
-
-Credentials are **write-only**. They are encrypted before storage with a key that is not kept in the database, and no API, MCP tool or app response returns them. An account shows only which secret fields are set and a short fingerprint, so an owner can tell which key is stored. Only `sandbox` accounts are accepted today (`403`, `details.reason: "live_payments_not_authorized"`), and sandbox accounts refuse live credentials (`400`, `live_credential_in_sandbox`). For a planned gateway, `verify` returns `verified: false` with `reason: "integration_not_available"`, and `enable` is refused.
-
-AI assistants can read account status (`payments_accounts_list`) but can never connect gateways or handle credentials.
-
-## Payments received
-
-`GET …/payments/summary` and `GET …/payments/transactions` (managers) report the customer payments a business received through its orders and bookings: authorized, captured, refunded and net, as exact decimal strings. This is the business's money; it is never counted as Sedra revenue. The `payments_summary` tool returns the same summary.
-
-## Sedra subscription (sandbox)
-
-`GET /sedra/app/businesses/{tenant}/billing` (managers) shows the business's Sedra plan, price, status and issued invoices. It is separate from customer payments. Platform billing runs in sandbox: invoices are generated for testing and nothing is charged. The `billing_get` tool returns the same view.
-
-## Using the sandbox in checkout
-
-Ask which providers the business offers with `GET /store/sedra/payment-providers` (not the region-wide list: several businesses can share a region).
-
-```bash
-# after creating a cart with items, address and a shipping method:
-curl -X POST https://api.sedra.one/store/payment-collections \
-  -H "x-publishable-api-key: $PK" -H "content-type: application/json" \
-  -d '{"cart_id":"'$CART_ID'"}'
-
-curl -X POST https://api.sedra.one/store/payment-collections/$PAYCOL_ID/payment-sessions \
-  -H "x-publishable-api-key: $PK" -H "content-type: application/json" \
-  -d '{"provider_id":"pp_sedra_sandbox"}'
-
-curl -X POST https://api.sedra.one/store/carts/$CART_ID/complete -H "x-publishable-api-key: $PK"
+```json
+{ "provider_id": "pp_offline_sedra", "data": { "method": "cash_on_delivery" } }
 ```
 
-## Who can move money
+3. If the method is no longer enabled or the delivery option changed, reload the options and ask the shopper to choose again. For a successful session, complete the cart and show the remaining balance and instructions.
+4. Show the order as paid only after checking the recorded balance. A bank transfer instruction or a photo of a receipt is insufficient evidence on its own.
 
-- **Shoppers** pay through checkout.
-- **Refunds** requested by an integration or AI (`orders.refund`) never execute directly. They create an **approval request**; a person approves it in the Sedra app, then Sedra runs the refund.
-- **Marketplace payouts** are calculated and reported (`marketplace.payouts.summary`). Sedra does not transfer money to vendors.
+## Test an online session
 
-## Currency
+Use an authorized test business and a synthetic cart. Complete the same sign-in and confirmation steps. When the Sedra sandbox is offered, send `{"provider_id":"pp_sedra_sandbox"}` instead of the offline body. Check the order after completion and keep results in sandbox reporting. Never send card data to Sedra or log secrets.
 
-BHD is the default currency, with three decimal places. The Bahrain region applies 10% VAT.
+## Record and reconcile offline receipts
+
+Use the [Merchant Agent API](/reference/agent/) with the correct business, permissions and scope.
+
+| Operation | When to use it |
+| --- | --- |
+| `payments.offline_methods.get` | Review merchant settings. Only the storefront response determines what the customer sees. |
+| `payments.records.list` | Read the ledger using `order_id` or `booking_id`. Check outstanding amounts before recording a payment. |
+| `payments.record` | After receipt, send exactly one target, a positive amount within the remaining balance and a method. Include an external reference when available. |
+| `payments.confirm` | After matching the record against a statement, till or terminal, confirm by `record_id`. The amount remains unchanged. |
+| `payments.reverse` | Correct an entry recorded by mistake. Include its ID and a reason. The original stays in the ledger. |
+| `payments.refund_record` | Record money already returned offline with a reason in `note`. For a gateway refund request use `orders.refund`. |
+
+For `payments.record` and `payments.refund_record`, supply exactly one of `target`, `order_id` or `booking_id`. API client writes need at least the operator role. Standard assistant OAuth does not grant gateway refund access.
+
+Writes require `orders:write` and an [idempotency key](/start/conventions/). Recording also needs the `payments.record` permission. A repeated reference or matching method and amount within ten minutes can trigger duplicate protection. Review the existing entry before trying again. An AI proposal needs an authorized person's approval in the Sedra app. Refresh the ledger after approval.
+
+## Gateway accounts and reporting
+
+Start with `GET /sedra/app/payment-providers` to read supported fields. Managers can list accounts at `GET /sedra/app/businesses/{tenant}/payments/accounts`. Only the owner should submit credentials through the app. Secrets are write-only. After credential rotation, verify the account again before enabling it. Never pass secrets through an assistant.
+
+Managers can review `payments/summary`, `payments/transactions` and `payments/reconciliation` under the same business path. Investigate mismatches separately from provider downtime. Reconciliation reads do not settle money. Keep [merchant sales](/build/reports/), marketplace allocations and the business's Sedra subscription separate.

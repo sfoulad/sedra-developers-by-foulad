@@ -57,7 +57,7 @@ function mergeComponents(target, ...sources) {
   return target
 }
 
-const SERVERS = [{ url: "https://api.sedra.one", description: "Development environment (demo data, sandbox payments)" }]
+const SERVERS = [{ url: "https://api.sedra.one", description: "Sedra API. Use a designated test business for testing." }]
 
 /**
  * Public contracts describe Sedra only: strip upstream product names, links and doc pointers
@@ -107,6 +107,12 @@ async function agent() {
     if (op["x-sedra-human-only"] || op["x-sedra-platform-only"]) continue // people-only or platform-admin-only: never public
     if (!approved.has(op.operationId)) { heldBackNames.agent.push(op.operationId); continue }
     op.description = String(op.description ?? "").replace(/\n\nScope: .*$/s, "")
+    // Some public descriptions refer to operations outside the portal's reviewed list.
+    // Keep the instruction only if its target also has a published operation.
+    op.description = op.description.replace(
+      /; answer it with ([a-z_]+(?:\.[a-z_]+)+)| \(([a-z_]+(?:\.[a-z_]+)+)\)|, as set with ([a-z_]+(?:\.[a-z_]+)+)| the same outcome as ([a-z_]+(?:\.[a-z_]+)+)/g,
+      (match, a, b, c, d) => approved.has((a || b || c || d).replaceAll(".", "_")) ? match : ""
+    )
     op.security = [{ sedra_api_key: [] }]
     op.responses = {
       "200": op.responses["200"], "202": op.responses["202"],
@@ -120,6 +126,11 @@ async function agent() {
   report.removed.agent = allow.agent.filter((id) => !seen.has(id))
   const tags = [...new Set(Object.values(paths).map((p) => p.post.tags[0]))].sort()
   const TAG_TEXT = {
+    billing: "Business subscription details.", bookings: "Appointments, capacity, schedules and policies.",
+    business: "Profile, verification, modules and usage.", delivery: "Delivery and pickup options.",
+    domains: "Website hostnames and verification.", finance: "Sales and reconciliation reports.",
+    media: "Business media library.", participation: "Marketplace participation and product listings.",
+    payments: "Payment records, proposals and summaries.", website: "Drafts, validation and publication.",
     platform: "Discover your identity and the operations you may use.", tenants: "Businesses this credential may operate.", tenant: "Business configuration.",
     catalog: "Products, prices and categories.", inventory: "Stock levels and locations.", orders: "Orders, fulfilment and refunds.", customers: "Customers (masked contact details).",
     promotions: "Discount codes.", reports: "Sales, inventory and daily briefings.", storefront: "Storefront content and theme tokens.", marketplace: "Marketplace vendors, vendor orders and payouts.",
@@ -130,7 +141,7 @@ async function agent() {
     info: {
       title: "Sedra Agent API",
       version: live.info?.version ?? "0.1.0",
-      description: "Governed business operations for **merchant integrations and AI assistants** (the same operations power Sedra's MCP server). Every call is authorized by credential scope and business role, validated, rate-limited and audited. Writes need an `idempotency_key`; sensitive operations only create an approval request.",
+      description: "Governed business operations for **merchant integrations and AI assistants** (MCP discovery is filtered by connection). Every call is authorized by credential scope and business role, validated, rate-limited and audited. Writes need an `idempotency_key`; sensitive operations only create an approval request.",
       "x-sedra-source": AGENT_URL,
     },
     servers: SERVERS,
@@ -166,6 +177,23 @@ function storefront() {
     const needsCustomer = JSON.stringify(o.security ?? []).includes("jwt_token") || JSON.stringify(o.security ?? []).includes("cookie_auth")
     if (path.startsWith("/store/")) o.security = needsCustomer ? [{ publishable_key: [], customer_bearer: [] }] : [{ publishable_key: [] }]
     else o.security = []
+    // Keep inherited legacy routes in the contract for compatibility, without directing new clients to them.
+    if (path.startsWith("/auth/customer/") || path === "/store/customers") {
+      o.deprecated = true
+      o.responses["403"] = { $ref: "#/components/responses/SedraForbidden" }
+      o.summary = "Legacy customer authentication (disabled)"
+      o.description = "Email and password sign-in and registration are disabled. Use the enabled Sedra shopper sign-in methods."
+    }
+    if (path === "/store/orders/{id}") o.description = "Retrieve an order by ID within the storefront context. Treat order identifiers as private."
+    if (path === "/store/carts/{id}/complete" || path === "/store/payment-collections/{id}/payment-sessions") {
+      o.security = [{ publishable_key: [], customer_bearer: [] }]
+      o.parameters = [...(o.parameters ?? []), {
+        in: "header", name: "x-sedra-checkout-confirmation", schema: { type: "string" },
+        description: "Send only after the signed-in shopper confirms the current checkout snapshot. Required when checkout revalidation applies.",
+      }]
+      o.responses["401"] = { $ref: "#/components/responses/SedraUnauthorized" }
+      o.responses["409"] = { $ref: "#/components/responses/SedraConflict" }
+    }
     delete o["x-codeSamples"]
     paths[path] = { ...(paths[path] ?? {}), [method]: o }
     if (medusa.paths[path].parameters) paths[path].parameters = medusa.paths[path].parameters
@@ -173,6 +201,11 @@ function storefront() {
   for (const [p, item] of Object.entries(ext.paths)) paths[p] = item
   const usedTags = new Set(Object.values(paths).flatMap((it) => Object.values(it).flatMap((o) => (o && o.tags) || [])))
   const tagObjs = (medusa.tags ?? []).filter((t) => usedTags.has(t.name))
+  for (const tag of tagObjs) {
+    if (tag.name === "Customers") tag.description = "Shopper accounts. Sign-in is required for online orders and bookings."
+    if (tag.name === "Orders") tag.description = "Store order lookup. Sign-in is required to place an order."
+    if (tag.name === "Auth") tag.description = "Legacy authentication. Email and password are disabled for shoppers."
+  }
   const refs = collectRefs(medusa, [paths, tagObjs])
   const components = {}
   for (const key of refs) {
@@ -194,7 +227,7 @@ function storefront() {
       ...components,
       securitySchemes: {
         publishable_key: { type: "apiKey", in: "header", name: "x-publishable-api-key", description: "Public storefront key (pk_…). Identifies the business; not a secret." },
-        customer_bearer: { type: "http", scheme: "bearer", description: "Customer JWT from POST /auth/customer/emailpass" },
+        customer_bearer: { type: "http", scheme: "bearer", description: "Customer session from an enabled Sedra shopper sign-in method" },
       },
     },
   }

@@ -1,27 +1,21 @@
 ---
-title: Agentic commerce
-description: Where Sedra stands on ACP, UCP and AI shopping agents, and the rules they must follow.
+title: Shopping and merchant assistants
+description: Keep storefront requests separate from business administration and check protocol availability.
 ---
 
-**Administration agents** run a business (MCP, Merchant Agent API). **Shopping agents** buy from a business on behalf of a shopper. Sedra keeps these strictly apart.
+## Choose the correct API
 
-## Status (November 2026)
-
-| Standard | Sedra status |
+| Assistant | Allowed access |
 | --- | --- |
-| MCP (administration) | **Available** at `mcp.sedra.one` |
-| OpenAPI 3.1 | **Available** for every public API |
-| OAuth 2.1 / PKCE | **Available** for MCP |
-| ACP (Agentic Commerce Protocol, OpenAI and Stripe) | **Not implemented.** The spec is still versioned as beta, and its delegated-payment model needs a payment provider that supports it. None of the Bahrain providers in scope does yet. |
-| UCP (Universal Commerce Protocol, Google, Shopify and others) | **Not implemented.** Sedra does not publish `/.well-known/ucp` until checkout, identity linking and payments can be honoured. |
-| A2A (agent to agent) | Not implemented |
+| Shopping on behalf of a customer | [Storefront API](/build/storefronts/) with the store’s publishable key and, where required, the shopper’s own [customer token](/build/customer-accounts/). |
+| Managing a business | [Sedra MCP](/ai/mcp/) with an authorized merchant connection, or a trusted server calling the [Merchant Agent API](/reference/agent/) with a scoped credential. |
 
-## Rules for shopping agents
+Keep these sessions separate. At checkout, verify the shopper is signed in and ask for explicit confirmation of the current total. Ask again if the price changes. Never pass a merchant credential, assistant access token or merchant tool to a shopping assistant. If a shopper asks to cancel an order, follow the customer flow supported by the storefront. When that flow is unavailable, refer the request to the merchant.
 
-- A shopping agent is a storefront. It uses the [Storefront API](/build/storefronts/) with the business's **publishable key**, and at most the shopper's own customer token.
-- It must **never** receive a merchant credential (`sdr_int_`, `sdr_ai_`) or call the Merchant Agent API or MCP server. Customer-facing assistants never inherit merchant administration access.
-- Checkout goes through the same cart and payment flow as any storefront. Payments are sandbox only today.
+## Protocol status
 
-## How ACP or UCP will be added
+- **Available** — public [OpenAPI 3.1 contracts](/reference/downloads/) and the hosted MCP gateway with OAuth and PKCE for merchants.
+- **Sandbox only** — the documented [online payment examples](/build/payments/). A simulated result does not settle a sale. Recording an [offline payment](/help/orders/) requires independent evidence of receipt.
+- **Not implemented** — Agentic Commerce Protocol (ACP), Universal Commerce Protocol (UCP) and Agent2Agent (A2A). Do not advertise delegated shopping or payment support through these standards.
 
-As a separate adapter that maps protocol checkout sessions onto the existing cart and checkout workflows, uses only Storefront API data, and is enabled per business. The adapter will not have access to administration capabilities. It will be built when the specifications stabilise and a GCC payment provider supports delegated payments.
+Check [status and limitations](/platform/status/) before enabling customer-facing features.

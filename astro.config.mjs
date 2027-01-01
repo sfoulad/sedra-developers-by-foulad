@@ -16,7 +16,7 @@ export default defineConfig({
       logo: { src: "./src/assets/sedra-icon.png", alt: "Sedra" },
       favicon: "/favicon.png",
       customCss: ["./src/styles/sedra.css"],
-      components: { Footer: "./src/components/Footer.astro" },
+      components: { Header: "./src/components/Header.astro", Footer: "./src/components/Footer.astro" },
       defaultLocale: "root",
       locales: { root: { label: "English", lang: "en" }, ar: { label: "العربية", lang: "ar", dir: "rtl" } },
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/sfoulad/sedra-developers-by-foulad" }],

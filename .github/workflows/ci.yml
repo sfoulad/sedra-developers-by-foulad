@@ -151,7 +151,8 @@ jobs:
           fi
 
   preview:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # Documentation reviews must not upload a publicly addressable preview. All verification jobs still run.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'chatgpt/docs-')
     needs: verify
     runs-on: ubuntu-latest
     steps:

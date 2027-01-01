@@ -1,47 +1,41 @@
 ---
 title: Customer accounts
-description: One Sedra account for shoppers on every Sedra store, with sign-in, My Account and checkout integration.
+description: Sign in a shopper, connect a store and show the right account data.
 ---
 
-Shoppers have **one Sedra account** that works on every Sedra store: independent stores, marketplaces and reservation websites. Each business sees only its own customers, orders and bookings.
+A shopper can use one Sedra customer account across stores. Each business sees its own relationship with that customer. The shopper's account and a merchant's app session are separate.
 
 ## Sign in
 
-All endpoints are under `https://api.sedra.one/sedra/customer` and need no store key.
+Read `tenant.checkout` from `GET /store/sedra/tenant` using the store's `x-publishable-api-key`. Show only methods that `sign_in_methods` offers for that business and environment.
 
-| Method | Status | Endpoints |
-| --- | --- | --- |
-| Email code | Available once Sedra's email provider is set (`GET auth/providers` says `email: true`) | `POST auth/email/start { email, locale }`, then `POST auth/email/verify { email, code }` returns `{ token, customer_id }` |
-| Apple | Pending provider configuration | Web: `GET auth/apple/start?return_to=`. Apps: `POST auth/id-token { provider: "apple", id_token, nonce }` |
-| Google | Pending provider configuration | Web: `GET auth/google/start?return_to=`. Apps: `POST auth/id-token { provider: "google", id_token }` |
-
-The token is a normal Sedra store customer token. Send it as `Authorization: Bearer` to the [Storefront API](/reference/storefront/) for carts and checkout.
-
-A new sign-in method joins an existing account only through a provider-verified email that matches. The last sign-in method cannot be removed.
-
-## My Account
-
-Send the customer token to these endpoints. Add the store's publishable key (`x-publishable-api-key`) to limit a view to that store; without it, the view covers every Sedra store.
-
-| Endpoint | What it does |
+| Method | Availability |
 | --- | --- |
-| `GET/POST account/profile` | Name, phone, preferred language; email and sign-in methods (read-only) |
-| `GET/POST account/addresses`, `POST/DELETE account/addresses/{id}` | Label, area, block, road, building, flat, postal code, delivery instructions, map point, default |
-| `GET account/orders`, `GET account/orders/{id}` | Payment state, amount still to pay, payment instructions for offline methods, delivery status and tracking |
-| `POST account/orders/{id}/request { kind: cancel\|return, reason }` | Sends the request to the store, which decides under its policy |
-| `GET account/orders/{id}/reorder` | Items that can be bought again |
-| `GET account/bookings` | Reservations |
-| `GET/POST account/wishlist`, `DELETE account/wishlist/{id}` | Saved products (add from a store) |
-| `GET/POST account/preferences` | Marketing consent per store, set only by the customer. Order, payment, delivery and booking messages are always sent. |
-| `GET/POST account/cart` | The customer's open cart at a store, to recover it on another device |
-| `POST account/claim-orders` | Adds past guest orders placed with an email the customer has proved |
-| `GET/POST account/sign-in-methods`, `DELETE account/sign-in-methods/{id}` | List, link Apple or Google, remove one (never the last) |
-| `GET account/export`, `POST account/delete { confirm: "DELETE" }` | Data export and account deletion; stores keep their order records |
+| Mobile number and verification code, Apple, Google | Show only when enabled. Test-only providers are for controlled testing. |
+| Email code, email and password registration or login | Disabled for shoppers under the current policy. Older clients may still list these options. |
+| Guest checkout | Disabled for orders and online bookings, including free appointments. |
 
-## Delivery options
+Use the Sedra shopper sign-in experience for the selected store. Do not ask for credentials in a support message or exchange a merchant token for a customer token. The [Storefront contract](/reference/storefront/) covers authenticated shopping operations. A client without a supported shopper session should direct the customer to the store to finish checkout.
 
-`GET /store/sedra/delivery-options` (with the store's publishable key) lists the enabled delivery options and pickup points, with fees and pickup addresses. Exact fees are calculated on the cart at checkout.
+Send the customer token as `Authorization: Bearer <customer-token>` alongside the store key. Keep the token out of URLs, logs and shared caches. Keep cart state while the customer signs in.
 
-## Sedra websites
+| Reason | Recovery |
+| --- | --- |
+| `sign_in_required` | Sign in, then return to the same cart. |
+| `cart_not_signed_in` | Check that the cart belongs to the signed-in shopper. Never attach a different person's cart. |
+| `contact_unverified` | Ask the shopper to complete contact verification. |
+| `sign_in_unavailable` | Pause checkout, preserve the cart and direct the shopper to the business. |
 
-Every Sedra website includes this experience. On phones it has bottom navigation; on desktop, a header. It offers "Continue with Apple / Google / Email", My Account and a one-page checkout that fills in saved details. Guest checkout is always available. The central account is at [sedra.one/account](https://sedra.one/account).
+## Account and store boundaries
+
+| Call | Purpose |
+| --- | --- |
+| `GET /store/customers/me` | Load the signed-in shopper's profile. |
+| `POST /store/sedra/customers/link` | Record the relationship to this business. Repeating the link is safe. |
+| `GET /store/sedra/orders` | Show only this store's order history. |
+| `GET /store/sedra/booking/bookings` | Show the customer's appointments at this business. |
+| `GET /store/sedra/account` | Show the shopper their account and relationships across Sedra. Keep this out of merchant views. |
+| `GET /store/sedra/account/data-export` | Export personal information across stores. Deliver it privately to the shopper. |
+| `POST /store/sedra/account/delete-request` | Ask for explicit confirmation before sending `{"confirm":"DELETE"}`. Deletion affects the shopper across stores. Businesses retain order records. |
+
+When the customer signs out, clear private local data. For a change of store, use the [single-use handoff](/build/storefronts/#sign-in-across-sedra-stores).

@@ -1,61 +1,35 @@
 ---
 title: Build on Sedra
-description: APIs, MCP and guides for building storefronts, apps, integrations and AI assistants on Sedra.
+description: Developer guides, merchant help and API contracts for Sedra.
 template: splash
 hero:
   title: Build on Sedra
-  tagline: One commerce platform for many businesses. Use public APIs, a native Apple app and an MCP server for AI assistants, all governed by the same rules.
+  tagline: Connect your store, find an API operation or learn how to manage your first sale.
   image:
     file: ../../assets/sedra-icon.png
     alt: Sedra
   actions:
-    - text: Get started
+    - text: Make a first request
       link: /start/getting-started/
       variant: primary
-    - text: API reference
-      link: /reference/storefront/
-      variant: minimal
+    - text: Merchant help
+      link: /help/
+      variant: secondary
 ---
 
-import { Card, CardGrid, LinkCard, Aside } from "@astrojs/starlight/components"
+import { CardGrid, LinkCard } from "@astrojs/starlight/components"
 
-<Aside type="caution" title="Development environment">
-`api.sedra.one` runs demo businesses with **sandbox payments only**. No real money moves. Some APIs are marked **preview**. See [Status and limitations](/platform/status/).
-</Aside>
-
-## Choose your entry point
+## What do you want to do?
 
 <CardGrid>
-  <LinkCard title="Storefront API" href="/reference/storefront/" description="Build a website or shopping app for one business: products, carts, checkout, customers, orders. Uses a public publishable key." />
-  <LinkCard title="Merchant Agent API" href="/reference/agent/" description="Operate a business from your server or integration: catalog, stock, orders, promotions, reports. Governed, audited, approval-gated." />
-  <LinkCard title="MCP for AI assistants" href="/ai/mcp/" description="Connect Claude, ChatGPT or any MCP client to run a business with natural language. Same rules as the Agent API." />
-  <LinkCard title="Sedra App API" href="/reference/app/" description="The contract the first-party Sedra Apple app uses: sign in with Apple or Google, seller waiting list, approvals, push." />
-  <LinkCard title="Device API (preview)" href="/reference/device/" description="Vending machines and kiosks: catalog sync, vend, dispense confirmation, telemetry. Simulated only." />
-  <LinkCard title="Docs for AI" href="/ai/llms/" description="llms.txt, full-text export, OpenAPI contracts and MCP tool schemas for coding assistants." />
+  <LinkCard title="Find an API operation" href="/reference/operations/" description="Search by path or operation ID. Check authentication and open the interactive reference." />
+  <LinkCard title="Connect an assistant" href="/ai/merchant-guide/" description="Choose ChatGPT or Claude, authorize one business and check a read-only result." />
+  <LinkCard title="Build a storefront" href="/build/storefronts/" description="Load products, sign in the shopper and check the total before checkout." />
+  <LinkCard title="Integrate your back office" href="/build/examples/" description="Use a server credential to read products. Explore examples in cURL, TypeScript, Python and Swift." />
+  <LinkCard title="Check availability" href="/platform/status/" description="Check payment modes, accounting eligibility, previews and disabled features." />
+  <LinkCard title="Download contracts" href="/reference/downloads/" description="OpenAPI 3.1 for Storefront, Merchant Agent, Sedra App and Device." />
 </CardGrid>
 
-## How Sedra fits together
+## Before you test
 
-<CardGrid>
-  <Card title="Many businesses, one platform" icon="seti:folder">
-    Every business (a **tenant**) has its own catalog, stock, customers' order history, promotions and storefront. Every API call is checked against the business it belongs to. Learn more in [multi-tenancy](/start/multi-tenancy/).
-  </Card>
-  <Card title="Own store or marketplace vendor" icon="seti:shopify">
-    A seller can run its **own store**, or sell as a **vendor** inside a marketplace, with commission and payout reporting.
-  </Card>
-  <Card title="Governed operations" icon="approve-check">
-    Integrations and AI assistants call named **capabilities**, never raw database access. Each call is scoped, role-checked, validated, rate-limited and audited. Sensitive actions wait for a person to approve them.
-  </Card>
-  <Card title="AI-ready by design" icon="seti:config">
-    Every merchant operation is also an **MCP tool**, so assistants like Claude or ChatGPT can run a business through Sedra MCP with the same permissions, approvals and audit trail as people.
-  </Card>
-</CardGrid>
-
-## Base URLs
-
-| Surface | URL |
-| --- | --- |
-| REST APIs | `https://api.sedra.one` |
-| MCP server | `https://mcp.sedra.one/mcp` |
-| OpenAPI contracts | [`/openapi/index.json`](/openapi/index.json) |
-| Developer portal | `https://developers.sedra.one` |
+Requests can change real records. Use a designated [test business](/platform/environments/), keep credentials out of browser code and check the business before every change. [Read the release notes](/platform/changelog/).

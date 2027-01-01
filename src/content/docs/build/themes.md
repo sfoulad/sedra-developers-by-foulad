@@ -1,104 +1,42 @@
 ---
 title: Themes, websites and domains
-description: Brand tokens, the website builder (themes, sections, draft, publish, rollback) and domain verification.
+description: Build a bilingual draft, validate edits, preview changes and check whether a domain serves the site.
 ---
 
-Each business stores its brand in Sedra, and every storefront reads it from `GET /store/sedra/tenant`. A new brand needs no code change.
+## Start from the current site
 
-## What exists today
+New sites use the `sedra` theme. A site can keep its existing theme. A retired theme cannot be selected for another site (`theme_retired`). Confirm any switch with the owner first. Returning to the earlier theme can require restoring a published version.
 
-```json
-{
-  "theme": {
-    "colors": { "primary": "#1E4D3A", "accent": "#B5651D", "background": "#FBF6EC", "surface": "#FFFDF8", "text": "#2A2118", "muted": "#7A6A55" },
-    "radius": "14px",
-    "layout": "editorial",
-    "font_latin": "Lora",
-    "font_arabic": "Amiri",
-    "logo_text": { "en": "Midad", "ar": "مِداد" }
-  },
-  "content": {
-    "announcement": { "en": "…", "ar": "…" },
-    "hero_title": { "en": "…", "ar": "…" },
-    "hero_subtitle": { "en": "…", "ar": "…" },
-    "seo_description": { "en": "…", "ar": "…" }
-  }
-}
-```
+Read the design schema with `GET /sedra/app/website/schema` or `website.schema` in the [Merchant Agent API](/reference/agent/). Use its supported sections, fields, fonts and limits. For the current state, use `GET /sedra/app/businesses/{tenant}/website` or `website.get`. Keep the returned `draft_revision`.
 
-| Field | Values |
-| --- | --- |
-| `colors` | Six hex colors. Derive dark mode from them; Sedra does not store a separate dark palette. |
-| `radius` | CSS length for corners |
-| `layout` | `grid` or `editorial` |
-| `font_latin`, `font_arabic` | Font family names; your storefront loads the fonts |
-| `logo_text` | Wordmark text per locale |
-| `content.*` | Localized texts (`en`, `ar`) |
-| `default_locale`, `supported_locales` | `en`, `ar`. Arabic is right-to-left. |
+## Edit the draft
 
-Product and category Arabic texts are in `metadata.title_ar` and `metadata.name_ar`.
+1. Prepare only the changed fields. Set both `en` and `ar` where text is localized. Check navigation, headings and calls to action at narrow widths, including Arabic right-to-left layout.
+2. Use media from this business's library or images already on its site. Keep product, service and category references within the business. Use approved fonts, preserve terms and privacy links, and avoid raw HTML, CSS or scripts.
+3. For AI-assisted edits, change content and presentation in the draft. Store name, logo, favicon, contact details, opening hours and social links belong to the business profile. A `profile_owned_key` error means the edit targeted the wrong place.
+4. With `website.update_draft`, set `input.patch`, pass `input.if_revision` and preview with `dry_run: true` in the request envelope. Use `storefront:write`, a manager or higher and an [idempotency key](/start/conventions/). Review `issues` and `warnings`. Fix errors before saving. On `409 revision_conflict`, reload and reconcile the changes with the latest draft.
+5. Save the reviewed change, then use `website.diff` to compare the draft with the published version. An edit alone never publishes the site.
 
-## Changing brand tokens
+## Preview, publish and restore
 
-Merchants change brand tokens and texts in the Sedra app, or through an AI assistant with the `storefront_content_update` tool (manager role, dry run supported). Changes show up on the next storefront request; tenant responses are cached privately for 60 seconds.
+The following [App API](/reference/app/) paths are relative to `/sedra/app/businesses/{tenant}/website`.
 
-## Websites (Available)
-
-A business also has a **website**: a theme plus a structured configuration that a storefront renders. It is edited as a draft and goes live only when published.
-
-| Theme | Built for |
-| --- | --- |
-| `retail` | Shops selling physical products |
-| `services` | Consultants, trainers, clinics: services and booking first |
-| `salon` | Salons and beauty: services, staff and booking |
-| `hybrid` | Products and services together |
-
-`GET /sedra/app/themes` lists each theme's supported modules, section types and defaults.
-
-The configuration holds `branding`, `navigation` (header, footer), `home.sections`, `pages` (up to 30, each with a slug and sections), `footer`, `seo`, `contact`, `social` and `announcement`. Every text is localized (`en`, `ar`). Section types:
-
-| Section | Shows |
-| --- | --- |
-| `hero` | Title, subtitle, image, call to action |
-| `announcement` | A short banner text |
-| `product_collection` | Products from a category or a chosen list |
-| `service_list` | Bookable services (needs the reservations module) |
-| `booking_cta` | A call to book, optionally one service |
-| `text` | A heading and body text |
-| `image_banner` | An image with an optional link |
-| `locations` | The business's branches and hours |
-| `contact` | Contact details |
-| `faq` | Questions and answers |
-
-Images must be `https` URLs. Unknown fields and section types are rejected with `400 invalid_input`, so a published website is always renderable.
-
-### Edit, preview, publish (Sedra App API)
-
-| Step | Endpoint | Role |
+| Step | Request | Access |
 | --- | --- | --- |
-| Read state | `GET /sedra/app/businesses/{tenant}/website` | Member |
-| Edit the draft | `POST …/website/draft` | Manager |
-| Preview the draft | `POST …/website/preview-token`, then `GET /store/sedra/site?preview=<token>` | Manager |
-| Publish | `POST …/website/publish` | Owner, plan entitlement `website_publishing` |
-| History | `GET …/website/versions` | Member |
-| Roll back | `POST …/website/rollback` `{ "version": 3 }` | Owner |
+| Save draft | `POST /draft` | Manager |
+| Create private preview | `POST /preview-token` | Manager |
+| Review history | `GET /versions` | Member |
+| Publish | `POST /publish` | Owner with `website_publishing` |
+| Restore a published version | `POST /rollback` with its `version` | Owner |
 
-Editing never changes the live website. Publishing creates a new numbered version; rolling back republishes an earlier version as a new one, so history is never rewritten. Publish and rollback are audited. Through the Agent API and MCP, `website_get` and `website_update_draft` are available, and `website_publish` always requires a human approval.
+Read `GET /store/sedra/site` with the store key for the published configuration. Add `?preview=<token>` for a draft. Keep the preview private and out of caches and logs. The `website.preview_link` capability issues a private link valid for 24 hours.
 
-### Rendering (Storefront API)
+AI requests to publish or restore need human approval. If someone edits the draft while approval is pending, review it again and obtain fresh approval. Restoring creates another version and preserves history. Publishing can bring an offline website back online. Verify the result with `website.status` and the public address.
 
-`GET /store/sedra/site` returns the published configuration for the publishable key's business. It is cached privately for 60 seconds; with `?preview=` it returns the draft and is not cached. Sections that reference products or services are resolved by your storefront with the regular product and booking endpoints.
+## Address and custom domains
 
-## Domains
+Use `tenant.website_url` from `GET /store/sedra/tenant`. The default is `https://sedra.one/{address}`. New merchants do not receive a Sedra subdomain.
 
-| Capability | Status |
-| --- | --- |
-| Register a Sedra subdomain (`name.sedra.one`) or a custom domain | Available |
-| Prove ownership of a custom domain with a DNS TXT record, re-check, set primary, remove | Available |
-| Serve the website on that domain with HTTPS | Not available yet |
+When the plan includes custom domains, the owner can submit a `hostname` to `POST /sedra/app/businesses/{tenant}/domains`. Follow the DNS records returned for that exact hostname. Keep mail records intact. The TXT record verifies control and the CNAME directs traffic.
 
-`POST /sedra/app/businesses/{tenant}/domains` `{ "hostname": "shop.example.com" }` (owner) returns DNS instructions: a TXT record that proves ownership and a CNAME for later serving. `POST …/domains/{id}/check` re-checks DNS; a custom domain moves from `pending_verification` to `verified` once the TXT record is found. Until Sedra serves custom domains, the check response reports `provisioning: "not_configured"` with a note. Root domains need a DNS provider that supports CNAME flattening or ALIAS records. Reserved names (for example `www`, `api`, `admin`) cannot be registered as subdomains. Through MCP, `domains_list` reads the same information.
-
-## Not available yet
-
-There are no uploaded custom CSS files, no drag-and-drop page builder, no theme marketplace and no scheduled publishing. Serving websites on custom domains is not available yet (see above).
+Check `domains.list` for `dns_required`, `verifying`, `ssl_pending`, `active` or `error`. Verification alone does not establish HTTPS readiness. Confirm `serving: true` before advertising the domain. If active but unavailable, review `serving_blockers` and check whether the business is active and the site is published and online.

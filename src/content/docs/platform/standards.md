@@ -1,44 +1,40 @@
 ---
 title: Documentation standards
-description: How this portal is maintained, and the shared standard for related developer portals (Sedra, Midad and future products).
+description: Maintain the English and Arabic guides, examples and generated reference without exposing private contracts.
 ---
 
-This page is for people and AI agents who maintain Sedra's documentation, and for teams building related developer portals.
+## Write for the task
 
-## Shared portal standard
+Lead with who can perform the task, the environment and the required access. Give steps, a way to check the result and a recovery path. Use the current implementation and [approved public contracts](/platform/contracts/). If they disagree, flag the mismatch for review before recommending the operation.
 
-Any related developer portal (for example a future Midad portal) should follow these so they feel like one family and can share tooling:
-
-| Topic | Standard |
+| Status | Meaning |
 | --- | --- |
-| Host | `developers.<product-domain>`, static files on Cloudflare Workers static assets |
-| Stack | Astro + Starlight for guides, Scalar API Reference (self-hosted npm build, unmodified) for OpenAPI |
-| Design | Midad family: Figtree (Latin) and Tajawal (Arabic) from fonts.bunny.net, black and white, frosted sticky header, pill buttons, light and dark |
-| Contracts | OpenAPI 3.1 in `specs/public`, built from sources by `scripts/sync-specs.mjs`, gated by `specs/allowlist.json` |
-| Extensions | Product-specific metadata as `x-<product>-*` |
-| Errors | `{ ok: false, status: "error", error: { code, message, details } }` with a shared code list |
-| AI-readable | `/llms.txt`, `/llms-full.txt`, `/openapi/index.json`, `/mcp/tools.json` when MCP exists |
-| Security | No proxy, strict CSP, no analytics, no third-party AI, no secrets in the repo, allowlist plus safety tests |
-| Language | English first, RTL-ready for Arabic |
-| Status words | Available, Preview, Sandbox only, Planned, Not implemented. Nothing planned is described as available. |
+| Available | Supported for the stated audience, subject to permissions and enabled features. |
+| Preview | Limited or beta use. State what remains unverified. |
+| Sandbox only | Simulated activity. Never describe test funds as money received. |
+| Disabled | Switched off, even if the route remains in a contract. |
+| Planned | Intended work without a release promise. |
+| Not implemented | The feature has no supported implementation. |
 
-## Repository layout
+## Keep both languages usable
 
-```text
-specs/source/      sources: commerce engine Store spec, hand-written Sedra specs, live agent snapshot
-specs/allowlist.json   reviewed list of public operations
-specs/public/      generated public contracts (do not edit)
-scripts/           sync-specs, generate, postbuild (CSP), check-links
-src/content/docs/  guides (Markdown/MDX)
-examples/          runnable examples, tested in CI
-tests/             safety tests and live contract tests
-```
+- Match each guide in `src/content/docs/` with its Arabic edition under `ar/`. Keep the same route after the language prefix. Link to the reader's language where available.
+- Use English left to right and Arabic right to left. Keep paths, code, identifiers and exact error codes unchanged in code formatting. Test keyboard navigation, focus, search and narrow layouts in both languages.
+- Use the existing Figtree and Tajawal typography, Sedra logo, monochrome palette and light and dark themes. Give images meaningful alternative text.
+- For standard Sedra errors, branch on `error.code` and, when present, `error.details.reason`. Show the appropriate `error.user_message` translation if provided. Document exceptions where a route uses another shape.
 
-## Making changes
+## Make and verify a change
 
-1. **Backend changed?** Run `npm run sync:specs`. Read `specs/sync-report.json`. New operations are held back until you add them to the allowlist.
-2. Run `npm run lint:specs`, `npm test` and `npm run test:contracts`.
-3. Update the guide that describes the behaviour, and add a changelog entry.
-4. Open a pull request. CI checks breaking changes, runs the examples and builds the site. Merging to `main` deploys.
+1. Edit guide sources, runnable files in `examples/` or approved inputs in `specs/source/`. For contract updates, run `npm run sync:specs` and inspect the diff. Keep the reviewed allowlist, private data exclusions and Storefront overlays intact.
+2. Regenerate outputs from source. Never edit `specs/public/`, download files, generated operation and MCP pages or bundled Scalar assets directly. Keep credential values in protected environment variables.
+3. Run the relevant checks below with an authorised test business for live cases. Record skipped checks and the reason. Review the rendered site in both languages.
+4. Add a dated [changelog entry](/platform/changelog/) with the affected audience, migration steps and release status. Submit a pull request for independent review. A merge to the default branch can trigger publication.
 
-Rules for agents: describe only what the backend does today; mark everything else Preview or Planned. Never add internal endpoints to the allowlist. Never put credentials in examples; read them from environment variables. Do not edit generated files.
+| Purpose | Command |
+| --- | --- |
+| Contract lint and offline tests | `npm run lint:specs` and `npm test` |
+| Live response, contract, MCP and example checks | `npm run validate:responses` and `npm run test:contracts` |
+| Generated Swift clients on macOS | `npm run test:swift` |
+| Build, release checks and links | `npm run build`, `npm run test:dist` and `npm run check:links` |
+
+The static portal uses Astro and Starlight with local search. Keep Scalar self-hosted and unmodified, preserve the [security settings](/platform/security/) and check the machine-readable exports at `/llms.txt`, `/llms-full.txt`, `/openapi/index.json` and `/mcp/tools.json`.

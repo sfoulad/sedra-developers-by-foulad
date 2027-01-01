@@ -52,3 +52,34 @@ header.header { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-fil
 .status { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; vertical-align: middle; }
 table { font-size: 0.9rem; }
 .expressive-code .frame { border-radius: 14px; }
+
+/* Keep protocol strings and samples readable in Arabic paragraphs. */
+:root[lang="ar"] { --sl-font: "Tajawal", "Figtree", system-ui, sans-serif; --sl-line-height: 1.9 }
+:lang(ar) :is(h1, h2, h3, .site-title) { letter-spacing: normal; line-height: 1.5 }
+.sl-markdown-content :is(code, pre), .expressive-code { direction: ltr; unicode-bidi: isolate; text-align: left }
+.sl-markdown-content :is(p, li, a, code, td) { overflow-wrap: anywhere }
+.sl-markdown-content table { display: block; overflow-x: auto; max-width: 100%; scrollbar-width: thin }
+.sl-markdown-content :is(th, td) { text-align: start; vertical-align: top; min-width: min(8rem, 35vw) }
+.sl-markdown-content table code { white-space: normal }
+.sl-markdown-content th { background: var(--sl-color-gray-6) }
+:focus-visible { outline: 3px solid var(--sl-color-white); outline-offset: 3px }
+@media (max-width: 50rem) {
+  .sidebar-content :is(a, summary), .sedra-legal a { display: flex; align-items: center; min-height: 44px }
+  .sl-markdown-content :is(th, td) { font-size: 0.94rem }
+  .site-title { font-size: 1rem }
+  .hero img { width: 5rem }
+}
+
+/* The splash template has no mobile menu, so keep the language picker in its header. */
+@media (max-width: 49.99rem) {
+  :root:not([data-has-sidebar]) .header .right-group { display: flex; gap: 0 }
+  :root:not([data-has-sidebar]) .header .right-group > :not(starlight-lang-select) { display: none }
+  :root:not([data-has-sidebar]) .header .right-group select { width: 6.5rem; min-height: 40px }
+  :root:not([data-has-sidebar]) .header .title-wrapper { flex: 1 }
+  :root:not([data-has-sidebar]) .header { gap: .25rem }
+}
+@media (max-width: 25rem) {
+  :root:not([data-has-sidebar]) .header starlight-lang-select .label-icon { display: none }
+  :root:not([data-has-sidebar]) .header .right-group select { width: 5.5rem; padding-inline-start: .5rem; font-size: .875rem }
+  :root:not([data-has-sidebar]) .header .site-title { font-size: .9rem; gap: .5rem }
+}

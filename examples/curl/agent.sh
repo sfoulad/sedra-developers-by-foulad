@@ -7,7 +7,7 @@ API="${SEDRA_API_URL:-https://api.sedra.one}"
 curl -fsS -X POST "$API/sedra/agent/invoke/platform.whoami" \
   -H "Authorization: Bearer $SEDRA_API_KEY" -H "content-type: application/json" -d '{}'
 echo
-curl -fsS -X POST "$API/sedra/agent/invoke/catalog.products.search" \
-  -H "Authorization: Bearer $SEDRA_API_KEY" -H "content-type: application/json" \
-  -d "{\"tenant\":\"$SEDRA_TENANT\",\"input\":{\"limit\":3}}"
+jq -n --arg tenant "$SEDRA_TENANT" '{tenant:$tenant,input:{limit:3}}' |
+  curl -fsS "$API/sedra/agent/invoke/catalog.products.search" \
+    -H "Authorization: Bearer $SEDRA_API_KEY" -H "content-type: application/json" --data-binary @-
 echo

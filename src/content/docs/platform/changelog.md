@@ -3,6 +3,20 @@ title: Changelog
 description: Changes to Sedra's public APIs and this documentation.
 ---
 
+## 2027-01-01 · Documentation review · Unreleased
+
+This proposed portal update changes documentation and reference generation. It does not enable services, activate payment providers or announce a commercial release.
+
+- Search English and Arabic guides, including the [merchant help centre](/help/). Arabic pages use a right-to-left layout.
+- Find each published method, path and authentication requirement in the [operation index](/reference/operations/). Storefront schema corrections distinguish disabled password routes and signed-in checkout requirements.
+- Review [ChatGPT](/ai/chatgpt/) and [Claude](/ai/claude/) setup. Check [MCP discovery](/ai/mcp/) for the tools visible to each connection after filtering. Verify permissions and conditional approvals before acting.
+- Update storefront integrations to use enabled [sign-in methods](/start/authentication/). Require sign-in for online orders and appointments, including free bookings. Check [feature status](/platform/status/) before offering payment or accounting features.
+- Follow the [TypeScript pagination example](/build/examples/) and use the documented pagination method for each operation.
+
+## Reading the archive
+
+The entries below record individual changes as described at the time. **Earlier guidance on guest checkout, sign-in providers, payment activation, themes and tool counts has been superseded.** Use the current guides linked above for implementation. Historical test results refer only to the checks and scope stated on that date.
+
 ## 2026-12-25 (ChatGPT connection guide)
 
 - New [Connect ChatGPT](/ai/chatgpt/) guide. ChatGPT was connected to a Sedra business over OAuth on Sedra's own ChatGPT Pro account on 25 December 2026 and passed live read-only tests: sign-in, client identity, business discovery and selection, capability discovery, business overview, website status, subscription and module availability.
@@ -18,7 +32,7 @@ description: Changes to Sedra's public APIs and this documentation.
 - **Storefront**:
   - mobile bottom navigation (Home, Browse, Cart, Account) and a search page;
   - product page with a swipeable gallery, option chips, sticky Add to cart / Buy now and real delivery and pickup details;
-  - one-page progressive checkout (customer, address or pickup point, eligible payment methods, review), with guest checkout kept;
+  - one-page progressive checkout (customer, address or pickup point, eligible payment methods, review), with guest checkout kept at the time (**superseded** — online checkout now requires sign-in);
   - order confirmation and a central account at `sedra.one/account`.
 - **New store endpoint**: `GET /store/sedra/delivery-options` (enabled delivery options and pickup points).
 - All changes are additive.
@@ -40,7 +54,7 @@ description: Changes to Sedra's public APIs and this documentation.
   - new sections: gallery, features, split, category grid, testimonials and call-to-action band;
   - per-section style options (background, alignment, spacing, width, animation);
   - design tokens (gradient, heading font, button style, type scale, motion level, header);
-  - three new themes: Boutique, Cafe and food, Noir;
+  - three themes at the time: Boutique, Cafe and food, Noir (see [current theme choices](/build/themes/));
   - CSS-only animations that respect reduced motion;
   - responsive WebP images.
 - **Website drafts** have a `draft_revision` (send it as `if_revision`; `409 revision_conflict`), stable section ids, JSON-pointer validation errors and `draft_changed_by`.
@@ -54,7 +68,7 @@ description: Changes to Sedra's public APIs and this documentation.
   - The website checkout offers the methods a business enabled. `GET /store/sedra/payment-providers` adds `offline_methods`; pay with `pp_offline_sedra` and session data `{ method }`.
   - Orders placed this way are unpaid until the business records the money.
 - **New (read)**: `payments_records_list` (the offline payment ledger with balance) and `payments_offline_methods_get`.
-- Recording, confirming, refunding and reversing payments are people-only actions in the Sedra app. AI and integration credentials cannot record money.
+- The initial offline payment release restricted recording, confirmation, refunds and reversals to people in the Sedra app. For subsequent proposal and approval rules, see [assistant access](/ai/merchant-guide/).
 - `orders_get` adds `payment_summary`, `payment_records`, and per-payment `source` and `verification` (`provider_verified` or `manually_recorded`). `paid_total` and `refunded_total` now show the real amounts.
 - All changes are additive.
 
@@ -77,7 +91,7 @@ description: Changes to Sedra's public APIs and this documentation.
 
 ## 2026-11-29 (merchant experience and free website address)
 
-- **Free website address**: every business gets `https://sedra.one/{address}` automatically, with HTTPS and no DNS setup (for example [sedra.one/fouladstore](https://sedra.one/fouladstore)). New: `GET`/`POST /sedra/app/businesses/{tenant}/website/address` and `GET /sedra/app/website-address`. Older addresses redirect. `GET /store/sedra/tenant` adds `website_url`, and `GET …/website` adds `address`, `address_url` and `url`.
+- **Free website address**: every business gets `https://sedra.one/{address}` automatically, with HTTPS and no DNS setup. New: `GET`/`POST /sedra/app/businesses/{tenant}/website/address` and `GET /sedra/app/website-address`. Older addresses redirect. `GET /store/sedra/tenant` adds `website_url`, and `GET …/website` adds `address`, `address_url` and `url`.
 - **Merchant View**: send `X-Sedra-Context: merchant` to act only with your membership in a business. A caller without one gets `403 not_a_member`. `/experience` adds `context`.
 - **Sedra App API**: new `GET /businesses/{tenant}/dashboard` (sales per currency, counts and attention items) and `POST /businesses/{tenant}/media` (logos and product photos).
 - **Agent API and MCP**:
@@ -86,7 +100,7 @@ description: Changes to Sedra's public APIs and this documentation.
   - `catalog_products_search` adds `category_id`, `stock` and `channel` filters, and per-product stock and marketplace listing status.
   - `catalog_products_update` accepts `images`.
   - New: `catalog_variants_create`, `catalog_variants_update` and `catalog_variants_delete` (delete needs approval).
-- **Storefront**: the published website (sections, pages, navigation, contact, social links, SEO) is rendered by the shared engine. Real merchants accept no public checkout until a live payment gateway is enabled.
+- **Storefront**: the published website (sections, pages, navigation, contact, social links, SEO) is rendered by the shared engine. The rollout at that time restricted public checkout to merchants with a live gateway. For current offline methods and gateway limits, see [payments](/build/payments/).
 - All changes are additive.
 
 ## 2026-11-29 (test businesses)
@@ -97,7 +111,7 @@ description: Changes to Sedra's public APIs and this documentation.
 
 ## 2026-11-29 (customers, profile, reports, Sedra Marketplace)
 
-- **Sedra Marketplace** is the platform-operated marketplace at [market.sedra.one](https://market.sedra.one) (it was previously named Foulad Market). Independent stores keep their own websites and can apply to sell there. Handles and IDs are unchanged.
+- **Sedra Marketplace** is the platform-operated marketplace at [market.sedra.one](https://market.sedra.one) (renamed from its earlier brand). Independent stores keep their own websites and can apply to sell there. Handles and IDs are unchanged.
 - **Storefront API**:
   - New: `GET /store/sedra/account`, `GET /store/sedra/account/data-export` and `POST /store/sedra/account/delete-request`, for one Sedra customer account across stores.
   - New: `POST /store/sedra/auth/handoff` and `/exchange`, which carry a signed-in customer to another Sedra store with a host-bound, single-use PKCE code. See [Sign-in across Sedra stores](/build/storefronts/#sign-in-across-sedra-stores).
@@ -158,21 +172,21 @@ description: Changes to Sedra's public APIs and this documentation.
 - **Storefront contract corrected** with Sedra overlays: 135 properties that the API returns as `null` are now nullable, and field-selectable entities no longer declare `required` fields. Every documented live response validates against the schema, and generated Swift clients decode them.
 - **MCP catalog corrected**: tool inputs are now shown as MCP sends them (flattened, plus `tenant`, `idempotency_key`, `dry_run`, `reason`), `current_business` is listed, and the catalog explains that each credential sees only the tools it can use. CI compares it with the live `tools/list`.
 - **Theme updates accept partial colors**: `storefront_content_update` with `theme_tokens` now accepts any subset of the six colors (previously all six were required).
-- **`jobs.status` is now platform-only** and no longer available to merchant or AI credentials.
+- **Background job status became platform-only** and unavailable to merchant or AI credentials.
 - **Try it** is turned off for the Sedra App and Device APIs, which do not accept browser requests by design.
 - New [Environments](/platform/environments/) page.
 
 ## 2026-11-28 (reports and deprecation headers)
 
 - `reports.sales_summary` (MCP tool `reports_sales_summary`) now also returns `refunded` and `net_revenue`. Refunds are attributed to the order's date.
-- Responses on earlier, non-Sedra paths now include `Deprecation: true` and a `Link` header pointing to the Sedra path. Those paths keep working.
+- Responses on earlier, non-Sedra paths now include `Deprecation: true` and a `Link` header pointing to the Sedra path. Those paths were retained for compatibility at that time.
 
 ## 2026-11-28 (update)
 
-- **Sedra paths.** Every public endpoint now uses Sedra paths: `/sedra/agent`, `/sedra/app`, `/sedra/devices` and `/store/sedra/*`. Earlier paths keep working as aliases, but new code should use the Sedra paths.
-- **Sandbox payment ID** is now `pp_sedra_sandbox`. The earlier ID remains enabled for existing carts.
+- **Sedra paths.** Every public endpoint now uses Sedra paths: `/sedra/agent`, `/sedra/app`, `/sedra/devices` and `/store/sedra/*`. Earlier paths were retained as aliases at the time. Use the Sedra paths for new integrations.
+- **Sandbox payment ID** is now `pp_sedra_sandbox`. The earlier ID was retained for existing carts at the time.
 - **Sign-in providers endpoint**: `GET /sedra/app/auth/providers` lists the sign-in methods enabled on the server.
-- **Central identity removed from plans.** Authentication uses the mechanisms each API implements today (see [Authentication](/start/authentication/)). The design allows single sign-on to be added later without breaking changes.
+- **Central identity removed from plans.** Authentication uses the mechanisms each API implements today (see [Authentication](/start/authentication/)).
 - MCP OAuth scope is now `sedra`.
 - Examples now use the **Midad Store** demo business.
 
@@ -182,5 +196,5 @@ description: Changes to Sedra's public APIs and this documentation.
 - **Storefront API 2.23.1**: 26 allowlisted commerce operations plus 4 Sedra extensions (`/store/sedra/tenant`, `categories`, `orders`, `customers/link`).
 - **Merchant Agent API 0.1.0**: 41 capabilities with `x-sedra-*` governance metadata.
 - **Sedra App API 0.1.0** and **Device API 0.9.0 (preview)** contracts published.
-- Credentials now use the `sdr_` prefix (`sdr_ai_`, `sdr_int_`, `sdr_dev_`). `fos_` credentials remain valid.
+- Credentials now use the `sdr_` prefix (`sdr_ai_`, `sdr_int_`, `sdr_dev_`). The earlier prefix remained valid at launch.
 - Shared error responses renamed to `Sedra*` in the contracts (schema unchanged) to avoid clashes with other components in generated clients.

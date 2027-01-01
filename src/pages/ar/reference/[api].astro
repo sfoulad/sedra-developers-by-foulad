@@ -1,0 +1,40 @@
+---
+import fs from "node:fs"
+export function getStaticPaths() {
+  return ["storefront", "agent", "app", "device"].map(api => ({ params: { api } }))
+}
+const api = Astro.params.api as string
+const titles: Record<string, string> = { storefront: "المتجر", agent: "تكاملات التاجر", app: "تطبيق سيدرا", device: "الأجهزة (معاينة)" }
+const info = JSON.parse(fs.readFileSync(`specs/public/${api}.json`, "utf8")).info
+const title = `مرجع واجهة ${titles[api]} · سيدرا للمطورين`
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800|tajawal:400,500,700,800&display=swap" />
+  <link rel="stylesheet" href="/reference/reference.css" />
+</head>
+<body>
+  <a class="skip" href="#api">انتقل إلى المرجع</a>
+  <header class="bar">
+    <a class="brand" href="/ar/"><img class="mark" src="/sedra-icon-512.png" alt="" width="28" height="28" />سيدرا للمطورين</a>
+    <nav aria-label="الواجهات" class="tabs">
+      {Object.entries(titles).map(([id, t]) => <a href={`/ar/reference/${id}/`} aria-current={id === api ? "page" : undefined}>{t}</a>)}
+    </nav>
+    <span class="dl"><a href="/ar/reference/operations/">فهرس العمليات</a> · <a lang="en" href={`/reference/${api}/`}>English</a> · <a href={`/openapi/${api}.json`}>JSON</a> · <a href={`/openapi/${api}.yaml`}>YAML</a></span>
+  </header>
+  <p class="who"><strong>{titles[api]}</strong> · <bdi>{info.version}</bdi> ·
+    {api === "app" ? "لتطبيق سيدرا فقط." : api === "device" ? "للمحاكاة فقط." : api === "agent" ? "احفظ مفتاح التاجر على الخادم فقط." : "استخدم المفتاح القابل للنشر الخاص بالمتجر."}
+    <a href="/ar/start/authentication/"> دليل المصادقة</a></p>
+  <p class="who note">تظهر تفاصيل العقد بالإنجليزية. راجع <a href="/ar/reference/operations/">وصف العمليات بالعربية</a>.
+    {["storefront", "agent"].includes(api) ? " يُرسل الاختبار طلبًا مباشرًا إلى سيدرا. استخدم منشأة تجريبية ولا تدخل أسرارًا حقيقية." : " الاختبار من المتصفح معطّل."}</p>
+  <main id="api" dir="ltr" lang="en" data-api={api} data-try-it={["storefront", "agent"].includes(api) ? "true" : "false"}></main>
+  <noscript>يتطلب المرجع التفاعلي جافاسكربت. يمكنك تنزيل العقد من أعلى الصفحة.</noscript>
+  <script is:inline src="/vendor/scalar/standalone.js"></script>
+  <script is:inline src="/reference/init.js"></script>
+</body>
+</html>

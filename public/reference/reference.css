@@ -23,3 +23,16 @@ html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 
 .light-mode .t-doc__sidebar, .dark-mode .t-doc__sidebar { --scalar-sidebar-color-active: var(--scalar-color-1); --scalar-sidebar-item-active-background: var(--scalar-background-3); }
 .who.note{background:var(--bg);font-size:12.5px}
 .who code{font-size:12px}
+html[lang="ar"] body { font-family: "Tajawal", var(--scalar-font); line-height: 1.65 }
+.skip:not(:focus) { position: fixed; left: auto; inset-inline-start: -100vw; width: 1px; overflow: hidden }
+.skip:focus { left: auto; inset-inline-start: 8px }
+.bar a:focus-visible, .who a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+.tabs { scrollbar-width: thin; padding: 4px }
+.tabs a, .dl a { min-height: 40px; display: inline-flex; align-items: center }
+@media (max-width: 840px) {
+  .bar { position: static; gap: 4px 10px; padding: 8px 12px }
+  .dl { display: block; font-size: 14px }
+  .tabs { flex: 1 0 100%; max-width: 100%; order: 3; flex-wrap: wrap }
+  .tabs a { padding-inline: 9px }
+  .who, .who.note { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere }
+}

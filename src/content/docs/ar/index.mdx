@@ -1,0 +1,35 @@
+---
+title: طوّر مع سيدرا
+description: أدلة المطورين ومركز مساعدة التاجر ومراجع واجهات سيدرا.
+template: splash
+hero:
+  title: طوّر مع سيدرا
+  tagline: اربط متجرك، وابحث عن عملية في الواجهة، وتعرّف على خطوات إتمام أول عملية بيع.
+  image:
+    file: ../../../assets/sedra-icon.png
+    alt: سيدرا
+  actions:
+    - text: أرسل أول طلب
+      link: /ar/start/getting-started/
+      variant: primary
+    - text: مساعدة التاجر
+      link: /ar/help/
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+## ماذا تريد أن تفعل؟
+
+<CardGrid>
+  <LinkCard title="ابحث عن عملية" href="/ar/reference/operations/" description="ابحث بالمسار أو المعرّف، وتحقّق من طريقة المصادقة وافتح المرجع التفاعلي." />
+  <LinkCard title="اربط مساعدًا" href="/ar/ai/merchant-guide/" description="اختر ChatGPT أو Claude وامنحه إذن الوصول لمنشأة واحدة، ثم جرّب القراءة فقط." />
+  <LinkCard title="أنشئ واجهة متجر" href="/ar/build/storefronts/" description="اعرض المنتجات وسجّل دخول العميل وراجِع المبلغ قبل إتمام الطلب." />
+  <LinkCard title="اربط أنظمة المنشأة" href="/ar/build/examples/" description="اقرأ المنتجات من الخادم واطّلع على أمثلة cURL وTypeScript وPython وSwift." />
+  <LinkCard title="تأكّد من إتاحة المزايا" href="/ar/platform/status/" description="راجع طرق الدفع وشروط المحاسبة والميزات التجريبية والمعطّلة." />
+  <LinkCard title="نزّل العقود" href="/ar/reference/downloads/" description="عقود OpenAPI 3.1 للمتجر وتكاملات التاجر وتطبيق سيدرا والأجهزة." />
+</CardGrid>
+
+## قبل الاختبار
+
+قد تؤثر الطلبات في سجلات حقيقية. استخدم [منشأة تجريبية](/ar/platform/environments/)، واحفظ الأسرار خارج المتصفح، وتأكّد من المنشأة قبل كل تعديل. [راجع سجل التغييرات](/ar/platform/changelog/).

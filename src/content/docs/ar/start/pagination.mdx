@@ -1,0 +1,23 @@
+---
+title: تقسيم النتائج إلى صفحات
+description: اقرأ المنتجات على عدة صفحات وميّز بين الإزاحة ومؤشر المتابعة.
+---
+
+import { Code } from "@astrojs/starlight/components"
+import source from "../../../../../examples/typescript/products.ts?raw"
+
+## صفحات المنتجات
+
+في المتجر أرسل `GET /store/products?limit=20&offset=0` مع المفتاح القابل للنشر واقرأ `products` و`count`. لتكامل التاجر استخدم `catalog.products.search` مع `input.limit` من ١ إلى ١٠٠ وقيمته الافتراضية ٢٠، و`input.offset` وقيمته الافتراضية صفر. اقرأ `data.products` و`data.count`.
+
+ثبّت المنشأة والمرشّحات والترتيب. زِد الإزاحة بعدد السجلات المستلمة، وتوقّف عند وصول صفحة فارغة أو بلوغ العدد الإجمالي. احتفظ بالمعرّفات لاكتشاف التكرار. قد تغيّر التعديلات المتزامنة مواضع المنتجات وتتسبّب بتجاوز بعضها، لذا أعد المطابقة في فترة هادئة.
+
+## تشغيل مثال TypeScript
+
+استخدم Node.js بالإصدار 22.22 أو أحدث على خادم موثوق. اضبط `SEDRA_API_KEY` و`SEDRA_TENANT` لمنشأة تجريبية بصلاحية القراءة `catalog:read`، ثم شغّل `node examples/typescript/products.ts` من مجلد المشروع الرئيسي. يتوقّف المثال عند الخطأ قبل عرض إجمالي مضلّل.
+
+<Code code={source} lang="ts" title="examples/typescript/products.ts" />
+
+## مؤشر المتابعة
+
+لإشعارات التطبيق مرّر `next_cursor` كما هو في `cursor`. لاكتشاف أدوات MCP مرّر `nextCursor` في `cursor` للطلب التالي من `tools/list`. توقّف عند غياب المؤشر التالي، وتخلّص منه عند تغيير المرشّح أو المنشأة أو الهوية. راجع [الاستعلام الدوري](/ar/build/webhooks/) و[دليل MCP](/ar/ai/mcp/).

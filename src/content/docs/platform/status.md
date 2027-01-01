@@ -1,32 +1,21 @@
 ---
 title: Status and limitations
-description: What is available, what is a preview, and what is planned. Updated with every release.
+description: Check what you can use, what needs approval and which features are disabled.
 ---
 
-| Area | Status |
+**Available** means supported for the indicated audience, subject to access, plan and configuration. **Preview** means beta or limited evaluation. **Sandbox only** simulates a transaction. **Disabled** blocks use even where older schemas still describe it. **Planned** carries no release date. **Not implemented** means there is no public integration contract.
+
+| Area | Status and limits |
 | --- | --- |
-| Storefront API | <span class="status">Available</span> (development) |
-| Merchant Agent API (41 capabilities) | <span class="status">Available</span> (development) |
-| MCP server | <span class="status">Available</span> (development) |
-| Sedra App API | <span class="status">Available</span>, first-party app only |
-| Bookings and reservations | <span class="status">Available</span> (development; online payments sandbox only) |
-| Device API | <span class="status">Preview</span>, simulated, not tested on hardware |
-| Payments | <span class="status">Sandbox only</span>. No live provider. |
-| Outbound webhooks | <span class="status">Planned</span> |
-| Single sign-on across products | <span class="status">Not planned now</span>. Authentication is designed so it can be added later. |
-| Self-service credentials in the app | <span class="status">Planned</span> |
-| Official SDKs (TypeScript, Swift, Python) | <span class="status">Not available</span>. Use plain HTTP or generate from OpenAPI. |
-| ACP, UCP | <span class="status">Not implemented</span> |
-| Arabic documentation | <span class="status">Planned</span>. The site layout is RTL-ready. |
+| Storefront and Merchant Agent | Available to authorized clients. Check [operation requirements](/reference/operations/) and [business permissions](/start/authentication/). |
+| Sedra App | Available to the first-party app only. |
+| Sedra MCP | Available to authorized connections. [ChatGPT](/ai/chatgpt/) and [Claude](/ai/claude/) setup is private preview. Public directory listings are unconfirmed. |
+| Online bookings and orders | Available when enabled. Shopper sign-in is required, even for free bookings. Guest checkout and shopper email/password or email-code authentication are disabled. |
+| [Offline payments](/build/payments/) | Available when configured. An unpaid order is possible. Verify collection separately. |
+| Online payment gateways | Sandbox only for integration testing. General live processing is planned. A provider appearing in a schema does not authorize a charge. |
+| [Accounting](/help/accounting/) | Preview. New live merchant activation is disabled by default. Verify eligibility and actual setup status. |
+| [Device API](/build/devices/) | Preview using simulated devices. |
+| [Outbound merchant webhooks](/build/webhooks/) | Not implemented in the public API. Use bounded polling. |
+| ACP and UCP | Not implemented. Use the documented Storefront API. |
 
-## Environment
-
-There is a single **development** environment with demo businesses. It is not a production service and has no uptime commitment. Data may be reset. See [Environments](/platform/environments/).
-
-## Known limitations
-
-- Customer accounts are shared across brands (one email, one account). Order history is per brand.
-- Marketplace commission is calculated on line value before order-level discounts. Payouts are reported, not transferred.
-- Backend rate limits are per server instance.
-- Generated Swift clients need the fractional-seconds date setting (see [Apple apps](/build/apple/)).
-- Everything runs in the [development environment](/platform/environments/); Sedra is not commercially available yet.
+Check the [changelog](/platform/changelog/) for dated changes. Historical entries describe earlier behavior. For client code use the [examples](/build/examples/) or generate a client from [OpenAPI](/reference/downloads/).

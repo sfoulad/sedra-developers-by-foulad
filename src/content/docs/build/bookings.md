@@ -3,7 +3,7 @@ title: Bookings and reservations
 description: Appointment booking for salons, trainers, consultants, clinics and other service businesses.
 ---
 
-Sedra Bookings lets a business sell **services by appointment**: a haircut, a personal-training session, a consultation. It works next to physical products in the same business. A business needs the **reservations** module active (see [Business modules](/start/multi-tenancy/)); otherwise booking endpoints return 404 (storefront) or `forbidden` with `details.module: "reservations"` (Agent API, MCP).
+A business can sell appointments alongside physical products. Activate the [reservations module](/start/multi-tenancy/) first. When disabled, booking endpoints return `404` on the storefront or `forbidden` with `details.module: "reservations"` in the Agent API and MCP.
 
 ## Concepts
 
@@ -14,34 +14,28 @@ Sedra Bookings lets a business sell **services by appointment**: a haircut, a pe
 | Staff | A service provider at one or more locations, with weekly working hours and time off. It can be linked to the person's Sedra account. |
 | Resource | A room, chair, station or piece of equipment. `capacity` > 1 means that many bookings can share it at once. |
 | Hours | Weekly local times per weekday. Two ranges on one day express a break. |
-| Exceptions | Time off, holidays and maintenance remove availability; extra hours add it |
+| Exceptions | Time off, holidays and maintenance remove availability. Extra hours add it |
 | Booking | A reservation with a status, payment details and a full history |
 
-## Availability is computed, never invented
+## How to find an available slot
 
 A start time is offered only when, for the whole occupied block (preparation + service + cleanup + buffer), the location is open, an eligible staff member is working and free, every required resource has a free unit, and the time respects minimum notice and maximum advance booking. No hours configured means no availability.
 
-## No double booking
+## Competing for a slot
 
-Every booking reserves its staff member and resource units inside one database transaction that locks those targets and re-checks for overlaps. When ten customers try the same exclusive slot at the same moment, exactly one succeeds and the others receive `409 conflict` (`details.reason: "slot_taken"`). Holds expire after 10 minutes if they are not confirmed, and the slot is released.
+The server rechecks availability when it allocates staff and resources. On `409 conflict` with `slot_taken`, refresh availability and ask the customer to choose again. A storefront hold expires after ten minutes if unconfirmed. Avoid creating another hold while waiting for a response.
 
-## Customer flow (Storefront API)
+## Customer flow
 
-```text
-GET  /store/sedra/booking/services
-GET  /store/sedra/booking/availability?service_id=…&location_id=…&from_date=2026-12-01&days=7
-POST /store/sedra/booking/bookings              → hold (guests receive access_token)
-POST /store/sedra/booking/bookings/{id}/payment → only when a deposit or prepayment applies
-POST /store/sedra/booking/bookings/{id}/confirm { "accept_policy": true }
-```
+Use the store key. Require a [signed-in customer](/build/customer-accounts/) before the hold, including for free bookings. Send the customer's bearer token on subsequent operations.
 
-- **Guests** give a name (email or phone optional) and send the returned `access_token` as `x-booking-token` on later calls. Signed-in customers use their customer token.
-- **Payment modes:** free, pay at location, fixed or percentage deposit, full prepayment. Online payments are verified on the server when you confirm; a browser redirect is never proof of payment. Payments are **sandbox only** today.
-- **Cancellation:** `POST …/cancel` without a body returns the terms (refund and any retained fee). `{ "confirm": true }` cancels. Only money already paid under the accepted policy can be retained; Sedra never charges a new fee.
-- **Rescheduling:** `POST …/reschedule { "starts_at" }` within the service's rescheduling window. The new time is secured before the old one is released, and payment carries over.
-- **Limits:** a per-IP rate limit, and at most 3 unfinished holds per visitor.
+1. Read `GET /store/sedra/booking/services` and `GET /store/sedra/booking/locations`. Query `GET /store/sedra/booking/availability` with `service_id`, `location_id`, local `from_date` and `days`.
+2. Send the selected identifiers and the returned `starts_at` to `POST /store/sedra/booking/bookings`. Keep the returned booking ID. Rate limits apply, with at most three unfinished holds per visitor.
+3. For a fixed deposit, percentage deposit or prepayment, use `POST /store/sedra/booking/bookings/{id}/payment` only with an enabled provider. A redirect cannot prove authorization. Free or pay-at-location services skip this step.
+4. Explain the cancellation policy. Send `POST /store/sedra/booking/bookings/{id}/confirm` with `accept_policy: true` only after acceptance. Check the status. A booking in `pending_confirmation` still needs action from the business.
+5. To cancel, first request the terms via `POST /store/sedra/booking/bookings/{id}/cancel` without confirmation. Explain any retained amount and refund before resubmitting with `{"confirm":true}`. To move the booking, send an available `starts_at` to `POST /store/sedra/booking/bookings/{id}/reschedule` within the allowed window.
 
-Full contract: [Storefront API reference](/reference/storefront/), tag *Sedra bookings*.
+See the [Storefront reference](/reference/storefront/) for request fields and responses.
 
 ## Statuses
 
@@ -57,12 +51,9 @@ Anything else returns `409 conflict` with `details.allowed`.
 
 ## Merchant and AI operations (Agent API and Sedra MCP)
 
-All operations are governed tools: `bookings_services_upsert`, `bookings_staff_upsert`, `bookings_schedule_set`, `bookings_exceptions_add`, `bookings_availability_search`, `bookings_list`, `bookings_get`, `bookings_hold`, `bookings_confirm`, `bookings_check_in`, `bookings_complete`, `bookings_no_show`, `bookings_reschedule`, `bookings_assign`, `bookings_calendar`, `bookings_report` and more. See the [MCP tool catalog](/ai/mcp-tools/).
+Use `bookings:read` for availability and reports, and `bookings:write` for changes. A manager can configure services, staff and hours. The [MCP tool catalogue](/ai/mcp-tools/) lists the tools for each step.
 
-- Credentials need the `bookings:read` / `bookings:write` scopes.
-- **AI assistants cannot cancel directly.** `bookings_cancel_request` creates an approval request; nothing changes until a manager approves it in the Sedra app.
-- Reports separate **completed service value**, **money collected online** and **outstanding** amounts, and include cancellation and no-show rates and staff and resource utilization.
-
-## Not available yet
-
-Group classes, multi-person bookings, recurring appointments, membership-based bookings, waitlists and restaurant tables are not implemented. The data model is designed to add them later. Customer email and SMS reminders are not sent (no messaging provider is configured); staff receive in-app and push notifications.
+- For `bookings_hold`, integrations, assistants and devices must send the `customer_id` of a customer linked to this business. Missing or unlinked customers give `409 customer_identification_required`. Sending `contact` or `guest` gives `403 staff_only`. Use an [idempotency key](/start/conventions/) for each intended write.
+- Staff-recorded walk-ins without a linked customer cannot take online payments. See [offline collection](/build/payments/).
+- `bookings_cancel_request` requires human approval. Wait for the decision and re-read the booking.
+- In `bookings_report`, distinguish completed service value from online receipts and outstanding amounts.

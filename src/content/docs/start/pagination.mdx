@@ -1,0 +1,23 @@
+---
+title: Pagination
+description: Read multi-page product results and distinguish offsets from cursors.
+---
+
+import { Code } from "@astrojs/starlight/components"
+import source from "../../../../examples/typescript/products.ts?raw"
+
+## Product pages
+
+For Storefront use `GET /store/products?limit=20&offset=0` with the publishable key. Read `products` and `count`. For Merchant Agent use `catalog.products.search` with `input.limit` (1–100, default 20) and `input.offset` (default 0). Read `data.products` and `data.count`.
+
+Keep the business, filters and ordering fixed. Advance by the number of rows returned. Stop on an empty page or when the offset reaches the total. Keep IDs to detect duplicates. Concurrent edits can shift offsets and skip items. Repeat the scan during a quiet period for reconciliation.
+
+## Run the TypeScript example
+
+Use Node.js 22.22 or later on a trusted server. Load `SEDRA_API_KEY` and `SEDRA_TENANT` for a read-only test business with `catalog:read`. Run `node examples/typescript/products.ts` from the repository root. A failure stops the scan before it prints a misleading total.
+
+<Code code={source} lang="ts" title="examples/typescript/products.ts" />
+
+## Cursor-based operations
+
+For app notifications, pass the returned `next_cursor` unchanged as `cursor`. For MCP discovery use `nextCursor` as `cursor` on the next `tools/list`. Stop when the next cursor is absent. Discard it on a filter, business or identity change. See [polling](/build/webhooks/) and [MCP](/ai/mcp/).

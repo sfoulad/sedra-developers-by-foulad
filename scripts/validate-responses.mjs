@@ -4,7 +4,7 @@
  * Flow on the Midad Store demo business: read catalog, then cart -> items -> address -> shipping ->
  * payment session. It never completes an order and never creates customers (no durable production data).
  *
- *   node scripts/validate-responses.mjs [--json report.json]
+ *   node scripts/validate-responses.mjs [--read-only] [--json report.json]
  * Exit 1 when any response does not match its schema.
  */
 import fs from "node:fs"
@@ -57,7 +57,8 @@ if (p) await call("GET", `/store/products/${p.id}?region_id=${region}`, "/store/
 else if ((list.products ?? []).length) results.push({ op: "GET /store/products (variants)", status: 200, ok: false, errors: [{ message: "products returned without variants" }] })
 else skipped.push("GET /store/products/{id} and the cart and payment flow: the store has no products")
 await call("GET", `/store/payment-providers?region_id=${region}`, "/store/payment-providers")
-if (p) {
+if (p && process.argv.includes("--read-only")) skipped.push("cart and payment flow: read-only mode")
+else if (p) {
   const cart = (await call("POST", "/store/carts", "/store/carts", { region_id: region })).cart
   await call("POST", `/store/carts/${cart.id}/line-items`, "/store/carts/{id}/line-items", { variant_id: p.variants[0].id, quantity: 1 })
   const addr = { first_name: "Docs", last_name: "Check", address_1: "Road 1", city: "Manama", country_code: "bh" }

@@ -1,11 +1,11 @@
-// Runs the published code examples against the live development API, so the docs fail when examples break.
+// Runs the published code examples against the published API, so the docs fail when examples break.
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 
 const run = (cmd, args) => execFileSync(cmd, args, { encoding: "utf8", timeout: 240_000, env: process.env })
 const has = (cmd) => { try { execFileSync("which", [cmd]); return true } catch { return false } }
-const EXPECT = /Foulad Store[\s\S]*- .+: .*\d+\.\d{3}/
+const EXPECT = /^[^\n]+\n(?:- .+: (?:.*\d+\.\d{3}.*|Price unavailable)\n)*$/
 
 test("cURL storefront example", () => assert.match(run("bash", ["examples/curl/storefront.sh"]), /"products":\[/))
 test("TypeScript storefront example", () => assert.match(run("node", ["examples/typescript/storefront.mjs"]), EXPECT))

@@ -33,3 +33,28 @@ test("third-party notices ship with self-hosted assets", { skip }, () => {
   assert.ok(fs.existsSync("dist/vendor/scalar/LICENSE.txt"), "Scalar licence text missing")
   assert.ok(fs.existsSync("dist/THIRD-PARTY-NOTICES.txt"), "third-party notices missing")
 })
+
+test("bilingual Pagefind index, RTL and localized operation coverage", { skip }, () => {
+  const read = p => fs.readFileSync("dist/" + p, "utf8")
+  const { languages } = JSON.parse(read("pagefind/pagefind-entry.json"))
+  assert.ok(languages.ar.page_count > 0)
+  assert.equal(languages.en.page_count, languages.ar.page_count)
+  for (const page of files.filter(f => f.startsWith("dist/ar/") && f.endsWith("/index.html"))) {
+    const html = fs.readFileSync(page, "utf8")
+    assert.match(html, /<html[^>]*lang="ar"/, page)
+    assert.match(html, /<html[^>]*dir="rtl"/, page)
+    assert.ok(fs.existsSync(page.replace("dist/ar/", "dist/")), page)
+  }
+  for (const prefix of ["", "ar/"]) {
+    const ops = read(prefix + "reference/operations/index.html")
+    const catalog = read(prefix + "ai/mcp-tools/index.html")
+    for (const { id } of JSON.parse(read("openapi/index.json")).apis) {
+      const published = JSON.parse(read("openapi/" + id + ".json"))
+      assert.deepEqual(published, JSON.parse(fs.readFileSync("specs/public/" + id + ".json")))
+      for (const item of Object.values(published.paths)) for (const op of Object.values(item)) {
+        if (op.operationId) assert.ok(ops.includes(">" + op.operationId + "<"), op.operationId)
+      }
+    }
+    for (const t of JSON.parse(read("mcp/tools.json")).tools) assert.ok(catalog.includes(">" + t.name + "<"), t.name)
+  }
+})

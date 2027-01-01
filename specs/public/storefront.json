@@ -56,7 +56,8 @@
         }
       },
       "BookingToken": {
-        "description": "Guest access token returned when the hold was created",
+        "deprecated": true,
+        "description": "Legacy access only. Cannot replace required customer sign-in.",
         "in": "header",
         "name": "x-booking-token",
         "required": false,
@@ -3523,7 +3524,7 @@
         "type": "object"
       },
       "SedraError": {
-        "description": "Every Sedra error has this shape.",
+        "description": "Standard Sedra error envelope.",
         "example": {
           "error": {
             "code": "forbidden",
@@ -3566,7 +3567,11 @@
               "idempotency_key_required",
               "idempotency_conflict",
               "conflict",
-              "internal"
+              "not_a_member",
+              "internal",
+              "unavailable",
+              "report_window_too_large",
+              "unprocessable"
             ],
             "type": "string"
           },
@@ -7916,7 +7921,7 @@
     },
     "securitySchemes": {
       "customer_bearer": {
-        "description": "Customer JWT from POST /auth/customer/emailpass",
+        "description": "Customer session from an enabled Sedra shopper sign-in method",
         "scheme": "bearer",
         "type": "http"
       },
@@ -7937,7 +7942,8 @@
   "paths": {
     "/auth/customer/{auth_provider}": {
       "post": {
-        "description": "Authenticate a customer and receive the JWT token to be used in the header of subsequent requests.\n\nWhen used with a third-party provider, such as Google, the request returns a `location` property. You redirect to the specified URL in your storefront to continue authentication with the third-party service.\n",
+        "deprecated": true,
+        "description": "Email and password sign-in and registration are disabled. Use the enabled Sedra shopper sign-in methods.",
         "operationId": "PostActor_typeAuth_provider",
         "parameters": [
           {
@@ -7986,6 +7992,9 @@
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/not_found_error"
           },
@@ -8000,7 +8009,7 @@
           }
         },
         "security": [],
-        "summary": "Authenticate Customer",
+        "summary": "Legacy customer authentication (disabled)",
         "tags": [
           "Auth"
         ],
@@ -8009,7 +8018,8 @@
     },
     "/auth/customer/{auth_provider}/register": {
       "post": {
-        "description": "This API route retrieves a registration JWT token of a customer that hasn't been registered yet. The token is used in the header of requests that create a customer.",
+        "deprecated": true,
+        "description": "Email and password sign-in and registration are disabled. Use the enabled Sedra shopper sign-in methods.",
         "operationId": "PostActor_typeAuth_provider_register",
         "parameters": [
           {
@@ -8055,6 +8065,9 @@
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/not_found_error"
           },
@@ -8069,7 +8082,7 @@
           }
         },
         "security": [],
-        "summary": "Retrieve Registration JWT Token",
+        "summary": "Legacy customer authentication (disabled)",
         "tags": [
           "Auth"
         ],
@@ -9156,6 +9169,14 @@
               "example": "en-US",
               "type": "string"
             }
+          },
+          {
+            "description": "Send only after the signed-in shopper confirms the current checkout snapshot. Required when checkout revalidation applies.",
+            "in": "header",
+            "name": "x-sedra-checkout-confirmation",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -9239,13 +9260,13 @@
             "$ref": "#/components/responses/400_error"
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/SedraUnauthorized"
           },
           "404": {
             "$ref": "#/components/responses/not_found_error"
           },
           "409": {
-            "$ref": "#/components/responses/invalid_state_error"
+            "$ref": "#/components/responses/SedraConflict"
           },
           "422": {
             "$ref": "#/components/responses/invalid_request_error"
@@ -9256,6 +9277,7 @@
         },
         "security": [
           {
+            "customer_bearer": [],
             "publishable_key": []
           }
         ],
@@ -11680,7 +11702,8 @@
     },
     "/store/customers": {
       "post": {
-        "description": "Register a customer. Use the `/auth/customer/emailpass/register` API route first to retrieve the registration token and pass it in the header of the request.",
+        "deprecated": true,
+        "description": "Email and password sign-in and registration are disabled. Use the enabled Sedra shopper sign-in methods.",
         "operationId": "PostCustomers",
         "parameters": [
           {
@@ -11750,6 +11773,9 @@
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/SedraForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/not_found_error"
           },
@@ -11769,7 +11795,7 @@
             "publishable_key": []
           }
         ],
-        "summary": "Register Customer",
+        "summary": "Legacy customer authentication (disabled)",
         "tags": [
           "Customers"
         ],
@@ -12476,7 +12502,7 @@
     },
     "/store/orders/{id}": {
       "get": {
-        "description": "Retrieve an order by its ID. You can expand the order's relations or select the fields that should be returned. This API route doesn't require customer authentication, so that guest customers can view their order confirmation page after placing an order. To restrict access to this API route, refer to the Restrict Order Retrieval guide.",
+        "description": "Retrieve an order by ID within the storefront context. Treat order identifiers as private.",
         "operationId": "GetOrdersId",
         "parameters": [
           {
@@ -12969,6 +12995,14 @@
               "example": "en-US",
               "type": "string"
             }
+          },
+          {
+            "description": "Send only after the signed-in shopper confirms the current checkout snapshot. Required when checkout revalidation applies.",
+            "in": "header",
+            "name": "x-sedra-checkout-confirmation",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -12995,13 +13029,13 @@
             "$ref": "#/components/responses/400_error"
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/SedraUnauthorized"
           },
           "404": {
             "$ref": "#/components/responses/not_found_error"
           },
           "409": {
-            "$ref": "#/components/responses/invalid_state_error"
+            "$ref": "#/components/responses/SedraConflict"
           },
           "422": {
             "$ref": "#/components/responses/invalid_request_error"
@@ -13012,6 +13046,7 @@
         },
         "security": [
           {
+            "customer_bearer": [],
             "publishable_key": []
           }
         ],
@@ -16279,7 +16314,7 @@
         ]
       },
       "post": {
-        "description": "Signed-in customers book as themselves (customer bearer token); guests give a name and receive a one-time\n`access_token`. Send it as `x-booking-token` on later calls. Abuse limits: per-IP rate limit and at most 3\nunfinished holds per visitor. Then pay (if a deposit applies) and confirm.\n",
+        "description": "Sign in before holding a slot, including free bookings. A missing customer session returns 401.\nAt most three unfinished holds per visitor. Pay any required deposit and confirm before expiry.\n",
         "operationId": "StoreSedraBookingHold",
         "requestBody": {
           "content": {
@@ -16288,6 +16323,8 @@
                 "additionalProperties": false,
                 "properties": {
                   "guest": {
+                    "deprecated": true,
+                    "description": "Legacy only. Cannot replace customer sign-in.",
                     "properties": {
                       "email": {
                         "format": "email",
@@ -16371,6 +16408,9 @@
           "400": {
             "$ref": "#/components/responses/SedraBadRequest"
           },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
           "409": {
             "$ref": "#/components/responses/SedraConflict"
           },
@@ -16379,9 +16419,6 @@
           }
         },
         "security": [
-          {
-            "publishable_key": []
-          },
           {
             "customer_bearer": [],
             "publishable_key": []
@@ -16560,14 +16597,14 @@
           "400": {
             "$ref": "#/components/responses/SedraBadRequest"
           },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
           "409": {
             "$ref": "#/components/responses/SedraConflict"
           }
         },
         "security": [
-          {
-            "publishable_key": []
-          },
           {
             "customer_bearer": [],
             "publishable_key": []
@@ -16660,14 +16697,14 @@
           "400": {
             "$ref": "#/components/responses/SedraBadRequest"
           },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
           "409": {
             "$ref": "#/components/responses/SedraConflict"
           }
         },
         "security": [
-          {
-            "publishable_key": []
-          },
           {
             "customer_bearer": [],
             "publishable_key": []
@@ -16738,14 +16775,14 @@
           "400": {
             "$ref": "#/components/responses/SedraBadRequest"
           },
+          "401": {
+            "$ref": "#/components/responses/SedraUnauthorized"
+          },
           "409": {
             "$ref": "#/components/responses/SedraConflict"
           }
         },
         "security": [
-          {
-            "publishable_key": []
-          },
           {
             "customer_bearer": [],
             "publishable_key": []
@@ -17277,7 +17314,7 @@
     },
     "/store/sedra/payment-providers": {
       "get": {
-        "description": "Use this instead of the region-wide provider list: several businesses can share a region, and each business offers only its own enabled gateways. Today this is the sandbox provider (pp_sedra_sandbox). Cached privately for 60 s, varying by publishable key.",
+        "description": "Use this instead of the region-wide provider list: several businesses can share a region, and each business offers only its own enabled gateways. Check offline_methods for eligible offline options. Online testing is sandbox only. Cached privately for 60 s, varying by publishable key.",
         "operationId": "sedra_store_payment_providers",
         "responses": {
           "200": {
@@ -17285,6 +17322,55 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "offline_methods": {
+                      "items": {
+                        "properties": {
+                          "applies_to": {
+                            "enum": [
+                              "delivery",
+                              "pickup",
+                              "any"
+                            ],
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "instructions_ar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "instructions_en": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "method": {
+                            "examples": [
+                              "cash_on_delivery"
+                            ],
+                            "type": "string"
+                          },
+                          "name_ar": {
+                            "type": "string"
+                          },
+                          "name_en": {
+                            "type": "string"
+                          },
+                          "provider_id": {
+                            "examples": [
+                              "pp_offline_sedra"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "payment_providers": {
                       "items": {
                         "properties": {
@@ -17323,7 +17409,7 @@
                 }
               }
             },
-            "description": "Providers"
+            "description": "Providers and eligible offline methods for the store"
           },
           "400": {
             "$ref": "#/components/responses/SedraBadRequest"
@@ -17403,6 +17489,46 @@
                   "properties": {
                     "tenant": {
                       "properties": {
+                        "charges_vat": {
+                          "type": "boolean"
+                        },
+                        "checkout": {
+                          "properties": {
+                            "guest_checkout": {
+                              "type": "boolean"
+                            },
+                            "guest_checkout_prohibited": {
+                              "type": "boolean"
+                            },
+                            "policy": {
+                              "type": "string"
+                            },
+                            "sign_in_available": {
+                              "type": "boolean"
+                            },
+                            "sign_in_methods": {
+                              "properties": {
+                                "apple": {
+                                  "type": "boolean"
+                                },
+                                "email": {
+                                  "type": "boolean"
+                                },
+                                "google": {
+                                  "type": "boolean"
+                                },
+                                "phone": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "sign_in_required": {
+                              "type": "boolean"
+                            }
+                          },
+                          "type": "object"
+                        },
                         "content": {
                           "description": "Localized texts: announcement, hero_title, hero_subtitle, seo_description, each {en, ar}",
                           "type": "object"
@@ -17444,6 +17570,13 @@
                             "null"
                           ]
                         },
+                        "numerals": {
+                          "enum": [
+                            "latin",
+                            "arab"
+                          ],
+                          "type": "string"
+                        },
                         "region_id": {
                           "type": [
                             "string",
@@ -17463,6 +17596,15 @@
                         "timezone": {
                           "example": "Asia/Bahrain",
                           "type": "string"
+                        },
+                        "vat_registered": {
+                          "type": "boolean"
+                        },
+                        "website_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
                       "type": "object"
@@ -17750,13 +17892,13 @@
   ],
   "servers": [
     {
-      "description": "Development environment (demo data, sandbox payments)",
+      "description": "Sedra API. Use a designated test business for testing.",
       "url": "https://api.sedra.one"
     }
   ],
   "tags": [
     {
-      "description": "Auth API routes allow you to manage a customer's authentication.\n",
+      "description": "Legacy authentication. Email and password are disabled for shoppers.",
       "name": "Auth"
     },
     {
@@ -17767,14 +17909,14 @@
       }
     },
     {
-      "description": "Customers can place orders as guest customers or register.\n\nWhen a customer registers, they can manage their profile, save addresses for later usage, and more.\n\nThese API routes allow customers to create and manage their accounts.\n",
+      "description": "Shopper accounts. Sign-in is required for online orders and bookings.",
       "name": "Customers",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreCustomer"
       }
     },
     {
-      "description": "Guest and registered customers can view orders they placed.\n\nThese API routes allow customers to view their orders.\n",
+      "description": "Store order lookup. Sign-in is required to place an order.",
       "name": "Orders",
       "x-associatedSchema": {
         "$ref": "#/components/schemas/StoreOrder"

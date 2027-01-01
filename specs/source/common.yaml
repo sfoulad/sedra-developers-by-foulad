@@ -3,7 +3,7 @@ components:
   schemas:
     SedraError:
       type: object
-      description: Every Sedra error has this shape.
+      description: Standard Sedra error envelope.
       required: [ok, status, error]
       properties:
         ok: { type: boolean, const: false }
@@ -16,7 +16,7 @@ components:
       properties:
         code:
           type: string
-          enum: [unauthenticated, forbidden, tenant_forbidden, tenant_required, invalid_input, not_found, rate_limited, idempotency_key_required, idempotency_conflict, conflict, internal]
+          enum: [unauthenticated, forbidden, tenant_forbidden, tenant_required, invalid_input, not_found, rate_limited, idempotency_key_required, idempotency_conflict, conflict, not_a_member, internal, unavailable, report_window_too_large, unprocessable]
         message: { type: string }
         details: { description: "Extra context, e.g. field errors for invalid_input, retry_after_ms for rate_limited, or a stable reason string (for example recent_auth_required, identity_in_use, last_sign_in_method)" }
         user_message:

@@ -14,7 +14,7 @@ info:
     caller without a membership gets 403 `not_a_member`, and `/businesses/{tenant}/experience`
     returns the membership role with `context: "merchant"`.
 servers:
-  - { url: https://api.sedra.one/sedra/app, description: "Development (demo data, sandbox payments)" }
+  - { url: https://api.sedra.one/sedra/app, description: "First-party Sedra app" }
 security: [{ app_session: [] }]
 tags:
   - { name: Marketplace, description: "Marketplace participation for independent businesses, and marketplace operator moderation" }
@@ -797,7 +797,7 @@ paths:
       operationId: app_domains
       tags: [Website]
       summary: "Hostnames with DNS instructions and status"
-      description: "Members. Status: pending_verification, verified, provisioning, active, failed, removed. The check response reports provisioning not_configured until Sedra serves custom domains."
+      description: "Members. Status: pending_verification, verified, provisioning, active, failed, removed. Use the returned DNS instructions and wait for active before directing customers here."
       parameters: [{ $ref: "#/components/parameters/TenantPath" }]
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: object } } } }
@@ -808,9 +808,9 @@ paths:
       operationId: app_domain_add
       tags: [Website]
       summary: "Add a hostname"
-      description: "Owner. A Sedra subdomain (name.sedra.one, reserved names refused) or a custom domain verified by a TXT record. Audited."
+      description: "Owner. Custom domain on eligible plans. Follow the returned DNS instructions. The default address is sedra.one/{address}. Audited."
       parameters: [{ $ref: "#/components/parameters/TenantPath" }]
-      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [hostname], additionalProperties: false, properties: { hostname: { type: string, minLength: 4, maxLength: 253 } } } } } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [hostname], additionalProperties: false, properties: { hostname: { type: string, minLength: 4, maxLength: 253 }, connect_apex: { type: boolean, description: "Include the root domain when applicable" } } } } } }
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: object } } } }
         "400": { $ref: "#/components/responses/SedraBadRequest" }

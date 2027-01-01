@@ -894,7 +894,7 @@
         "type": "object"
       },
       "SedraError": {
-        "description": "Every Sedra error has this shape.",
+        "description": "Standard Sedra error envelope.",
         "example": {
           "error": {
             "code": "forbidden",
@@ -937,7 +937,11 @@
               "idempotency_key_required",
               "idempotency_conflict",
               "conflict",
-              "internal"
+              "not_a_member",
+              "internal",
+              "unavailable",
+              "report_window_too_large",
+              "unprocessable"
             ],
             "type": "string"
           },
@@ -2198,7 +2202,7 @@
     },
     "/businesses/{tenant}/domains": {
       "get": {
-        "description": "Members. Status: pending_verification, verified, provisioning, active, failed, removed. The check response reports provisioning not_configured until Sedra serves custom domains.",
+        "description": "Members. Status: pending_verification, verified, provisioning, active, failed, removed. Use the returned DNS instructions and wait for active before directing customers here.",
         "operationId": "app_domains",
         "parameters": [
           {
@@ -2232,7 +2236,7 @@
         ]
       },
       "post": {
-        "description": "Owner. A Sedra subdomain (name.sedra.one, reserved names refused) or a custom domain verified by a TXT record. Audited.",
+        "description": "Owner. Custom domain on eligible plans. Follow the returned DNS instructions. The default address is sedra.one/{address}. Audited.",
         "operationId": "app_domain_add",
         "parameters": [
           {
@@ -2245,6 +2249,10 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
+                  "connect_apex": {
+                    "description": "Include the root domain when applicable",
+                    "type": "boolean"
+                  },
                   "hostname": {
                     "maxLength": 253,
                     "minLength": 4,
@@ -6778,7 +6786,7 @@
   ],
   "servers": [
     {
-      "description": "Development (demo data, sandbox payments)",
+      "description": "First-party Sedra app",
       "url": "https://api.sedra.one/sedra/app"
     }
   ],
